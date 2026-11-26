@@ -1832,6 +1832,16 @@ function dismissInstall(){
   localStorage.setItem('pt-install-dismissed',Date.now());
 }
 async function popupTriggerInstall(){
+  // Facebook's Android in-app browser often blocks PWA installation.
+  // Best-effort: open this same page in Chrome, then let the visitor install there.
+  const ua=navigator.userAgent||'';
+  const isAndroid=/Android/i.test(ua);
+  const isFacebook=/FBAN|FBAV|FB_IAB/i.test(ua);
+  if(isAndroid&&isFacebook){
+    const chromeUrl='intent://'+window.location.host+window.location.pathname+window.location.search+'#Intent;scheme=https;package=com.android.chrome;end';
+    window.location.href=chromeUrl;
+    return;
+  }
   if(deferredPrompt){deferredPrompt.prompt();const{outcome}=await deferredPrompt.userChoice;deferredPrompt=null;if(outcome==='accepted')dismissInstall();}
   else{document.getElementById('installPopup').style.display='flex';requestAnimationFrame(()=>{document.getElementById('installPopupCard').style.transform='translateY(0)';});}
 }
