@@ -1238,10 +1238,10 @@ body{background:var(--bg);}
 (function(){
   var STAKES=[100,200,300,400,500],round=0,STAKE=200;
   var TICKETS=[
-    {ico:'⚡',name:'Regular Ticket',total:7.89,picks:[
-      {m:'Getafe vs Atletico Madrid',p:'Away Win · FT 0–3',o:2.20},
-      {m:'Atalanta vs Inter',p:'BTTS · FT 4–4',o:1.70},
-      {m:'Hull City vs Brighton',p:'Under 2.5 · FT 2–0',o:2.11}]},
+    {ico:'⚡',name:'Regular Ticket',total:6.23,picks:[
+      {m:'Nottingham Forest vs Chelsea',p:'Home Win · FT 3–2',o:null},
+      {m:'Levante vs Racing Santander',p:'Away Win · FT 1–3',o:null},
+      {m:'Werder Bremen vs M\'gladbach',p:'BTTS · FT 3–3',o:null}]},
     {ico:'👑',name:'VIP Ticket',total:17.89,picks:[
       {m:'Juventus vs Venezia',p:'Home Win & Over 2.5',o:2.10},
       {m:'Barcelona vs Villarreal',p:'Home Win & BTTS · FT 3–2',o:3.55},
@@ -1283,7 +1283,7 @@ body{background:var(--bg);}
     tk.picks.forEach(function(p,i){
       later(function(){
         var r=document.createElement('div');r.className='slip-row';
-        r.innerHTML='<div><div class="slip-match">'+p.m+'</div><div class="slip-pick">'+p.p+'</div></div><div class="slip-right"><span class="slip-ok">WON</span><div class="slip-odd">'+p.o.toFixed(2)+'</div></div>';
+        r.innerHTML='<div><div class="slip-match">'+p.m+'</div><div class="slip-pick">'+p.p+'</div></div><div class="slip-right"><span class="slip-ok">WON</span><div class="slip-odd">'+(p.o==null?'—':p.o.toFixed(2))+'</div></div>';
         body.appendChild(r);
         requestAnimationFrame(function(){requestAnimationFrame(function(){r.classList.add('in');});});
       },300+i*gap);
@@ -1382,12 +1382,12 @@ body{background:var(--bg);}
           <div class="rc-date">Yesterday</div>
         </div>
         <div class="rc-rows">
-          <div class="rc-row"><div><div class="rc-match">Getafe vs Atletico Madrid</div><div class="rc-pred">Away Win · FT 0–3</div></div><div class="rc-odd">@2.20</div><div class="rc-won">WON</div></div>
-          <div class="rc-row"><div><div class="rc-match">Atalanta vs Inter</div><div class="rc-pred">BTTS · FT 4–4</div></div><div class="rc-odd">@1.70</div><div class="rc-won">WON</div></div>
-          <div class="rc-row"><div><div class="rc-match">Hull City vs Brighton</div><div class="rc-pred">Under 2.5 · FT 2–0</div></div><div class="rc-odd">@2.11</div><div class="rc-won">WON</div></div>
+          <div class="rc-row"><div><div class="rc-match">Nottingham Forest vs Chelsea</div><div class="rc-pred">Home Win · FT 3–2</div></div><div class="rc-odd">—</div><div class="rc-won">WON</div></div>
+          <div class="rc-row"><div><div class="rc-match">Levante vs Racing Santander</div><div class="rc-pred">Away Win · FT 1–3</div></div><div class="rc-odd">—</div><div class="rc-won">WON</div></div>
+          <div class="rc-row"><div><div class="rc-match">Werder Bremen vs M’gladbach</div><div class="rc-pred">BTTS · FT 3–3</div></div><div class="rc-odd">—</div><div class="rc-won">WON</div></div>
         </div>
         <div class="rc-foot">
-          <div><div class="rc-odds-l">Total Odds</div><div class="rc-odds-n">7.89</div></div>
+          <div><div class="rc-odds-l">Total Odds</div><div class="rc-odds-n">6.23</div></div>
           <div class="rc-all">✓ 3/3 Won</div>
         </div>
       </div>
