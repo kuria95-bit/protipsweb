@@ -51,7 +51,7 @@ async function requireAdmin(req, res, next) {
   }
 
   const authorization = req.get("authorization") || "";
-  const match = authorization.match(/^Bearer\\s+(.+)$/i);
+  const match = authorization.match(/^Bearer\s+(.+)$/i);
   if (!match) {
     return res.status(401).json({ error: "Sign in is required." });
   }
