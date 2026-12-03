@@ -35,6 +35,48 @@ const supabase = supabaseUrl && supabaseServiceRoleKey
     })
   : null;
 
+// Verify the Supabase access token and look up the account's server-controlled role.
+async function requireAdmin(req, res, next) {
+  if (!supabase) {
+    return res.status(503).json({ error: "Authentication service is not configured." });
+  }
+
+  const authorization = req.get("authorization") || "";
+  const match = authorization.match(/^Bearer\s+(.+)$/i);
+  if (!match) {
+    return res.status(401).json({ error: "Sign in is required." });
+  }
+
+  try {
+    const { data: userData, error: authError } = await supabase.auth.getUser(match[1]);
+    if (authError || !userData?.user?.id) {
+      return res.status(401).json({ error: "Your session is invalid or expired." });
+    }
+
+    const { data: admin, error: adminError } = await supabase
+      .from("admin_users")
+      .select("user_id, email, role, active")
+      .eq("user_id", userData.user.id)
+      .eq("active", true)
+      .maybeSingle();
+
+    if (adminError) {
+      console.error("Admin lookup failed:", adminError.message);
+      return res.status(500).json({ error: "Could not verify administrator access." });
+    }
+
+    if (!admin || admin.role !== "owner") {
+      return res.status(403).json({ error: "Administrator access denied." });
+    }
+
+    req.admin = { id: admin.user_id, email: admin.email, role: admin.role };
+    return next();
+  } catch (error) {
+    console.error("Admin authentication failed:", error.message);
+    return res.status(500).json({ error: "Administrator authentication failed." });
+  }
+}
+
 app.get("/", (_req, res) => {
   res.json({
     service: "Pro Tipsters Payment API",
@@ -67,6 +109,11 @@ app.get("/health/database", async (_req, res) => {
   }
 
   return res.json({ status: "ok", database: "connected" });
+});
+
+// Protected identity check for the private administrator dashboard.
+app.get("/admin/me", requireAdmin, (req, res) => {
+  res.json({ authenticated: true, admin: req.admin });
 });
 
 app.use((err, _req, res, _next) => {
