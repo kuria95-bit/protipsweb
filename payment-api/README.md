@@ -19,6 +19,7 @@ Add these in the new Render service's Environment page:
 - `ALLOWED_ORIGINS=https://protipsweb.onrender.com`
 - `SUPABASE_URL`
 - `SUPABASE_SERVICE_ROLE_KEY`
+- `SUPABASE_ANON_KEY` (public anon/publishable key used by the admin sign-in page)
 
 Use the Supabase project URL and the server-side **service_role secret** key. Never put the service-role key in frontend code, GitHub, or chat.
 
