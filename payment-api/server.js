@@ -1,5 +1,6 @@
 require("dotenv").config();
 
+const path = require("path");
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
@@ -13,7 +14,17 @@ const allowedOrigins = (process.env.ALLOWED_ORIGINS || "")
   .map((origin) => origin.trim())
   .filter(Boolean);
 
-app.use(helmet());
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
+
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      "connect-src": ["'self'", ...(supabaseUrl ? [supabaseUrl] : [])]
+    }
+  }
+}));
 app.use(cors({
   origin(origin, callback) {
     // Allow server-to-server and local health checks without an Origin header.
@@ -25,9 +36,7 @@ app.use(cors({
 }));
 app.use(express.json({ limit: "20kb" }));
 app.use(rateLimit({ windowMs: 60 * 1000, limit: 60 }));
-
-const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+app.use(express.static(path.join(__dirname, "public")));
 
 const supabase = supabaseUrl && supabaseServiceRoleKey
   ? createClient(supabaseUrl, supabaseServiceRoleKey, {
@@ -42,7 +51,7 @@ async function requireAdmin(req, res, next) {
   }
 
   const authorization = req.get("authorization") || "";
-  const match = authorization.match(/^Bearer\s+(.+)$/i);
+  const match = authorization.match(/^Bearer\\s+(.+)$/i);
   if (!match) {
     return res.status(401).json({ error: "Sign in is required." });
   }
@@ -109,6 +118,19 @@ app.get("/health/database", async (_req, res) => {
   }
 
   return res.json({ status: "ok", database: "connected" });
+});
+
+app.get("/admin", (_req, res) => {
+  res.sendFile(path.join(__dirname, "public", "admin.html"));
+});
+
+// Only the public/publishable Supabase key is returned to the browser.
+// The service-role key remains exclusively on this server.
+app.get("/admin/config", (_req, res) => {
+  if (!supabaseUrl || !supabaseAnonKey) {
+    return res.status(503).json({ error: "Admin login configuration is incomplete." });
+  }
+  return res.json({ supabaseUrl, anonKey: supabaseAnonKey });
 });
 
 // Protected identity check for the private administrator dashboard.
