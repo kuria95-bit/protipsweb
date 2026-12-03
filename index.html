@@ -1238,19 +1238,20 @@ body{background:var(--bg);}
 (function(){
   var STAKES=[100,200,300,400,500],round=0,STAKE=200;
   var TICKETS=[
-    {ico:'⚡',name:'Regular Ticket',total:6.23,picks:[
-      {m:'Nottingham Forest vs Chelsea',p:'Home Win · FT 3–2',o:null},
-      {m:'Levante vs Racing Santander',p:'Away Win · FT 1–3',o:null},
-      {m:'Werder Bremen vs M\'gladbach',p:'BTTS · FT 3–3',o:null}]},
-    {ico:'👑',name:'VIP Ticket',total:17.89,picks:[
-      {m:'Juventus vs Venezia',p:'Home Win & Over 2.5',o:2.10},
-      {m:'Barcelona vs Villarreal',p:'Home Win & BTTS · FT 3–2',o:3.55},
-      {m:'Osasuna vs Malaga',p:'Home Win & Under 2.5',o:2.40}]},
-    {ico:'💎',name:'VVIP Ticket',total:28.43,picks:[
-      {m:'Marseille vs Le Mans',p:'Away Win & BTTS · FT 2–3',o:3.70},
-      {m:'Augsburg vs Mainz',p:'Home Win & BTTS · FT 3–1',o:2.90},
-      {m:'Werder Bremen vs M\'gladbach',p:'Draw & BTTS · FT 3–3',o:2.65}]}
-  ];
+    {ico:'⚡',name:'Regular Ticket',total:8.56,picks:[
+      {m:'Manchester City vs Leeds United',p:'Home Win · FT 2–0',o:null},
+      {m:'Real Sociedad vs Real Madrid',p:'Away Win · FT 0–4',o:null},
+      {m:'Dundee FC vs Celtic',p:'Away Win · FT 1–3',o:null}]},
+    {ico:'👑',name:'VIP Ticket',total:16.78,picks:[
+      {m:'Liverpool vs Sunderland',p:'Home Win & BTTS · FT 2–1',o:null},
+      {m:'Chelsea vs Crystal Palace',p:'Home Win & BTTS · FT 2–1',o:null},
+      {m:'Newcastle United vs Manchester United',p:'Home Win & BTTS · FT 2–1',o:null}]},
+    {ico:'💎',name:'VVIP Ticket',total:33.75,picks:[
+      {m:'Barcelona vs Atlético Madrid',p:'Home Win & BTTS · FT 2–1',o:null},
+      {m:'Hearts vs Aberdeen',p:'Home Win & BTTS · FT 4–1',o:null},
+      {m:'Eintracht Frankfurt vs Borussia Dortmund',p:'Home Win & BTTS · FT 5–2',o:null},
+      {m:'Dundee FC vs Celtic',p:'Away Win & BTTS · FT 1–3',o:null}]}
+
   var body=document.getElementById('slip-body'),
       tot=document.getElementById('slip-total'),
       stk=document.getElementById('slip-stake'),
@@ -1373,55 +1374,55 @@ body{background:var(--bg);}
 <!-- DAILY PRODUCTS -->
 <!-- RECENT RESULTS -->
 <section class="compact-results">
-  <div class="section-label">Recent Results</div>
+  <div class="section-label">Yesterday's Performance · 2 December 2026</div>
   <div class="results" style="padding:0;">
     <div class="results-stack">
       <div class="result-card">
         <div class="rc-head">
-          <div class="rc-title">⚡ Regular Ticket · All 3 Won</div>
+          <div class="rc-title">⚡ Regular Ticket · 3/3 Won</div>
           <div class="rc-date">Yesterday</div>
         </div>
         <div class="rc-rows">
-          <div class="rc-row"><div><div class="rc-match">Nottingham Forest vs Chelsea</div><div class="rc-pred">Home Win · FT 3–2</div></div><div class="rc-odd">—</div><div class="rc-won">WON</div></div>
-          <div class="rc-row"><div><div class="rc-match">Levante vs Racing Santander</div><div class="rc-pred">Away Win · FT 1–3</div></div><div class="rc-odd">—</div><div class="rc-won">WON</div></div>
-          <div class="rc-row"><div><div class="rc-match">Werder Bremen vs M’gladbach</div><div class="rc-pred">BTTS · FT 3–3</div></div><div class="rc-odd">—</div><div class="rc-won">WON</div></div>
+          <div class="rc-row"><div><div class="rc-match">Manchester City vs Leeds United</div><div class="rc-pred">Home Win · FT 2–0</div></div><div class="rc-odd">—</div><div class="rc-won">WON</div></div>
+          <div class="rc-row"><div><div class="rc-match">Real Sociedad vs Real Madrid</div><div class="rc-pred">Away Win · FT 0–4</div></div><div class="rc-odd">—</div><div class="rc-won">WON</div></div>
+          <div class="rc-row"><div><div class="rc-match">Dundee FC vs Celtic</div><div class="rc-pred">Away Win · FT 1–3</div></div><div class="rc-odd">—</div><div class="rc-won">WON</div></div>
         </div>
         <div class="rc-foot">
-          <div><div class="rc-odds-l">Total Odds</div><div class="rc-odds-n">6.23</div></div>
+          <div><div class="rc-odds-l">Total Odds</div><div class="rc-odds-n">8.56</div></div>
           <div class="rc-all">✓ 3/3 Won</div>
         </div>
       </div>
 
-
       <div class="result-card rc-vip">
         <div class="rc-head">
-          <div class="rc-title">👑 VIP Ticket · All 3 Won</div>
+          <div class="rc-title">👑 VIP Ticket · 3/3 Won</div>
           <div class="rc-date">Yesterday</div>
         </div>
         <div class="rc-rows">
-          <div class="rc-row"><div><div class="rc-match">Sabah FC vs Barcelona</div><div class="rc-pred">Away Win &amp; BTTS · FT 1–4</div></div><div class="rc-won">WON</div></div>
-          <div class="rc-row"><div><div class="rc-match">Slavia vs Prague</div><div class="rc-pred">Away Win &amp; No GG · FT 0–1</div></div><div class="rc-won">WON</div></div>
-          <div class="rc-row"><div><div class="rc-match">Atlético Madrid vs Viking</div><div class="rc-pred">Home Win &amp; Under 2.5 Goals · FT 2–0</div></div><div class="rc-won">WON</div></div>
+          <div class="rc-row"><div><div class="rc-match">Liverpool vs Sunderland</div><div class="rc-pred">Home Win &amp; BTTS · FT 2–1</div></div><div class="rc-won">WON</div></div>
+          <div class="rc-row"><div><div class="rc-match">Chelsea vs Crystal Palace</div><div class="rc-pred">Home Win &amp; BTTS · FT 2–1</div></div><div class="rc-won">WON</div></div>
+          <div class="rc-row"><div><div class="rc-match">Newcastle United vs Manchester United</div><div class="rc-pred">Home Win &amp; BTTS · FT 2–1</div></div><div class="rc-won">WON</div></div>
         </div>
         <div class="rc-foot">
-          <div><div class="rc-odds-l">Total Odds</div><div class="rc-odds-n">17.56</div></div>
+          <div><div class="rc-odds-l">Total Odds</div><div class="rc-odds-n">16.78</div></div>
           <div class="rc-all">✓ 3/3 Won</div>
         </div>
       </div>
 
       <div class="result-card rc-vvip">
         <div class="rc-head">
-          <div class="rc-title">💎 VVIP Ticket · All 3 Won</div>
+          <div class="rc-title">💎 VVIP Ticket · 4/4 Won</div>
           <div class="rc-date">Yesterday</div>
         </div>
         <div class="rc-rows">
-          <div class="rc-row"><div><div class="rc-match">Inter vs Stuttgart</div><div class="rc-pred">Home Win &amp; No GG · FT 2–0</div></div><div class="rc-won">WON</div></div>
-          <div class="rc-row"><div><div class="rc-match">Brugge vs Liverpool</div><div class="rc-pred">Away Win &amp; Over 2.5 Goals · FT 0–3</div></div><div class="rc-won">WON</div></div>
-          <div class="rc-row"><div><div class="rc-match">Werder Bremen vs M’gladbach</div><div class="rc-pred">Draw &amp; BTTS · FT 3–3</div></div><div class="rc-won">WON</div></div>
+          <div class="rc-row"><div><div class="rc-match">Barcelona vs Atlético Madrid</div><div class="rc-pred">Home Win &amp; BTTS · FT 2–1</div></div><div class="rc-won">WON</div></div>
+          <div class="rc-row"><div><div class="rc-match">Hearts vs Aberdeen</div><div class="rc-pred">Home Win &amp; BTTS · FT 4–1</div></div><div class="rc-won">WON</div></div>
+          <div class="rc-row"><div><div class="rc-match">Eintracht Frankfurt vs Borussia Dortmund</div><div class="rc-pred">Home Win &amp; BTTS · FT 5–2</div></div><div class="rc-won">WON</div></div>
+          <div class="rc-row"><div><div class="rc-match">Dundee FC vs Celtic</div><div class="rc-pred">Away Win &amp; BTTS · FT 1–3</div></div><div class="rc-won">WON</div></div>
         </div>
         <div class="rc-foot">
-          <div><div class="rc-odds-l">Total Odds</div><div class="rc-odds-n">23.78</div></div>
-          <div class="rc-all">✓ 3/3 Won</div>
+          <div><div class="rc-odds-l">Total Odds</div><div class="rc-odds-n">33.75</div></div>
+          <div class="rc-all">✓ 4/4 Won</div>
         </div>
       </div>
     </div>
