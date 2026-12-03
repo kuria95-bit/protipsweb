@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>Pro Tipsters | Admin</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <div class="mark">PT</div>
+      <div><p class="eyebrow">PRO TIPSTERS</p><h1>Owner Console</h1></div>
+    </header>
+
+    <section id="login-panel" class="panel">
+      <p class="eyebrow gold">PRIVATE ADMIN ACCESS</p>
+      <h2>Sign in</h2>
+      <p class="muted">This area is restricted to the Pro Tipsters owner.</p>
+      <form id="login-form">
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="username" value="paulkuria5853@gmail.com" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button id="login-button" type="submit">Sign in securely</button>
+        <p id="login-message" class="message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="dashboard-panel" class="panel hidden">
+      <div class="dashboard-head">
+        <div><p class="eyebrow gold">OWNER ACCOUNT</p><h2>Welcome back</h2><p id="admin-email" class="muted"></p></div>
+        <button id="logout-button" class="secondary" type="button">Sign out</button>
+      </div>
+      <div class="status"><span class="dot"></span> Owner access verified</div>
+      <h3>Admin workspace</h3>
+      <p class="muted">Your private console is connected. The management modules will be enabled after each backend action is secured and tested.</p>
+      <div class="module-grid">
+        <article><span>01</span><h4>Packages</h4><p>Prices and access durations</p><small>Coming next</small></article>
+        <article><span>02</span><h4>Jackpot schedule</h4><p>Midweek JP and Mega JP closing times</p><small>Coming next</small></article>
+        <article><span>03</span><h4>Customers</h4><p>Customer and subscription records</p><small>Coming next</small></article>
+        <article><span>04</span><h4>Payments</h4><p>M-Pesa payment history</p><small>Coming next</small></article>
+      </div>
+    </section>
+    <footer>Pro Tipsters · Private administration</footer>
+  </main>
+</body>
+</html>
