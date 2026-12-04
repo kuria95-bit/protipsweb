@@ -38,10 +38,10 @@
       <h3>Admin workspace</h3>
       <p class="muted">Your private console is connected. The management modules will be enabled after each backend action is secured and tested.</p>
       <div class="module-grid">
-        <article><span>01</span><h4>Packages</h4><p>Prices and access durations</p><small>Coming next</small></article>
-        <article><span>02</span><h4>Jackpot schedule</h4><p>Midweek JP and Mega JP closing times</p><small>Coming next</small></article>
-        <article><span>03</span><h4>Customers</h4><p>Customer and subscription records</p><small>Coming next</small></article>
-        <article><span>04</span><h4>Payments</h4><p>M-Pesa payment history</p><small>Coming next</small></article>
+        <article><span>01</span><h4>Packages</h4><p>Prices and access durations</p><small>Active</small></article>
+        <article><span>02</span><h4>Jackpot schedule</h4><p>Midweek JP and Mega JP closing times</p><small>Active</small></article>
+        <article><span>03</span><h4>Customers</h4><p>Customer and subscription records</p><small>Read only</small></article>
+        <article><span>04</span><h4>Payments</h4><p>M-Pesa payment history</p><small>Read only</small></article>
       </div>
 
       <section id="package-manager" class="package-manager hidden">
@@ -54,6 +54,18 @@
         <div class="section-head"><div><p class="eyebrow gold">KENYA TIME</p><h3>Jackpot closing schedules</h3><p class="muted">Set the closing date and time for each jackpot. Maximum access periods remain fixed.</p></div><button id="refresh-schedules" class="secondary" type="button">Refresh</button></div>
         <p id="schedule-message" class="message" role="status" aria-live="polite"></p>
         <div id="schedule-list" class="schedule-list"><p class="muted">Loading schedules…</p></div>
+      </section>
+
+      <section id="records-manager" class="package-manager hidden">
+        <div class="section-head"><div><p class="eyebrow gold">LIVE DATABASE · READ ONLY</p><h3>Customers & subscriptions</h3><p class="muted">Recent customer and subscription records. This view does not change access.</p></div><button id="refresh-records" class="secondary" type="button">Refresh records</button></div>
+        <p id="records-message" class="message" role="status" aria-live="polite"></p>
+        <h4>Customers</h4><div id="customer-list" class="data-table-wrap"><p class="muted">Loading customers…</p></div>
+        <h4>Subscriptions</h4><div id="subscription-list" class="data-table-wrap"><p class="muted">Loading subscriptions…</p></div>
+      </section>
+      <section id="payments-manager" class="package-manager hidden">
+        <div class="section-head"><div><p class="eyebrow gold">LIVE DATABASE · READ ONLY</p><h3>Payment history</h3><p class="muted">Recent payment records and M-Pesa references. No payment records can be edited here.</p></div><button id="refresh-payments" class="secondary" type="button">Refresh payments</button></div>
+        <p id="payments-message" class="message" role="status" aria-live="polite"></p>
+        <div id="payment-list" class="data-table-wrap"><p class="muted">Loading payments…</p></div>
       </section>
     </section>
     <footer>Pro Tipsters · Private administration</footer>
