@@ -10,6 +10,8 @@ function showLogin(message = "") {
   dashboardPanel.classList.add("hidden");
   document.getElementById("package-manager").classList.add("hidden");
   document.getElementById("schedule-manager").classList.add("hidden");
+  document.getElementById("records-manager").classList.add("hidden");
+  document.getElementById("payments-manager").classList.add("hidden");
   loginPanel.classList.remove("hidden");
   loginMessage.textContent = message;
 }
@@ -17,6 +19,8 @@ function showDashboard(admin) {
   loginPanel.classList.add("hidden");
   document.getElementById("package-manager").classList.remove("hidden");
   document.getElementById("schedule-manager").classList.remove("hidden");
+  document.getElementById("records-manager").classList.remove("hidden");
+  document.getElementById("payments-manager").classList.remove("hidden");
   dashboardPanel.classList.remove("hidden");
   document.getElementById("admin-email").textContent = admin.email + " · " + admin.role;
 }
@@ -160,6 +164,73 @@ async function loadSchedules() {
 document.getElementById("refresh-schedules").addEventListener("click", loadSchedules);
 
 
+
+function renderDataTable(targetId, rows, columns) {
+  const target = document.getElementById(targetId);
+  target.replaceChildren();
+  if (!rows.length) {
+    const empty = document.createElement("p");
+    empty.className = "muted";
+    empty.textContent = "No records found yet.";
+    target.append(empty);
+    return;
+  }
+  const table = document.createElement("table");
+  table.className = "records-table";
+  const head = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  columns.forEach(([key, label]) => {
+    const th = document.createElement("th");
+    th.textContent = label;
+    headRow.append(th);
+  });
+  head.append(headRow);
+  const body = document.createElement("tbody");
+  rows.forEach((record) => {
+    const tr = document.createElement("tr");
+    columns.forEach(([key]) => {
+      const td = document.createElement("td");
+      const value = record[key];
+      td.textContent = value == null || value === "" ? "—" :
+        (key.endsWith("_at") ? new Date(value).toLocaleString() : String(value));
+      tr.append(td);
+    });
+    body.append(tr);
+  });
+  table.append(head, body);
+  target.append(table);
+}
+async function loadRecords() {
+  const message = document.getElementById("records-message");
+  message.textContent = "Loading records…";
+  try {
+    const [customers, subscriptions] = await Promise.all([
+      apiRequest("/admin/customers"), apiRequest("/admin/subscriptions")
+    ]);
+    renderDataTable("customer-list", customers.customers || [], [
+      ["email","Email"],["phone","Phone"],["firebase_uid","Firebase UID"],["created_at","Registered"]
+    ]);
+    renderDataTable("subscription-list", subscriptions.subscriptions || [], [
+      ["id","Subscription ID"],["customer_id","Customer ID"],["package_id","Package ID"],["payment_id","Payment ID"]
+    ]);
+    message.textContent = "Customer and subscription records loaded.";
+  } catch (error) { message.textContent = error.message; }
+}
+async function loadPayments() {
+  const message = document.getElementById("payments-message");
+  message.textContent = "Loading payments…";
+  try {
+    const data = await apiRequest("/admin/payments");
+    renderDataTable("payment-list", data.payments || [], [
+      ["phone","Phone"],["amount_kes","Amount (KSh)"],["status","Status"],
+      ["mpesa_receipt","M-Pesa receipt"],["created_at","Created"],["completed_at","Completed"]
+    ]);
+    message.textContent = "Payment history loaded.";
+  } catch (error) { message.textContent = error.message; }
+}
+document.getElementById("refresh-records").addEventListener("click", loadRecords);
+document.getElementById("refresh-payments").addEventListener("click", loadPayments);
+
 async function start() {
   try {
     const response = await fetch("/admin/config");
@@ -174,6 +245,8 @@ async function start() {
         showDashboard(admin);
         await loadPackages();
         await loadSchedules();
+        await loadRecords();
+        await loadPayments();
         return;
       } catch (_) {
         sessionStorage.removeItem(tokenKey);
@@ -212,6 +285,8 @@ loginForm.addEventListener("submit", async (event) => {
     showDashboard(admin);
     await loadPackages();
     await loadSchedules();
+    await loadRecords();
+    await loadPayments();
   } catch (error) {
     sessionStorage.removeItem(tokenKey);
     showLogin(error.message);
