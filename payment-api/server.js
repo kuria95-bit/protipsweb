@@ -138,6 +138,43 @@ app.get("/admin/me", requireAdmin, (req, res) => {
   res.json({ authenticated: true, admin: req.admin });
 });
 
+
+
+// Owner-only package management. Prices and durations are validated server-side.
+app.get("/admin/packages", requireAdmin, async (_req, res) => {
+  const { data, error } = await supabase
+    .from("packages")
+    .select("id, name, price_kes, duration_days, active")
+    .order("price_kes", { ascending: true });
+  if (error) {
+    console.error("Package list failed:", error.message);
+    return res.status(500).json({ error: "Could not load packages." });
+  }
+  return res.json({ packages: data || [] });
+});
+
+app.put("/admin/packages/:id", requireAdmin, async (req, res) => {
+  const { name, price_kes, duration_days, active } = req.body || {};
+  if (typeof name !== "string" || !name.trim() || name.trim().length > 60 ||
+      !Number.isInteger(price_kes) || price_kes < 1 || price_kes > 1000000 ||
+      !Number.isInteger(duration_days) || duration_days < 1 || duration_days > 365 ||
+      typeof active !== "boolean") {
+    return res.status(400).json({ error: "Enter a valid name, price, duration and active status." });
+  }
+  const { data, error } = await supabase
+    .from("packages")
+    .update({ name: name.trim(), price_kes, duration_days, active })
+    .eq("id", req.params.id)
+    .select("id, name, price_kes, duration_days, active")
+    .maybeSingle();
+  if (error) {
+    console.error("Package update failed:", error.message);
+    return res.status(500).json({ error: "Could not save package changes." });
+  }
+  if (!data) return res.status(404).json({ error: "Package not found." });
+  return res.json({ package: data, message: "Package saved." });
+});
+
 app.use((err, _req, res, _next) => {
   console.error("Request error:", err.message);
   res.status(500).json({ error: "Internal server error" });
