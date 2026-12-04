@@ -6,6 +6,7 @@ const cors = require("cors");
 const helmet = require("helmet");
 const { rateLimit } = require("express-rate-limit");
 const { createClient } = require("@supabase/supabase-js");
+const admin = require("firebase-admin");
 
 const app = express();
 const PORT = Number(process.env.PORT || 10000);
@@ -37,6 +38,32 @@ app.use(cors({
 app.use(express.json({ limit: "20kb" }));
 app.use(rateLimit({ windowMs: 60 * 1000, limit: 60 }));
 app.use(express.static(path.join(__dirname, "public")));
+
+// Firebase Admin verifies customer identity tokens issued by the existing Pro Tipsters app.
+let firebaseAdminReady = false;
+try {
+  const serviceAccountText = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+  if (serviceAccountText) {
+    const serviceAccount = JSON.parse(serviceAccountText);
+    if (serviceAccount.private_key) serviceAccount.private_key = serviceAccount.private_key.replace(/\\\\n/g, "\\n");
+    admin.initializeApp({ credential: admin.credential.cert(serviceAccount) });
+    firebaseAdminReady = true;
+  }
+} catch (error) {
+  console.error("Firebase Admin configuration is invalid:", error.message);
+}
+
+async function requireFirebaseCustomer(req, res, next) {
+  if (!firebaseAdminReady) return res.status(503).json({ error: "Customer authentication is not configured." });
+  const match = (req.get("authorization") || "").match(/^Bearer\\s+(.+)$/i);
+  if (!match) return res.status(401).json({ error: "Customer sign-in is required." });
+  try {
+    req.firebaseUser = await admin.auth().verifyIdToken(match[1]);
+    return next();
+  } catch (_error) {
+    return res.status(401).json({ error: "Customer session is invalid or expired." });
+  }
+}
 
 const supabase = supabaseUrl && supabaseServiceRoleKey
   ? createClient(supabaseUrl, supabaseServiceRoleKey, {
@@ -94,7 +121,7 @@ app.get("/", (_req, res) => {
   });
 });
 
-app.get("/health", (_req, res) => {
+app.get("/health/firebase", (_req, res) => {\n  res.status(firebaseAdminReady ? 200 : 503).json({ status: firebaseAdminReady ? "configured" : "not_configured" });\n});\n\napp.get("/customer/me", requireFirebaseCustomer, (req, res) => {\n  res.json({ authenticated: true, uid: req.firebaseUser.uid, email: req.firebaseUser.email || null });\n});\n\napp.get("/health", (_req, res) => {
   res.json({ status: "ok", service: "pro-tipsters-payment-api" });
 });
 
