@@ -121,7 +121,15 @@ app.get("/", (_req, res) => {
   });
 });
 
-app.get("/health/firebase", (_req, res) => {\n  res.status(firebaseAdminReady ? 200 : 503).json({ status: firebaseAdminReady ? "configured" : "not_configured" });\n});\n\napp.get("/customer/me", requireFirebaseCustomer, (req, res) => {\n  res.json({ authenticated: true, uid: req.firebaseUser.uid, email: req.firebaseUser.email || null });\n});\n\napp.get("/health", (_req, res) => {
+app.get("/health/firebase", (_req, res) => {
+  res.status(firebaseAdminReady ? 200 : 503).json({ status: firebaseAdminReady ? "configured" : "not_configured" });
+});
+
+app.get("/customer/me", requireFirebaseCustomer, (req, res) => {
+  res.json({ authenticated: true, uid: req.firebaseUser.uid, email: req.firebaseUser.email || null });
+});
+
+app.get("/health", (_req, res) => {
   res.json({ status: "ok", service: "pro-tipsters-payment-api" });
 });
 
