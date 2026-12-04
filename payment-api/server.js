@@ -205,6 +205,41 @@ app.put("/admin/jackpot-schedules/:code", requireAdmin, async (req, res) => {
   return res.json({ schedule: data, message: "Jackpot schedule saved." });
 });
 
+
+// Owner-only read views. Select only columns confirmed in the database schema.
+app.get("/admin/customers", requireAdmin, async (_req, res) => {
+  const { data, error } = await supabase.from("customers")
+    .select("id, firebase_uid, email, phone, created_at")
+    .order("created_at", { ascending: false }).limit(200);
+  if (error) {
+    console.error("Customer list failed:", error.message);
+    return res.status(500).json({ error: "Could not load customers." });
+  }
+  return res.json({ customers: data || [] });
+});
+
+app.get("/admin/payments", requireAdmin, async (_req, res) => {
+  const { data, error } = await supabase.from("payments")
+    .select("id, customer_id, package_id, phone, amount_kes, checkout_request_id, merchant_request_id, mpesa_receipt, status, created_at, completed_at")
+    .order("created_at", { ascending: false }).limit(200);
+  if (error) {
+    console.error("Payment list failed:", error.message);
+    return res.status(500).json({ error: "Could not load payments." });
+  }
+  return res.json({ payments: data || [] });
+});
+
+app.get("/admin/subscriptions", requireAdmin, async (_req, res) => {
+  const { data, error } = await supabase.from("subscriptions")
+    .select("id, customer_id, package_id, payment_id")
+    .limit(200);
+  if (error) {
+    console.error("Subscription list failed:", error.message);
+    return res.status(500).json({ error: "Could not load subscriptions." });
+  }
+  return res.json({ subscriptions: data || [] });
+});
+
 app.use((err, _req, res, _next) => {
   console.error("Request error:", err.message);
   res.status(500).json({ error: "Internal server error" });
