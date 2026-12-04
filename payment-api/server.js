@@ -392,50 +392,51 @@ app.post("/payments/stk", requireFirebaseCustomer, async (req, res) => {
 // Public Safaricom callback. A subscription is created only after the callback matches
 // the pending checkout, amount and phone. Repeated callbacks do not create duplicates.
 app.post("/mpesa/callback", async (req, res) => {
+  if (!supabase) return res.status(503).json({ ResultCode: 1, ResultDesc: "Payment database unavailable" });
   try {
     const callback = req.body && req.body.Body && req.body.Body.stkCallback;
-    if (!callback || !callback.CheckoutRequestID) return res.json({ ResultCode: 0, ResultDesc: "Accepted" });
+    if (!callback || !callback.CheckoutRequestID) {
+      return res.status(400).json({ ResultCode: 1, ResultDesc: "Invalid callback payload" });
+    }
+
     const { data: payment, error } = await supabase.from("payments")
-      .select("id, customer_id, package_id, phone, amount_kes, status")
+      .select("id, phone, amount_kes, status")
       .eq("checkout_request_id", callback.CheckoutRequestID).maybeSingle();
-    if (error || !payment) return res.json({ ResultCode: 0, ResultDesc: "Accepted" });
+    if (error) throw new Error("Could not look up callback payment.");
+    if (!payment) return res.json({ ResultCode: 0, ResultDesc: "Unknown checkout acknowledged" });
     if (payment.status === "completed" || payment.status === "failed") {
       return res.json({ ResultCode: 0, ResultDesc: "Already processed" });
     }
+
     if (Number(callback.ResultCode) !== 0) {
-      await supabase.from("payments").update({ status: "failed" }).eq("id", payment.id);
+      const { error: failedError } = await supabase.from("payments")
+        .update({ status: "failed" }).eq("id", payment.id).eq("status", "pending");
+      if (failedError) throw new Error("Could not record failed payment.");
       return res.json({ ResultCode: 0, ResultDesc: "Accepted" });
     }
+
     const items = callback.CallbackMetadata && callback.CallbackMetadata.Item || [];
     const meta = Object.fromEntries(items.map((item) => [item.Name, item.Value]));
     const receipt = String(meta.MpesaReceiptNumber || "");
     const paidAmount = Number(meta.Amount);
     const paidPhone = String(meta.PhoneNumber || "");
-    if (!receipt || paidAmount !== Number(payment.amount_kes) || paidPhone !== payment.phone) {
+    if (!receipt || !Number.isFinite(paidAmount) ||
+        paidAmount !== Number(payment.amount_kes) || paidPhone !== payment.phone) {
       console.error("M-Pesa callback validation mismatch for payment:", payment.id);
-      return res.json({ ResultCode: 0, ResultDesc: "Accepted" });
+      return res.status(400).json({ ResultCode: 1, ResultDesc: "Payment details did not match" });
     }
-    const { data: existing } = await supabase.from("subscriptions")
-      .select("id").eq("payment_id", payment.id).maybeSingle();
-    if (!existing) {
-      const { data: pkg, error: pkgError } = await supabase.from("packages")
-        .select("duration_days").eq("id", payment.package_id).single();
-      if (pkgError || !pkg) throw new Error("Package lookup failed during callback.");
-      const start = new Date();
-      const expiry = new Date(start.getTime() + Number(pkg.duration_days) * 86400000);
-      const { error: subError } = await supabase.from("subscriptions").insert({
-        customer_id: payment.customer_id, package_id: payment.package_id, payment_id: payment.id,
-        starts_at: start.toISOString(), expires_at: expiry.toISOString(), status: "active"
-      });
-      if (subError) throw new Error("Subscription activation failed.");
-    }
-    await supabase.from("payments").update({
-      status: "completed", mpesa_receipt: receipt, completed_at: new Date().toISOString()
-    }).eq("id", payment.id);
+
+    const { error: finalizeError } = await supabase.rpc("finalize_mpesa_payment", {
+      p_payment_id: payment.id,
+      p_receipt: receipt,
+      p_amount: paidAmount,
+      p_phone: paidPhone
+    });
+    if (finalizeError) throw new Error("Atomic payment finalization failed: " + finalizeError.message);
     return res.json({ ResultCode: 0, ResultDesc: "Accepted" });
   } catch (error) {
     console.error("M-Pesa callback processing failed:", error.message);
-    return res.json({ ResultCode: 0, ResultDesc: "Accepted" });
+    return res.status(500).json({ ResultCode: 1, ResultDesc: "Callback processing failed" });
   }
 });
 
