@@ -55,7 +55,7 @@ try {
 
 async function requireFirebaseCustomer(req, res, next) {
   if (!firebaseAdminReady) return res.status(503).json({ error: "Customer authentication is not configured." });
-  const match = (req.get("authorization") || "").match(/^Bearer\\s+(.+)$/i);
+  const match = (req.get("authorization") || "").match(/^Bearer\s+(.+)$/i);
   if (!match) return res.status(401).json({ error: "Customer sign-in is required." });
   try {
     req.firebaseUser = await admin.auth().verifyIdToken(match[1]);
