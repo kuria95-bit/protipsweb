@@ -8,11 +8,13 @@ const tokenKey = "pt_admin_access_token";
 
 function showLogin(message = "") {
   dashboardPanel.classList.add("hidden");
+  document.getElementById("package-manager").classList.add("hidden");
   loginPanel.classList.remove("hidden");
   loginMessage.textContent = message;
 }
 function showDashboard(admin) {
   loginPanel.classList.add("hidden");
+  document.getElementById("package-manager").classList.remove("hidden");
   dashboardPanel.classList.remove("hidden");
   document.getElementById("admin-email").textContent = admin.email + " · " + admin.role;
 }
