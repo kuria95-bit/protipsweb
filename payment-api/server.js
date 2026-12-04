@@ -175,6 +175,36 @@ app.put("/admin/packages/:id", requireAdmin, async (req, res) => {
   return res.json({ package: data, message: "Package saved." });
 });
 
+
+app.get("/admin/jackpot-schedules", requireAdmin, async (_req, res) => {
+  const { data, error } = await supabase.from("jackpot_schedules")
+    .select("jackpot_code, display_name, max_access_days, closes_at, active").order("jackpot_code");
+  if (error) {
+    console.error("Jackpot schedule list failed:", error.message);
+    return res.status(500).json({ error: "Could not load jackpot schedules." });
+  }
+  return res.json({ schedules: data || [] });
+});
+
+app.put("/admin/jackpot-schedules/:code", requireAdmin, async (req, res) => {
+  const { closes_at, active } = req.body || {};
+  if (!["midweek", "mega"].includes(req.params.code) ||
+      !(closes_at === null || (typeof closes_at === "string" && !Number.isNaN(Date.parse(closes_at)))) ||
+      typeof active !== "boolean") {
+    return res.status(400).json({ error: "Enter a valid closing date/time and active status." });
+  }
+  const { data, error } = await supabase.from("jackpot_schedules")
+    .update({ closes_at, active, updated_at: new Date().toISOString() })
+    .eq("jackpot_code", req.params.code)
+    .select("jackpot_code, display_name, max_access_days, closes_at, active").maybeSingle();
+  if (error) {
+    console.error("Jackpot schedule update failed:", error.message);
+    return res.status(500).json({ error: "Could not save jackpot schedule." });
+  }
+  if (!data) return res.status(404).json({ error: "Jackpot schedule not found." });
+  return res.json({ schedule: data, message: "Jackpot schedule saved." });
+});
+
 app.use((err, _req, res, _next) => {
   console.error("Request error:", err.message);
   res.status(500).json({ error: "Internal server error" });
