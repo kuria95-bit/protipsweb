@@ -276,6 +276,168 @@ app.get("/admin/subscriptions", requireAdmin, async (_req, res) => {
 });
 
 
+function normalizeKenyanPhone(input) {
+  const digits = String(input || "").replace(/\D/g, "");
+  if (/^0[17]\d{8}$/.test(digits)) return "254" + digits.slice(1);
+  if (/^254[17]\d{8}$/.test(digits)) return digits;
+  if (/^[17]\d{8}$/.test(digits)) return "254" + digits;
+  return null;
+}
+
+function darajaTimestamp() {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Nairobi", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+  }).formatToParts(new Date()).reduce((acc, part) => {
+    if (part.type !== "literal") acc[part.type] = part.value;
+    return acc;
+  }, {});
+  return parts.year + parts.month + parts.day + parts.hour + parts.minute + parts.second;
+}
+
+async function getDarajaToken() {
+  const base = process.env.DARAJA_ENV === "production"
+    ? "https://api.safaricom.co.ke"
+    : "https://sandbox.safaricom.co.ke";
+  const basic = Buffer.from(process.env.DARAJA_CONSUMER_KEY + ":" + process.env.DARAJA_CONSUMER_SECRET).toString("base64");
+  const response = await fetch(base + "/oauth/v1/generate?grant_type=client_credentials", {
+    headers: { Authorization: "Basic " + basic }
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || !data.access_token) throw new Error("Daraja authentication failed.");
+  return { token: data.access_token, base };
+}
+
+// Customer chooses only a package ID and phone. Price/duration are read from the database.
+app.post("/payments/stk", requireFirebaseCustomer, async (req, res) => {
+  if (!supabase) return res.status(503).json({ error: "Payment database is not configured." });
+  const phone = normalizeKenyanPhone(req.body && req.body.phone);
+  const packageId = String((req.body && req.body.package_id) || "");
+  if (!phone || !/^[0-9a-f-]{36}$/i.test(packageId)) {
+    return res.status(400).json({ error: "Enter a valid Kenyan phone number and select a package." });
+  }
+  const required = ["DARAJA_CONSUMER_KEY", "DARAJA_CONSUMER_SECRET", "DARAJA_SHORTCODE", "DARAJA_PASSKEY", "DARAJA_CALLBACK_URL"];
+  const missing = required.filter((key) => !process.env[key]);
+  if (missing.length || !["sandbox", "production"].includes(process.env.DARAJA_ENV)) {
+    return res.status(503).json({ error: "M-Pesa payment configuration is incomplete." });
+  }
+  try {
+    const { data: pkg, error: packageError } = await supabase.from("packages")
+      .select("id, name, price_kes, duration_days")
+      .eq("id", packageId).eq("active", true).maybeSingle();
+    if (packageError || !pkg) return res.status(400).json({ error: "Selected package is unavailable." });
+
+    let { data: customer, error: customerError } = await supabase.from("customers")
+      .select("id").eq("firebase_uid", req.firebaseUser.uid).maybeSingle();
+    if (customerError) throw new Error("Could not verify customer record.");
+    if (!customer) {
+      const { data: created, error: createError } = await supabase.from("customers").insert({
+        firebase_uid: req.firebaseUser.uid,
+        email: req.firebaseUser.email || null,
+        phone
+      }).select("id").single();
+      if (createError) throw new Error("Could not create customer record.");
+      customer = created;
+    } else {
+      await supabase.from("customers").update({ phone }).eq("id", customer.id);
+    }
+
+    const { data: payment, error: paymentError } = await supabase.from("payments").insert({
+      customer_id: customer.id, package_id: pkg.id, phone, amount_kes: pkg.price_kes, status: "pending"
+    }).select("id").single();
+    if (paymentError || !payment) throw new Error("Could not create pending payment.");
+
+    const { token, base } = await getDarajaToken();
+    const timestamp = darajaTimestamp();
+    const password = Buffer.from(process.env.DARAJA_SHORTCODE + process.env.DARAJA_PASSKEY + timestamp).toString("base64");
+    const stkResponse = await fetch(base + "/mpesa/stkpush/v1/processrequest", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        BusinessShortCode: process.env.DARAJA_SHORTCODE,
+        Password: password,
+        Timestamp: timestamp,
+        TransactionType: "CustomerPayBillOnline",
+        Amount: pkg.price_kes,
+        PartyA: phone,
+        PartyB: process.env.DARAJA_SHORTCODE,
+        PhoneNumber: phone,
+        CallBackURL: process.env.DARAJA_CALLBACK_URL,
+        AccountReference: ("PROTIP-" + pkg.name).slice(0, 12),
+        TransactionDesc: ("Pro Tipsters " + pkg.name).slice(0, 13)
+      })
+    });
+    const stk = await stkResponse.json().catch(() => ({}));
+    if (!stkResponse.ok || !stk.CheckoutRequestID) {
+      await supabase.from("payments").update({ status: "failed" }).eq("id", payment.id);
+      console.error("Daraja STK request rejected:", stk.errorMessage || stk.ResponseDescription || stkResponse.status);
+      return res.status(502).json({ error: "Safaricom could not start the payment. Please try again." });
+    }
+    const { error: updateError } = await supabase.from("payments").update({
+      checkout_request_id: stk.CheckoutRequestID,
+      merchant_request_id: stk.MerchantRequestID
+    }).eq("id", payment.id);
+    if (updateError) throw new Error("Could not save payment request reference.");
+    return res.status(202).json({
+      message: "Payment prompt requested. Check your phone and enter your M-Pesa PIN.",
+      checkout_request_id: stk.CheckoutRequestID
+    });
+  } catch (error) {
+    console.error("STK initiation failed:", error.message);
+    return res.status(500).json({ error: "Could not start M-Pesa payment. Please try again." });
+  }
+});
+
+// Public Safaricom callback. A subscription is created only after the callback matches
+// the pending checkout, amount and phone. Repeated callbacks do not create duplicates.
+app.post("/mpesa/callback", async (req, res) => {
+  try {
+    const callback = req.body && req.body.Body && req.body.Body.stkCallback;
+    if (!callback || !callback.CheckoutRequestID) return res.json({ ResultCode: 0, ResultDesc: "Accepted" });
+    const { data: payment, error } = await supabase.from("payments")
+      .select("id, customer_id, package_id, phone, amount_kes, status")
+      .eq("checkout_request_id", callback.CheckoutRequestID).maybeSingle();
+    if (error || !payment) return res.json({ ResultCode: 0, ResultDesc: "Accepted" });
+    if (payment.status === "completed" || payment.status === "failed") {
+      return res.json({ ResultCode: 0, ResultDesc: "Already processed" });
+    }
+    if (Number(callback.ResultCode) !== 0) {
+      await supabase.from("payments").update({ status: "failed" }).eq("id", payment.id);
+      return res.json({ ResultCode: 0, ResultDesc: "Accepted" });
+    }
+    const items = callback.CallbackMetadata && callback.CallbackMetadata.Item || [];
+    const meta = Object.fromEntries(items.map((item) => [item.Name, item.Value]));
+    const receipt = String(meta.MpesaReceiptNumber || "");
+    const paidAmount = Number(meta.Amount);
+    const paidPhone = String(meta.PhoneNumber || "");
+    if (!receipt || paidAmount !== Number(payment.amount_kes) || paidPhone !== payment.phone) {
+      console.error("M-Pesa callback validation mismatch for payment:", payment.id);
+      return res.json({ ResultCode: 0, ResultDesc: "Accepted" });
+    }
+    const { data: existing } = await supabase.from("subscriptions")
+      .select("id").eq("payment_id", payment.id).maybeSingle();
+    if (!existing) {
+      const { data: pkg, error: pkgError } = await supabase.from("packages")
+        .select("duration_days").eq("id", payment.package_id).single();
+      if (pkgError || !pkg) throw new Error("Package lookup failed during callback.");
+      const start = new Date();
+      const expiry = new Date(start.getTime() + Number(pkg.duration_days) * 86400000);
+      const { error: subError } = await supabase.from("subscriptions").insert({
+        customer_id: payment.customer_id, package_id: payment.package_id, payment_id: payment.id,
+        starts_at: start.toISOString(), expires_at: expiry.toISOString(), status: "active"
+      });
+      if (subError) throw new Error("Subscription activation failed.");
+    }
+    await supabase.from("payments").update({
+      status: "completed", mpesa_receipt: receipt, completed_at: new Date().toISOString()
+    }).eq("id", payment.id);
+    return res.json({ ResultCode: 0, ResultDesc: "Accepted" });
+  } catch (error) {
+    console.error("M-Pesa callback processing failed:", error.message);
+    return res.json({ ResultCode: 0, ResultDesc: "Accepted" });
+  }
+});
+
 // Daraja sandbox OAuth check. This verifies credentials only; it does not initiate a charge.
 app.get("/admin/daraja-check", requireAdmin, async (_req, res) => {
   const required = ["DARAJA_CONSUMER_KEY", "DARAJA_CONSUMER_SECRET", "DARAJA_SHORTCODE", "DARAJA_PASSKEY"];
