@@ -317,9 +317,11 @@ app.post("/payments/stk", requireFirebaseCustomer, async (req, res) => {
   if (!phone || !/^[0-9a-f-]{36}$/i.test(packageId)) {
     return res.status(400).json({ error: "Enter a valid Kenyan phone number and select a package." });
   }
+  const businessType = process.env.DARAJA_BUSINESS_TYPE || "paybill";
   const required = ["DARAJA_CONSUMER_KEY", "DARAJA_CONSUMER_SECRET", "DARAJA_SHORTCODE", "DARAJA_PASSKEY", "DARAJA_CALLBACK_URL"];
+  if (businessType === "buygoods") required.push("DARAJA_TILL_NUMBER");
   const missing = required.filter((key) => !process.env[key]);
-  if (missing.length || !["sandbox", "production"].includes(process.env.DARAJA_ENV)) {
+  if (missing.length || !["sandbox", "production"].includes(process.env.DARAJA_ENV) || !["paybill", "buygoods"].includes(businessType)) {
     return res.status(503).json({ error: "M-Pesa payment configuration is incomplete." });
   }
   try {
@@ -358,10 +360,10 @@ app.post("/payments/stk", requireFirebaseCustomer, async (req, res) => {
         BusinessShortCode: process.env.DARAJA_SHORTCODE,
         Password: password,
         Timestamp: timestamp,
-        TransactionType: "CustomerPayBillOnline",
+        TransactionType: businessType === "buygoods" ? "CustomerBuyGoodsOnline" : "CustomerPayBillOnline",
         Amount: pkg.price_kes,
         PartyA: phone,
-        PartyB: process.env.DARAJA_SHORTCODE,
+        PartyB: businessType === "buygoods" ? process.env.DARAJA_TILL_NUMBER : process.env.DARAJA_SHORTCODE,
         PhoneNumber: phone,
         CallBackURL: process.env.DARAJA_CALLBACK_URL,
         AccountReference: ("PROTIP-" + pkg.name).slice(0, 12),
