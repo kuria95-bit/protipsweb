@@ -25,6 +25,78 @@ async function verifyToken(token) {
   return data.admin;
 }
 
+
+async function apiRequest(url, options = {}) {
+  const token = sessionStorage.getItem(tokenKey);
+  const response = await fetch(url, {
+    ...options,
+    headers: { ...(options.headers || {}), Authorization: "Bearer " + token,
+      ...(options.body ? { "Content-Type": "application/json" } : {}) }
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || "Request failed.");
+  return data;
+}
+function renderPackages(packages) {
+  const list = document.getElementById("package-list");
+  list.replaceChildren();
+  if (!packages.length) {
+    list.textContent = "No packages found.";
+    return;
+  }
+  packages.forEach((pkg) => {
+    const form = document.createElement("form");
+    form.className = "package-row";
+    form.dataset.id = pkg.id;
+    const name = document.createElement("input");
+    name.value = pkg.name; name.maxLength = 60; name.required = true;
+    name.setAttribute("aria-label", "Package name");
+    const price = document.createElement("input");
+    price.type = "number"; price.min = "1"; price.max = "1000000"; price.step = "1";
+    price.value = pkg.price_kes; price.required = true; price.setAttribute("aria-label", "Price in KSh");
+    const days = document.createElement("input");
+    days.type = "number"; days.min = "1"; days.max = "365"; days.step = "1";
+    days.value = pkg.duration_days; days.required = true; days.setAttribute("aria-label", "Access days");
+    const activeLabel = document.createElement("label");
+    activeLabel.className = "active-toggle";
+    const active = document.createElement("input");
+    active.type = "checkbox"; active.checked = pkg.active;
+    active.setAttribute("aria-label", "Package active");
+    activeLabel.append(active, document.createTextNode(" Active"));
+    const save = document.createElement("button");
+    save.type = "submit"; save.textContent = "Save";
+    form.append(name, price, days, activeLabel, save);
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      save.disabled = true; save.textContent = "Saving…";
+      const message = document.getElementById("package-message");
+      message.textContent = "";
+      try {
+        await apiRequest("/admin/packages/" + encodeURIComponent(pkg.id), {
+          method: "PUT",
+          body: JSON.stringify({ name: name.value, price_kes: Number(price.value),
+            duration_days: Number(days.value), active: active.checked })
+        });
+        message.textContent = pkg.name + " saved successfully.";
+        await loadPackages();
+      } catch (error) { message.textContent = error.message; }
+      finally { save.disabled = false; save.textContent = "Save"; }
+    });
+    list.append(form);
+  });
+}
+async function loadPackages() {
+  const message = document.getElementById("package-message");
+  try {
+    const data = await apiRequest("/admin/packages");
+    renderPackages(data.packages || []);
+    if (message && !message.textContent) message.textContent = "Packages loaded.";
+  } catch (error) {
+    document.getElementById("package-list").textContent = error.message;
+  }
+}
+document.getElementById("refresh-packages").addEventListener("click", loadPackages);
+
 async function start() {
   try {
     const response = await fetch("/admin/config");
@@ -37,6 +109,7 @@ async function start() {
       try {
         const admin = await verifyToken(existingToken);
         showDashboard(admin);
+        await loadPackages();
         return;
       } catch (_) {
         sessionStorage.removeItem(tokenKey);
@@ -73,6 +146,7 @@ loginForm.addEventListener("submit", async (event) => {
     sessionStorage.setItem(tokenKey, result.access_token);
     document.getElementById("password").value = "";
     showDashboard(admin);
+    await loadPackages();
   } catch (error) {
     sessionStorage.removeItem(tokenKey);
     showLogin(error.message);
