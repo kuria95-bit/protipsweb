@@ -22,7 +22,8 @@ const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
 app.use(helmet({
   contentSecurityPolicy: {
     directives: {
-      "connect-src": ["'self'", ...(supabaseUrl ? [supabaseUrl] : [])]
+      "script-src": ["'self'", "https://www.gstatic.com"],
+      "connect-src": ["'self'", "https://identitytoolkit.googleapis.com", "https://securetoken.googleapis.com", ...(supabaseUrl ? [supabaseUrl] : [])]
     }
   }
 }));
