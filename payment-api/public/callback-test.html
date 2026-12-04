@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pro Tipsters — Safe Callback Test</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:24px 16px;background:#101010;color:#f5f5f5;font:16px Arial,sans-serif}
+main{max-width:520px;margin:24px auto;background:#1b1b1b;border:1px solid #393327;border-radius:16px;padding:22px}
+h1{font-size:22px;color:#d8b45a;margin-top:0}p{line-height:1.5;color:#ddd}
+button{width:100%;padding:14px;border:0;border-radius:9px;background:#d8b45a;color:#111;font-weight:700;font-size:16px}
+button:disabled{opacity:.55}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101010;border:1px solid #333;border-radius:8px;padding:12px;color:#eee;min-height:90px}
+.note{font-size:13px;color:#bbb}
+</style>
+</head>
+<body>
+<main>
+<h1>Pro Tipsters — Safe Callback Test</h1>
+<p>This page sends two test requests to the callback endpoint. It does not initiate STK Push, use a real checkout ID, or create a payment or subscription.</p>
+<button id="run">Run safe callback checks</button>
+<h2>Results</h2>
+<pre id="results">Ready. Tap the button to begin.</pre>
+<p class="note">Test 1 checks rejection of an invalid callback. Test 2 checks that an unknown fake checkout is acknowledged without changing payment records.</p>
+</main>
+<script>
+const button = document.getElementById("run");
+const output = document.getElementById("results");
+async function send(payload) {
+  const response = await fetch("/mpesa/callback", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  let data;
+  try { data = await response.json(); } catch (_) { data = { message: "Non-JSON response" }; }
+  return { status: response.status, data };
+}
+button.addEventListener("click", async () => {
+  button.disabled = true;
+  output.textContent = "Running safe checks…";
+  const lines = [];
+  try {
+    const invalid = await send({ Body: { stkCallback: { ResultCode: 0 } } });
+    lines.push("TEST 1 — Invalid callback rejected");
+    lines.push("HTTP " + invalid.status + " | " + JSON.stringify(invalid.data));
+    lines.push(invalid.status === 400 && invalid.data.ResultDesc === "Invalid callback payload" ? "PASS" : "CHECK RESULT");
+
+    const unknown = await send({ Body: { stkCallback: {
+      MerchantRequestID: "SAFE-DRY-RUN",
+      CheckoutRequestID: "FAKE-NO-PAYMENT-CHECKOUT-20261204",
+      ResultCode: 0,
+      ResultDesc: "Simulation only"
+    } } });
+    lines.push("");
+    lines.push("TEST 2 — Fake unknown checkout safely acknowledged");
+    lines.push("HTTP " + unknown.status + " | " + JSON.stringify(unknown.data));
+    lines.push(unknown.status === 200 && unknown.data.ResultDesc === "Unknown checkout acknowledged" ? "PASS" : "CHECK RESULT");
+    lines.push("");
+    lines.push("No real payment was initiated. No payment or subscription should have been changed.");
+  } catch (error) {
+    lines.push("TEST COULD NOT COMPLETE");
+    lines.push(String(error));
+  }
+  output.textContent = lines.join("\n");
+  button.disabled = false;
+});
+</script>
+</body>
+</html>
