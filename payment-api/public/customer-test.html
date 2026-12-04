@@ -2,18 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pro Tipsters — Button Test</title>
+<title>Pro Tipsters — Secure Sign-in Test</title>
 <style>
-body{font-family:Arial,sans-serif;background:#101010;color:#fff;max-width:440px;margin:30px auto;padding:18px}
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#101010;color:#fff;max-width:440px;margin:30px auto;padding:18px}
 main{background:#1d1d1d;border:1px solid #383838;border-radius:16px;padding:22px}
-h2{color:#d8b45a}button{box-sizing:border-box;width:100%;padding:15px;border-radius:8px;border:0;font-size:16px;background:#d8b45a;color:#111;font-weight:bold}
-#status{white-space:pre-wrap;line-height:1.5;margin-top:18px}
+h2{color:#d8b45a}label{display:block;margin:16px 0 7px;font-size:14px}
+input{width:100%;padding:13px;border-radius:8px;border:1px solid #555;background:#111;color:#fff;font-size:16px}
+button{width:100%;padding:15px;margin-top:18px;border-radius:8px;border:0;font-size:16px;background:#d8b45a;color:#111;font-weight:bold}
+#status{white-space:pre-wrap;line-height:1.5;margin-top:18px}.note{color:#bbb;font-size:13px;line-height:1.5}
 </style>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js" defer></script>
 <script src="/customer-test.js" defer></script>
 </head>
 <body><main>
-<h2>Pro Tipsters — Button check</h2>
-<p>Temporary technical check. This page will not ask for your password or make a payment.</p>
-<button id="test-button" type="button">Tap to test</button>
-<div id="status" role="status" aria-live="polite">Waiting for your tap.</div>
+<h2>Pro Tipsters — Secure sign-in test</h2>
+<p class="note">Use your existing Pro Tipsters phone number and password. This checks account sign-in and the payment API only. It will not request or make a payment.</p>
+<form id="login-form">
+<label for="phone">Phone number</label>
+<input id="phone" type="tel" inputmode="numeric" maxlength="9" placeholder="7XX XXX XXX" required>
+<label for="password">Existing account password</label>
+<input id="password" type="password" autocomplete="current-password" required>
+<button id="login-button" type="submit">Sign in and test connection</button>
+</form>
+<div id="status" role="status" aria-live="polite">Waiting for your details.</div>
 </main></body></html>
