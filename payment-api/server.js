@@ -240,6 +240,33 @@ app.get("/admin/subscriptions", requireAdmin, async (_req, res) => {
   return res.json({ subscriptions: data || [] });
 });
 
+
+// Daraja sandbox OAuth check. This verifies credentials only; it does not initiate a charge.
+app.get("/admin/daraja-check", requireAdmin, async (_req, res) => {
+  const required = ["DARAJA_CONSUMER_KEY", "DARAJA_CONSUMER_SECRET", "DARAJA_SHORTCODE", "DARAJA_PASSKEY"];
+  const missing = required.filter((key) => !process.env[key]);
+  if (process.env.DARAJA_ENV !== "sandbox" || missing.length) {
+    return res.status(400).json({ ok: false, error: "Daraja sandbox configuration is incomplete.", missing });
+  }
+  try {
+    const credentials = Buffer.from(
+      process.env.DARAJA_CONSUMER_KEY + ":" + process.env.DARAJA_CONSUMER_SECRET
+    ).toString("base64");
+    const response = await fetch("https://sandbox.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials", {
+      headers: { Authorization: "Basic " + credentials }
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.access_token) {
+      console.error("Daraja OAuth check failed:", result.errorMessage || response.status);
+      return res.status(502).json({ ok: false, error: "Safaricom did not accept the sandbox credentials. Check the Consumer Key and Secret." });
+    }
+    return res.json({ ok: true, message: "Daraja sandbox credentials verified. No payment was initiated." });
+  } catch (error) {
+    console.error("Daraja OAuth request failed:", error.message);
+    return res.status(502).json({ ok: false, error: "Could not reach Safaricom sandbox. Try again shortly." });
+  }
+});
+
 app.use((err, _req, res, _next) => {
   console.error("Request error:", err.message);
   res.status(500).json({ error: "Internal server error" });
