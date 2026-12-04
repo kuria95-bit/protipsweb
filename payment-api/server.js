@@ -45,7 +45,7 @@ try {
   const serviceAccountText = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
   if (serviceAccountText) {
     const serviceAccount = JSON.parse(serviceAccountText);
-    if (serviceAccount.private_key) serviceAccount.private_key = serviceAccount.private_key.replace(/\\\\n/g, "\\n");
+    if (serviceAccount.private_key) serviceAccount.private_key = serviceAccount.private_key.replace(/\\n/g, "\n");
     admin.initializeApp({ credential: admin.credential.cert(serviceAccount) });
     firebaseAdminReady = true;
   }
