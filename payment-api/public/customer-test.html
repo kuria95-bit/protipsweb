@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pro Tipsters — Customer Authentication Test</title>
 <style>
 body{font-family:Arial,sans-serif;background:#101010;color:#fff;max-width:440px;margin:30px auto;padding:18px}
@@ -9,53 +11,71 @@ input,button{box-sizing:border-box;width:100%;padding:13px;border-radius:8px;bor
 input{background:#fff;color:#111}button{margin-top:18px;background:#d8b45a;color:#111;font-weight:bold;border:0}
 button:disabled{opacity:.6}#status{white-space:pre-wrap;line-height:1.5;margin-top:18px;color:#fff}
 small{color:#bbb}
-</style></head><body><main>
+</style>
+</head>
+<body><main>
 <h2>Customer sign-in verification</h2>
 <p>This checks your existing Firebase account with the payment backend. It does not make a payment.</p>
 <label for="phone">Phone number (9 digits, without +254)</label><input id="phone" inputmode="numeric" maxlength="9" placeholder="7XXXXXXXX">
 <label for="password">Existing account password</label><input id="password" type="password" autocomplete="current-password">
-<button id="test" type="button" onclick="runTest()">Sign in and verify</button>
-<div id="status" role="status">Page loaded. Preparing Firebase…</div>
+<button id="test" type="button">Sign in and verify</button>
+<div id="status" role="status">Test page ready. Tap the button to begin.</div>
 <small>Your password is sent directly to Firebase Authentication by its SDK, not to our payment API.</small>
 </main>
 <script>
-window.firebaseSdkReady=false;
-function setStatus(message){document.getElementById("status").textContent=message;}
-</script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js" onload="window.firebaseAppLoaded=true" onerror="setStatus('Firebase App SDK could not load. Check your internet connection or browser content blocker, then refresh.')"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js" onload="window.firebaseAuthLoaded=true" onerror="setStatus('Firebase Auth SDK could not load. Check your internet connection or browser content blocker, then refresh.')"></script>
-<script>
-let auth=null;
-try{
- if(!window.firebase||!firebase.auth) throw new Error("Firebase SDK did not load.");
- firebase.initializeApp({
-  apiKey:"AIzaSyAM8rbDtHmITlTF9ucEjbYuoyAiqB8UuZo",
-  authDomain:"pro-tipsters-94171.firebaseapp.com",
-  projectId:"pro-tipsters-94171",
-  storageBucket:"pro-tipsters-94171.firebasestorage.app",
-  messagingSenderId:"737923794509",
-  appId:"1:737923794509:web:921f6a558c11786beebe04"
+const statusBox=document.getElementById("status");
+const button=document.getElementById("test");
+function setStatus(message){statusBox.textContent=message;}
+function loadScript(src){
+ return new Promise((resolve,reject)=>{
+  const script=document.createElement("script");
+  script.src=src;
+  script.onload=resolve;
+  script.onerror=()=>reject(new Error("Could not load Firebase SDK. Check your internet connection or browser settings."));
+  document.head.appendChild(script);
  });
- auth=firebase.auth();window.firebaseSdkReady=true;
- setStatus("Firebase ready. Enter your details and tap Sign in and verify.");
-}catch(error){setStatus("Setup error: "+error.message);}
-window.runTest=async function(){
- const btn=document.getElementById("test");
+}
+let auth=null;
+let firebasePromise=null;
+function prepareFirebase(){
+ if(firebasePromise) return firebasePromise;
+ firebasePromise=(async()=>{
+  await loadScript("https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js");
+  await loadScript("https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js");
+  firebase.initializeApp({
+   apiKey:"AIzaSyAM8rbDtHmITlTF9ucEjbYuoyAiqB8UuZo",
+   authDomain:"pro-tipsters-94171.firebaseapp.com",
+   projectId:"pro-tipsters-94171",
+   storageBucket:"pro-tipsters-94171.firebasestorage.app",
+   messagingSenderId:"737923794509",
+   appId:"1:737923794509:web:921f6a558c11786beebe04"
+  });
+  auth=firebase.auth();
+  return auth;
+ })();
+ return firebasePromise;
+}
+button.addEventListener("click",async()=>{
+ button.disabled=true;
  try{
-  setStatus("Button is working. Checking Firebase…");
-  if(!window.firebaseSdkReady||!auth) throw new Error("Firebase SDK is not ready. Refresh the page; if it persists, the browser may be blocking Firebase.");
+  setStatus("Button is responding. Loading Firebase…");
+  await prepareFirebase();
   const phone=document.getElementById("phone").value.trim();
   const password=document.getElementById("password").value;
-  if(!/^\\d{9}$/.test(phone)||!password) throw new Error("Enter your 9-digit phone number and password.");
-  btn.disabled=true;setStatus("Signing in with Firebase…");
+  if(!/^\d{9}$/.test(phone)||!password) throw new Error("Enter your 9-digit phone number and password.");
+  setStatus("Connecting to Firebase Authentication…");
   const credential=await auth.signInWithEmailAndPassword("254"+phone+"@protipsters.app",password);
   const idToken=await credential.user.getIdToken(true);
-  setStatus("Firebase sign-in succeeded. Verifying with payment backend…");
+  setStatus("Sign-in succeeded. Verifying with payment backend…");
   const response=await fetch("/customer/me",{headers:{Authorization:"Bearer "+idToken}});
   const result=await response.json();
   if(response.ok&&result.authenticated) setStatus("SUCCESS: The payment backend verified your Firebase customer account. No payment was made.");
   else setStatus("Backend check returned HTTP "+response.status+": "+(result.error||"Unknown response"));
- }catch(error){setStatus("TEST RESULT: "+(error.code||error.message||"Unknown error"));}
- finally{btn.disabled=false;}
-};
-</script></body></html>
+ }catch(error){
+  setStatus("TEST RESULT: "+(error.code||error.message||"Unknown error"));
+ }finally{
+  button.disabled=false;
+ }
+});
+</script>
+</body></html>
