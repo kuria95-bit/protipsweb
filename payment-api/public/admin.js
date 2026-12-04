@@ -105,6 +105,16 @@ async function loadPackages() {
 }
 
 document.getElementById("refresh-packages").addEventListener("click", loadPackages);
+document.getElementById("check-daraja").addEventListener("click", async () => {
+  const button = document.getElementById("check-daraja");
+  const message = document.getElementById("daraja-message");
+  button.disabled = true; button.textContent = "Checking…"; message.textContent = "";
+  try {
+    const result = await apiRequest("/admin/daraja-check");
+    message.textContent = result.message || "Daraja connection verified.";
+  } catch (error) { message.textContent = error.message; }
+  finally { button.disabled = false; button.textContent = "Check Daraja"; }
+});
 function toLocalInputValue(iso) {
   if (!iso) return "";
   const date = new Date(iso);
