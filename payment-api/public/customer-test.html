@@ -43,7 +43,7 @@ document.getElementById("test").addEventListener("click",async()=>{
  const phone=document.getElementById("phone").value.trim();
  const password=document.getElementById("password").value;
  const btn=document.getElementById("test");
- if(!/^\\d{9}$/.test(phone)||!password){statusEl.textContent="Enter your 9-digit phone number and password.";return;}
+ if(!/^\d{9}$/.test(phone)||!password){statusEl.textContent="Enter your 9-digit phone number and password.";return;}
  btn.disabled=true;statusEl.textContent="Signing in securely with Firebase…";
  try{
   const email="254"+phone+"@protipsters.app";
