@@ -9,12 +9,14 @@ const tokenKey = "pt_admin_access_token";
 function showLogin(message = "") {
   dashboardPanel.classList.add("hidden");
   document.getElementById("package-manager").classList.add("hidden");
+  document.getElementById("schedule-manager").classList.add("hidden");
   loginPanel.classList.remove("hidden");
   loginMessage.textContent = message;
 }
 function showDashboard(admin) {
   loginPanel.classList.add("hidden");
   document.getElementById("package-manager").classList.remove("hidden");
+  document.getElementById("schedule-manager").classList.remove("hidden");
   dashboardPanel.classList.remove("hidden");
   document.getElementById("admin-email").textContent = admin.email + " · " + admin.role;
 }
@@ -97,7 +99,66 @@ async function loadPackages() {
     document.getElementById("package-list").textContent = error.message;
   }
 }
+
 document.getElementById("refresh-packages").addEventListener("click", loadPackages);
+function toLocalInputValue(iso) {
+  if (!iso) return "";
+  const date = new Date(iso);
+  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 16);
+}
+function renderSchedules(schedules) {
+  const list = document.getElementById("schedule-list");
+  list.replaceChildren();
+  schedules.forEach((schedule) => {
+    const form = document.createElement("form");
+    form.className = "schedule-row";
+    const details = document.createElement("div");
+    const heading = document.createElement("strong");
+    heading.textContent = schedule.display_name;
+    const limit = document.createElement("small");
+    limit.textContent = "Maximum access: " + schedule.max_access_days + " days";
+    details.append(heading, limit);
+    const dateLabel = document.createElement("label");
+    dateLabel.textContent = "Closing date & time (Kenya time)";
+    const date = document.createElement("input");
+    date.type = "datetime-local";
+    date.value = toLocalInputValue(schedule.closes_at);
+    dateLabel.append(date);
+    const activeLabel = document.createElement("label");
+    activeLabel.className = "active-toggle";
+    const active = document.createElement("input");
+    active.type = "checkbox"; active.checked = schedule.active;
+    activeLabel.append(active, document.createTextNode(" Active"));
+    const save = document.createElement("button");
+    save.type = "submit"; save.textContent = "Save schedule";
+    form.append(details, dateLabel, activeLabel, save);
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      save.disabled = true; save.textContent = "Saving…";
+      const message = document.getElementById("schedule-message");
+      try {
+        const closesAt = date.value ? new Date(date.value).toISOString() : null;
+        await apiRequest("/admin/jackpot-schedules/" + encodeURIComponent(schedule.jackpot_code), {
+          method: "PUT", body: JSON.stringify({ closes_at: closesAt, active: active.checked })
+        });
+        message.textContent = schedule.display_name + " schedule saved.";
+        await loadSchedules();
+      } catch (error) { message.textContent = error.message; }
+      finally { save.disabled = false; save.textContent = "Save schedule"; }
+    });
+    list.append(form);
+  });
+  if (!schedules.length) list.textContent = "No jackpot schedules found.";
+}
+async function loadSchedules() {
+  try {
+    const data = await apiRequest("/admin/jackpot-schedules");
+    renderSchedules(data.schedules || []);
+  } catch (error) { document.getElementById("schedule-list").textContent = error.message; }
+}
+document.getElementById("refresh-schedules").addEventListener("click", loadSchedules);
+
 
 async function start() {
   try {
@@ -112,6 +173,7 @@ async function start() {
         const admin = await verifyToken(existingToken);
         showDashboard(admin);
         await loadPackages();
+        await loadSchedules();
         return;
       } catch (_) {
         sessionStorage.removeItem(tokenKey);
@@ -149,6 +211,7 @@ loginForm.addEventListener("submit", async (event) => {
     document.getElementById("password").value = "";
     showDashboard(admin);
     await loadPackages();
+    await loadSchedules();
   } catch (error) {
     sessionStorage.removeItem(tokenKey);
     showLogin(error.message);
