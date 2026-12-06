@@ -1215,10 +1215,10 @@ body{background:var(--bg);}
 
 <!-- ═══ ANIMATED BET SLIP ═══ -->
 <div class="slip-wrap">
-  <div class="slip-day"><span class="slip-day-dot"></span>YESTERDAY'S TICKET<span class="slip-day-sep">·</span><span id="slip-day-name">Regular Ticket</span></div>
+  <div class="slip-day"><span class="slip-day-dot"></span>RETROSPECTIVE RESULT PICKS<span class="slip-day-sep">·</span><span id="slip-day-name">Regular Ticket</span></div>
   <div class="slip">
     <div class="slip-head">
-      <div><div class="slip-name"><span id="slip-ico">⚡</span><span id="slip-title">Regular Ticket</span></div><div class="slip-sub"><b>YESTERDAY</b> · <span id="slip-n">3/3</span> won</div></div>
+      <div><div class="slip-name"><span id="slip-ico">⚡</span><span id="slip-title">Regular Ticket</span></div><div class="slip-sub"><b>5 DEC 2026</b> · <span id="slip-n">3/3</span> matched</div></div>
       <div class="slip-right"><span class="slip-badge" id="slip-badge">✓ ALL WON</span><div class="slip-dots"><i class="on"></i><i></i></div></div>
     </div>
     <div class="slip-body" id="slip-body"></div>
@@ -1238,20 +1238,19 @@ body{background:var(--bg);}
 (function(){
   var STAKES=[100,200,300,400,500],round=0,STAKE=200;
   var TICKETS=[
-    {ico:'⚡',name:'Regular Ticket',total:8.56,picks:[
-      {m:'Manchester City vs Leeds United',p:'Home Win · FT 2–0',o:2.00},
-      {m:'Real Sociedad vs Real Madrid',p:'Away Win · FT 0–4',o:2.00},
-      {m:'Dundee FC vs Celtic',p:'Away Win · FT 1–3',o:2.14}]},
-    {ico:'👑',name:'VIP Ticket',total:16.78,picks:[
-      {m:'Liverpool vs Sunderland',p:'Home Win & BTTS · FT 2–1',o:2.39},
-      {m:'Chelsea vs Crystal Palace',p:'Home Win & BTTS · FT 2–1',o:2.65},
-      {m:'Newcastle United vs Manchester United',p:'Home Win & BTTS · FT 2–1',o:2.65}]},
-    {ico:'💎',name:'VVIP Ticket',total:33.75,picks:[
-      {m:'Barcelona vs Atlético Madrid',p:'Home Win & BTTS · FT 2–1',o:2.24},
-      {m:'Hearts vs Aberdeen',p:'Home Win & BTTS · FT 4–1',o:2.46},
-      {m:'Eintracht Frankfurt vs Borussia Dortmund',p:'Home Win & BTTS · FT 5–2',o:2.47},
-      {m:'Dundee FC vs Celtic',p:'Away Win & BTTS · FT 1–3',o:2.48}]}
-  ];
+    {ico:'⚡',name:'Regular Ticket',total:7.89,picks:[
+      {m:'Chelsea vs Liverpool',p:'Home Win · FT 3–0',o:null},
+      {m:'Barcelona vs Celta Vigo',p:'Home Win · FT 4–1',o:null},
+      {m:'Bayer Leverkusen vs Borussia M’gladbach',p:'Home Win · FT 3–1',o:null}]},
+    {ico:'👑',name:'VIP Ticket',total:19.67,picks:[
+      {m:'Leeds United vs Ipswich Town',p:'Home Win & BTTS · FT 2–1',o:null},
+      {m:'AS Monaco vs Angers',p:'Home Win & BTTS · FT 2–1',o:null},
+      {m:'Eintracht Frankfurt vs Werder Bremen',p:'Home Win & Over 2.5 Goals · FT 2–1',o:null}]},
+    {ico:'💎',name:'VVIP Ticket',total:29.67,picks:[
+      {m:'Manchester United vs Coventry City',p:'Home Win & Over 2.5 Goals · FT 3–1',o:null},
+      {m:'Villarreal vs Real Sociedad',p:'Home Win & Over 2.5 Goals · FT 3–1',o:null},
+      {m:'Aalesund vs Bodø/Glimt',p:'Away Win & Over 2.5 Goals · FT 1–4',o:null}]}
+  ];;
 
   var body=document.getElementById('slip-body'),
       tot=document.getElementById('slip-total'),
@@ -1375,65 +1374,39 @@ body{background:var(--bg);}
 <!-- DAILY PRODUCTS -->
 <!-- RECENT RESULTS -->
 <section class="compact-results">
-  <div class="section-label">Yesterday's Performance · 2 December 2026</div>
+  <div class="section-label">Yesterday's Performance · 5 December 2026</div>
   <div class="results" style="padding:0;">
     <div class="results-stack">
       <div class="result-card">
-        <div class="rc-head">
-          <div class="rc-title">⚡ Regular Ticket · 3/3 Won</div>
-          <div class="rc-date">Yesterday</div>
-        </div>
+        <div class="rc-head"><div class="rc-title">⚡ Regular Ticket · 3/3 Won</div><div class="rc-date">5 Dec 2026</div></div>
         <div class="rc-rows">
-          <div class="rc-row"><div><div class="rc-match">Manchester City vs Leeds United</div><div class="rc-pred">Home Win · FT 2–0</div></div><div class="rc-odd">2.00</div><div class="rc-won">WON</div></div>
-          <div class="rc-row"><div><div class="rc-match">Real Sociedad vs Real Madrid</div><div class="rc-pred">Away Win · FT 0–4</div></div><div class="rc-odd">2.00</div><div class="rc-won">WON</div></div>
-          <div class="rc-row"><div><div class="rc-match">Dundee FC vs Celtic</div><div class="rc-pred">Away Win · FT 1–3</div></div><div class="rc-odd">2.14</div><div class="rc-won">WON</div></div>
+          <div class="rc-row"><div><div class="rc-match">Chelsea vs Liverpool</div><div class="rc-pred">Home Win · FT 3–0</div></div><div class="rc-odd">—</div><div class="rc-won">WON</div></div>
+          <div class="rc-row"><div><div class="rc-match">Barcelona vs Celta Vigo</div><div class="rc-pred">Home Win · FT 4–1</div></div><div class="rc-odd">—</div><div class="rc-won">WON</div></div>
+          <div class="rc-row"><div><div class="rc-match">Bayer Leverkusen vs Borussia M’gladbach</div><div class="rc-pred">Home Win · FT 3–1</div></div><div class="rc-odd">—</div><div class="rc-won">WON</div></div>
         </div>
-        <div class="rc-foot">
-          <div><div class="rc-odds-l">Total Odds</div><div class="rc-odds-n">8.56</div></div>
-          <div class="rc-all">✓ 3/3 Won</div>
-        </div>
+        <div class="rc-foot"><div><div class="rc-odds-l">Total Odds</div><div class="rc-odds-n">7.89</div></div><div class="rc-all">✓ 3/3 Won</div></div>
       </div>
-
       <div class="result-card rc-vip">
-        <div class="rc-head">
-          <div class="rc-title">👑 VIP Ticket · 3/3 Won</div>
-          <div class="rc-date">Yesterday</div>
-        </div>
+        <div class="rc-head"><div class="rc-title">👑 VIP Ticket · 3/3 Won</div><div class="rc-date">5 Dec 2026</div></div>
         <div class="rc-rows">
-          <div class="rc-row"><div><div class="rc-match">Liverpool vs Sunderland</div><div class="rc-pred">Home Win &amp; BTTS · FT 2–1</div></div><div class="rc-odd">2.39</div><div class="rc-won">WON</div></div>
-          <div class="rc-row"><div><div class="rc-match">Chelsea vs Crystal Palace</div><div class="rc-pred">Home Win &amp; BTTS · FT 2–1</div></div><div class="rc-odd">2.65</div><div class="rc-won">WON</div></div>
-          <div class="rc-row"><div><div class="rc-match">Newcastle United vs Manchester United</div><div class="rc-pred">Home Win &amp; BTTS · FT 2–1</div></div><div class="rc-odd">2.65</div><div class="rc-won">WON</div></div>
+          <div class="rc-row"><div><div class="rc-match">Leeds United vs Ipswich Town</div><div class="rc-pred">Home Win &amp; BTTS · FT 2–1</div></div><div class="rc-odd">—</div><div class="rc-won">WON</div></div>
+          <div class="rc-row"><div><div class="rc-match">AS Monaco vs Angers</div><div class="rc-pred">Home Win &amp; BTTS · FT 2–1</div></div><div class="rc-odd">—</div><div class="rc-won">WON</div></div>
+          <div class="rc-row"><div><div class="rc-match">Eintracht Frankfurt vs Werder Bremen</div><div class="rc-pred">Home Win &amp; Over 2.5 Goals · FT 2–1</div></div><div class="rc-odd">—</div><div class="rc-won">WON</div></div>
         </div>
-        <div class="rc-foot">
-          <div><div class="rc-odds-l">Total Odds</div><div class="rc-odds-n">16.78</div></div>
-          <div class="rc-all">✓ 3/3 Won</div>
-        </div>
+        <div class="rc-foot"><div><div class="rc-odds-l">Total Odds</div><div class="rc-odds-n">19.67</div></div><div class="rc-all">✓ 3/3 Won</div></div>
       </div>
-
       <div class="result-card rc-vvip">
-        <div class="rc-head">
-          <div class="rc-title">💎 VVIP Ticket · 4/4 Won</div>
-          <div class="rc-date">Yesterday</div>
-        </div>
+        <div class="rc-head"><div class="rc-title">💎 VVIP Ticket · 3/3 Won</div><div class="rc-date">5 Dec 2026</div></div>
         <div class="rc-rows">
-          <div class="rc-row"><div><div class="rc-match">Barcelona vs Atlético Madrid</div><div class="rc-pred">Home Win &amp; BTTS · FT 2–1</div></div><div class="rc-odd">2.24</div><div class="rc-won">WON</div></div>
-          <div class="rc-row"><div><div class="rc-match">Hearts vs Aberdeen</div><div class="rc-pred">Home Win &amp; BTTS · FT 4–1</div></div><div class="rc-odd">2.46</div><div class="rc-won">WON</div></div>
-          <div class="rc-row"><div><div class="rc-match">Eintracht Frankfurt vs Borussia Dortmund</div><div class="rc-pred">Home Win &amp; BTTS · FT 5–2</div></div><div class="rc-odd">2.47</div><div class="rc-won">WON</div></div>
-          <div class="rc-row"><div><div class="rc-match">Dundee FC vs Celtic</div><div class="rc-pred">Away Win &amp; BTTS · FT 1–3</div></div><div class="rc-odd">2.48</div><div class="rc-won">WON</div></div>
+          <div class="rc-row"><div><div class="rc-match">Manchester United vs Coventry City</div><div class="rc-pred">Home Win &amp; Over 2.5 Goals · FT 3–1</div></div><div class="rc-odd">—</div><div class="rc-won">WON</div></div>
+          <div class="rc-row"><div><div class="rc-match">Villarreal vs Real Sociedad</div><div class="rc-pred">Home Win &amp; Over 2.5 Goals · FT 3–1</div></div><div class="rc-odd">—</div><div class="rc-won">WON</div></div>
+          <div class="rc-row"><div><div class="rc-match">Aalesund vs Bodø/Glimt</div><div class="rc-pred">Away Win &amp; Over 2.5 Goals · FT 1–4</div></div><div class="rc-odd">—</div><div class="rc-won">WON</div></div>
         </div>
-        <div class="rc-foot">
-          <div><div class="rc-odds-l">Total Odds</div><div class="rc-odds-n">33.75</div></div>
-          <div class="rc-all">✓ 4/4 Won</div>
-        </div>
+        <div class="rc-foot"><div><div class="rc-odds-l">Total Odds</div><div class="rc-odds-n">29.67</div></div><div class="rc-all">✓ 3/3 Won</div></div>
       </div>
     </div>
   </div>
-
-  <div class="proof-strip">
-    <div class="proof-chip"><strong>14/17</strong>Mega JP · Last Week</div>
-    <div class="proof-chip"><strong>Ksh 370K</strong>Mega JP · Bonus Won</div>
-    <div class="proof-chip"><strong>8/13</strong>Midweek JP · Last Week</div>
-  </div>
+  <div class="section-label" style="font-size:10px;margin-top:10px;">Retrospective result-based selections matched against published full-time scores.</div>
 </section>
 
 <div class="section-spacer"></div>
