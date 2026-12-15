@@ -1276,53 +1276,7 @@ body{background:var(--bg);}
 .mi-room-wall{position:absolute;left:7%;right:7%;top:7%;height:68%;display:grid;grid-template-columns:1.5fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:9px;z-index:2;perspective:900px}
 .mi-screen{position:relative;min-width:0;overflow:hidden;border:2px solid #164b75;border-radius:5px;background:linear-gradient(145deg,#0b2843,#041321);box-shadow:0 0 18px #009dff29,inset 0 0 18px #1b9cff12;padding:9px;animation:mi-screen-glow 5s ease-in-out infinite alternate}
 .mi-screen-main{grid-row:span 2}.mi-screen-head{display:flex;justify-content:space-between;gap:5px;color:#a8cce5;font-size:8px;letter-spacing:.7px}.mi-screen-head span{color:#56d6c2;font-size:7px}
-.mi-pitch{pos<!-- CINEMATIC FOOTBALL RESEARCH ROOM -->
-<section class="mi-cinema" id="match-intelligence" aria-label="Animated Pro Tipsters football research room">
- <div class="mi-cinema-frame">
-  <div class="mi-cinema-top"><span><i></i><i></i><i></i></span><b>PRO TIPSTERS <em>/</em> MATCH INTELLIGENCE</b><small><i></i> RESEARCH IN PROGRESS</small></div>
-  <div class="mi-room">
-   <div class="mi-room-wall">
-    <div class="mi-screen mi-screen-main">
-     <div class="mi-screen-head"><b>LIVE MATCH FEED</b><span>● ANALYSIS</span></div>
-     <div class="mi-pitch"><div class="mi-pitch-line"></div><div class="mi-pitch-circle"></div><i class="mi-player p1"></i><i class="mi-player p2"></i><i class="mi-player p3"></i><i class="mi-player p4"></i><i class="mi-ball"></i><div class="mi-pitch-glow"></div></div>
-     <div class="mi-screen-foot"><span id="mi-cinema-home">ARSENAL</span><b>VS</b><span id="mi-cinema-away">CHELSEA</span></div>
-    </div>
-    <div class="mi-screen mi-screen-heat"><div class="mi-screen-head"><b>PLAYER HEATMAP</b><span>LIVE DATA</span></div><div class="mi-heatmap"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="mi-screen-foot">MOVEMENT &amp; SPACE ANALYSIS</div></div>
-    <div class="mi-screen mi-screen-tactics"><div class="mi-screen-head"><b>TACTICAL SHAPE</b><span>4–3–3</span></div><div class="mi-mini-pitch"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="mi-screen-foot">POSITIONAL REVIEW</div></div>
-    <div class="mi-screen mi-screen-stats"><div class="mi-screen-head"><b>TEAM PERFORMANCE</b><span>LAST 5 GAMES</span></div><div class="mi-stat-lines"><span>ATTACK <i style="--v:82%"></i></span><span>DEFENCE <i style="--v:71%"></i></span><span>FORM <i style="--v:88%"></i></span></div><div class="mi-wave-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="mi-screen mi-screen-ai"><div class="mi-screen-head"><b>AI MATCH MODEL</b><span class="mi-pulse-dot">● PROCESSING</span></div><div class="mi-ai-orbit"><i></i><i></i><i></i><b>AI</b></div><p>Comparing match indicators<span class="mi-typing">...</span></p></div>
-   </div>
-   <div class="mi-desk"><div class="mi-desk-edge"></div><div class="mi-desk-items"><span class="mi-mug">PT</span><span class="mi-keyboard"></span><span class="mi-mouse"></span><span class="mi-desk-glow"></span></div></div>
-   <div class="mi-analyst"><div class="mi-head"></div><div class="mi-neck"></div><div class="mi-body"></div><div class="mi-arm"></div></div>
-   <div class="mi-chair"></div>
-  </div>
-  <div class="mi-cinema-caption"><span><i></i> AUTOMATED RESEARCH CYCLE</span><b id="mi-cinema-stage">SCANNING FIXTURE DATA</b><span>ILLUSTRATIVE DEMONSTRATION</span></div>
- </div>
- <div class="mi-cinema-under"><span>Form. Performance. Match intelligence.</span><small>Every selection starts with research.</small></div>
-</section>
-<script>
-(function(){
- const fixtures=[
-  ['ARSENAL','CHELSEA'],['REAL MADRID','BARCELONA'],['MANCHESTER CITY','LIVERPOOL'],
-  ['BAYERN MUNICH','BORUSSIA DORTMUND'],['INTER MILAN','AC MILAN'],['PSG','MARSEILLE'],
-  ['JUVENTUS','NAPOLI'],['ATLETICO MADRID','SEVILLA']
- ];
- const stages=['SCANNING FIXTURE DATA','CHECKING RECENT FORM','COMPARING ATTACK & DEFENCE','REVIEWING TACTICAL SHAPE','RUNNING MATCH MODEL','SUMMARISING KEY INDICATORS'];
- let n=Math.floor(Math.random()*fixtures.length),stage=0;
- const home=document.getElementById('mi-cinema-home'),away=document.getElementById('mi-cinema-away'),label=document.getElementById('mi-cinema-stage');
- function rotate(){
-  n=(n+1)%fixtures.length;
-  if(home)home.textContent=fixtures[n][0];
-  if(away)away.textContent=fixtures[n][1];
-  stage=(stage+1)%stages.length;if(label)label.textContent=stages[stage];
- }
- if(home)home.textContent=fixtures[n][0];if(away)away.textContent=fixtures[n][1];
- if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  setInterval(rotate,16000);
-  setInterval(()=>{stage=(stage+1)%stages.length;if(label)label.textContent=stages[stage];},5200);
- }
-})();
-</script>
+.mi-pitch{pos
 
 typing-arm 4.8s ease-in-out infinite alternate}
 .mi-chair{position:absolute;z-index:3;right:5%;bottom:0;width:24%;height:52%;border-radius:45% 45% 0 0;background:linear-gradient(90deg,#050a11,#142235,#050a11);opacity:.75}
@@ -1392,19 +1346,57 @@ typing-arm 4.8s ease-in-out infinite alternate}
 
 </section>
 
-
-     <section class="mi-data-panel"><div class="mi-panel-head"><b>PERFORMANCE COMPARISON</b><span>TEAM METRICS</span></div><div class="mi-compare-row"><span>Attack strength</span><div><i id="mi-attack-a" style="width:78%"></i></div><b id="mi-attack-av">78</b><div><i id="mi-attack-b" style="width:67%"></i></div><b id="mi-attack-bv">67</b></div><div class="mi-compare-row"><span>Defensive rating</span><div><i id="mi-def-a" style="width:72%"></i></div><b id="mi-def-av">72</b><div><i id="mi-def-b" style="width:81%"></i></div><b id="mi-def-bv">81</b></div><div class="mi-compare-row"><span>Home / away form</span><div><i id="mi-form-a" style="width:84%"></i></div><b id="mi-form-av">84</b><div><i id="mi-form-b" style="width:63%"></i></div><b id="mi-form-bv">63</b></div><div class="mi-chart-wrap"><div class="mi-chart-label">GOAL TREND <span>LAST 6 FIXTURES</span></div><svg viewBox="0 0 320 74" role="img" aria-label="Illustrative goal trend chart"><path d="M0 60H320M0 36H320M0 12H320" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 5"/><path id="mi-chart-line-a" d="M5 49 L65 30 L125 40 L185 17 L245 27 L315 9" fill="none" stroke="#e8b747" stroke-width="2.5"/><path id="mi-chart-line-b" d="M5 57 L65 46 L125 52 L185 34 L245 42 L315 30" fill="none" stroke="#69aeea" stroke-width="2.5"/></svg><div class="mi-chart-legend"><span><i></i> HOME</span><span><i></i> AWAY</span></div></div></section>
-     <section class="mi-data-panel"><div class="mi-panel-head"><b>SQUAD &amp; MATCH CONDITIONS</b><span>RESEARCH FEED</span></div><div class="mi-feed-item"><i class="mi-feed-icon">✚</i><div><b>PLAYER AVAILABILITY</b><span id="mi-injuries">Squad status being reviewed</span></div><em>CHECKING</em></div><div class="mi-feed-item"><i class="mi-feed-icon">☼</i><div><b>WEATHER &amp; VENUE</b><span id="mi-weather">Matchday conditions being assessed</span></div><em>CONDITIONS</em></div><div class="mi-feed-item"><i class="mi-feed-icon">◎</i><div><b>MOTIVATION &amp; CONTEXT</b><span id="mi-motivation">Competition context under review</span></div><em>CONTEXT</em></div><div class="mi-feed-item"><i class="mi-feed-icon">↔</i><div><b>HEAD-TO-HEAD</b><span id="mi-h2h">Previous meetings being compared</span></div><em>HISTORY</em></div></section>
-     <section class="mi-data-panel mi-ai-panel"><div class="mi-panel-head"><b>AI RESEARCH ASSISTANT</b><span class="mi-ai-live"><i></i> PROCESSING</span></div><div class="mi-terminal" id="mi-terminal"><p><i>›</i> Initialising match research modules...</p><p><i>›</i> Loading team performance dataset...</p><p><i>›</i> Comparing recent form and match trends...</p><p class="mi-terminal-active"><i>›</i> Evaluating key performance indicators<span class="mi-blink">_</span></p></div><div class="mi-ai-summary"><span>MODEL OBSERVATION</span><b id="mi-ai-note">Comparing attacking output and defensive consistency.</b></div></section>
+<!-- CINEMATIC FOOTBALL RESEARCH ROOM -->
+<section class="mi-cinema" id="match-intelligence" aria-label="Animated Pro Tipsters football research room">
+ <div class="mi-cinema-frame">
+  <div class="mi-cinema-top"><span><i></i><i></i><i></i></span><b>PRO TIPSTERS <em>/</em> MATCH INTELLIGENCE</b><small><i></i> RESEARCH IN PROGRESS</small></div>
+  <div class="mi-room">
+   <div class="mi-room-wall">
+    <div class="mi-screen mi-screen-main">
+     <div class="mi-screen-head"><b>LIVE MATCH FEED</b><span>● ANALYSIS</span></div>
+     <div class="mi-pitch"><div class="mi-pitch-line"></div><div class="mi-pitch-circle"></div><i class="mi-player p1"></i><i class="mi-player p2"></i><i class="mi-player p3"></i><i class="mi-player p4"></i><i class="mi-ball"></i><div class="mi-pitch-glow"></div></div>
+     <div class="mi-screen-foot"><span id="mi-cinema-home">ARSENAL</span><b>VS</b><span id="mi-cinema-away">CHELSEA</span></div>
     </div>
-    <div class="mi-bottom-line"><span><i></i> ANALYSIS CYCLE RUNNING</span><span id="mi-cycle-label">PREPARING NEXT FIXTURE</span><b>PRO TIPSTERS INTELLIGENCE</b></div>
-   </main><div class="mi-cursor" aria-hidden="true"><i></i></div>
-  </div><div class="mi-screen-foot"><span>ILLUSTRATIVE RESEARCH WORKFLOW · SIMULATED DATA</span><span>PRO TIPSTERS ©</span></div>
- </div><p class="mi-under-screen">A closer look at the research behind every selection.</p>
+    <div class="mi-screen mi-screen-heat"><div class="mi-screen-head"><b>PLAYER HEATMAP</b><span>LIVE DATA</span></div><div class="mi-heatmap"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="mi-screen-foot">MOVEMENT &amp; SPACE ANALYSIS</div></div>
+    <div class="mi-screen mi-screen-tactics"><div class="mi-screen-head"><b>TACTICAL SHAPE</b><span>4–3–3</span></div><div class="mi-mini-pitch"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="mi-screen-foot">POSITIONAL REVIEW</div></div>
+    <div class="mi-screen mi-screen-stats"><div class="mi-screen-head"><b>TEAM PERFORMANCE</b><span>LAST 5 GAMES</span></div><div class="mi-stat-lines"><span>ATTACK <i style="--v:82%"></i></span><span>DEFENCE <i style="--v:71%"></i></span><span>FORM <i style="--v:88%"></i></span></div><div class="mi-wave-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="mi-screen mi-screen-ai"><div class="mi-screen-head"><b>AI MATCH MODEL</b><span class="mi-pulse-dot">● PROCESSING</span></div><div class="mi-ai-orbit"><i></i><i></i><i></i><b>AI</b></div><p>Comparing match indicators<span class="mi-typing">...</span></p></div>
+   </div>
+   <div class="mi-desk"><div class="mi-desk-edge"></div><div class="mi-desk-items"><span class="mi-mug">PT</span><span class="mi-keyboard"></span><span class="mi-mouse"></span><span class="mi-desk-glow"></span></div></div>
+   <div class="mi-analyst"><div class="mi-head"></div><div class="mi-neck"></div><div class="mi-body"></div><div class="mi-arm"></div></div>
+   <div class="mi-chair"></div>
+  </div>
+  <div class="mi-cinema-caption"><span><i></i> AUTOMATED RESEARCH CYCLE</span><b id="mi-cinema-stage">SCANNING FIXTURE DATA</b><span>ILLUSTRATIVE DEMONSTRATION</span></div>
+ </div>
+ <div class="mi-cinema-under"><span>Form. Performance. Match intelligence.</span><small>Every selection starts with research.</small></div>
 </section>
+<script>
+(function(){
+ const fixtures=[
+  ['ARSENAL','CHELSEA'],['REAL MADRID','BARCELONA'],['MANCHESTER CITY','LIVERPOOL'],
+  ['BAYERN MUNICH','BORUSSIA DORTMUND'],['INTER MILAN','AC MILAN'],['PSG','MARSEILLE'],
+  ['JUVENTUS','NAPOLI'],['ATLETICO MADRID','SEVILLA']
+ ];
+ const stages=['SCANNING FIXTURE DATA','CHECKING RECENT FORM','COMPARING ATTACK & DEFENCE','REVIEWING TACTICAL SHAPE','RUNNING MATCH MODEL','SUMMARISING KEY INDICATORS'];
+ let n=Math.floor(Math.random()*fixtures.length),stage=0;
+ const home=document.getElementById('mi-cinema-home'),away=document.getElementById('mi-cinema-away'),label=document.getElementById('mi-cinema-stage');
+ function rotate(){
+  n=(n+1)%fixtures.length;
+  if(home)home.textContent=fixtures[n][0];
+  if(away)away.textContent=fixtures[n][1];
+  stage=(stage+1)%stages.length;if(label)label.textContent=stages[stage];
+ }
+ if(home)home.textContent=fixtures[n][0];if(away)away.textContent=fixtures[n][1];
+ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  setInterval(rotate,16000);
+  setInterval(()=>{stage=(stage+1)%stages.length;if(label)label.textContent=stages[stage];},5200);
+ }
+})();
+</script>
 
 
-<!-- ═══ ANIMATED BET SLIP ═══ -->
+
+     <!-- ═══ ANIMATED BET SLIP ═══ -->
 <div class="slip-wrap">
   <div class="slip-day"><span class="slip-day-dot"></span>YESTERDAY'S PERFORMANCE<span class="slip-day-sep">·</span><span id="slip-day-name">Regular Ticket</span></div>
   <div class="slip">
