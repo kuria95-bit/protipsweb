@@ -1481,8 +1481,8 @@ typing-arm 4.8s ease-in-out infinite alternate}
  function next(){index=(index+1)%fixtures.length;cycle++;stage=0;update()}
  update();
  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  setInterval(()=>{stage=(stage+1)%stages.length;setText('mi-cinema-stage',stages[stage]);setText('mi-stage',stages[stage]);setText('mi-processing-text',stages[stage].toLowerCase());},4800);
-  setInterval(next,16000);
+  setInterval(()=>{stage=(stage+1)%stages.length;setText('mi-cinema-stage',stages[stage]);setText('mi-stage',stages[stage]);setText('mi-processing-text',stages[stage].toLowerCase());},2200);
+  setInterval(next,10000);
  }
 })();
 </script>
