@@ -1219,6 +1219,26 @@ body{background:var(--bg);}
 @media(max-width:480px){.match-team-labels{font-size:11px}.player-number{font-size:9px}.pt-visual-tag{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.match-player,.team-blue .player-halo,.team-red .player-halo,.match-route,.moving-ball{animation:none!important}.moving-ball animateMotion{display:none}}
 
+
+/* Return to the original tactical dashboard look, with a free-flowing match */
+.pt-pitch-svg{background:#080d0b}
+.pt-heat{transform-origin:center;animation:pt-heat 5s ease-in-out infinite alternate}
+.pt-heat-two{animation-delay:-2.5s;animation-duration:6s;opacity:.68}
+.pt-route{stroke-dasharray:8 13;animation:pt-flow 1.8s linear infinite;opacity:.78}
+.pt-route-alt{animation-duration:2.4s;animation-direction:reverse}
+.pt-live-player{transition:transform 1.15s cubic-bezier(.2,.75,.25,1)}
+.pt-player-ring{fill:transparent;stroke-width:2.4;opacity:.55}
+.pt-live-player.blue .pt-player-ring{stroke:#58bfff}
+.pt-live-player.blue .pt-player-dot{fill:#168ee5;stroke:#b9e6ff;stroke-width:1.5}
+.pt-live-player.red .pt-player-ring{stroke:#ff6868}
+.pt-live-player.red .pt-player-dot{fill:#df3944;stroke:#ffc2c5;stroke-width:1.5}
+.pt-player-core{fill:#fff;opacity:.82}
+.pt-match-ball{transition:transform .72s cubic-bezier(.2,.75,.25,1)}
+.pt-match-ball circle{filter:drop-shadow(0 0 5px rgba(255,255,255,.7))}
+.pt-data-card{animation:pt-card-glow 3.5s ease-in-out infinite}
+@keyframes pt-flow{to{stroke-dashoffset:-84}}
+@media(prefers-reduced-motion:reduce){.pt-hero-visual:after,.pt-visual-live i,.pt-heat,.pt-route,.pt-data-card{animation:none!important}.pt-live-player,.pt-match-ball{transition:none!important}}
+
 </style>
 
 </head>
@@ -1274,66 +1294,64 @@ body{background:var(--bg);}
     </div>
     <svg class="pt-pitch-svg" viewBox="0 0 900 430" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
-        <linearGradient id="ptMatchGrass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#183c29"/><stop offset="1" stop-color="#0c2418"/></linearGradient>
-        <linearGradient id="ptMatchStripe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".035"/><stop offset="1" stop-color="#000000" stop-opacity=".035"/></linearGradient>
-        <filter id="ptMatchGlow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <linearGradient id="ptPitch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#172b20"/><stop offset="1" stop-color="#09160f"/></linearGradient>
+        <radialGradient id="ptHeat"><stop offset="0" stop-color="#f5b301" stop-opacity=".72"/><stop offset=".5" stop-color="#e77b21" stop-opacity=".3"/><stop offset="1" stop-color="#e77b21" stop-opacity="0"/></radialGradient>
+        <filter id="ptGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <pattern id="ptGrid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#a4c5a9" stroke-opacity=".07" stroke-width="1"/></pattern>
       </defs>
-      <rect width="900" height="430" rx="16" fill="#07100b"/>
-      <rect x="18" y="18" width="864" height="394" rx="8" fill="url(#ptMatchGrass)" stroke="#dce9df" stroke-opacity=".58" stroke-width="2"/>
-      <g opacity=".55">
-        <rect x="22" y="22" width="107" height="386" fill="#ffffff" opacity=".035"/>
-        <rect x="236" y="22" width="107" height="386" fill="#ffffff" opacity=".035"/>
-        <rect x="450" y="22" width="107" height="386" fill="#ffffff" opacity=".035"/>
-        <rect x="664" y="22" width="107" height="386" fill="#ffffff" opacity=".035"/>
+      <rect width="900" height="430" rx="18" fill="#080d0b"/>
+      <rect x="18" y="18" width="864" height="394" rx="12" fill="url(#ptPitch)" stroke="#d7e6d9" stroke-opacity=".22" stroke-width="2"/>
+      <rect x="18" y="18" width="864" height="394" rx="12" fill="url(#ptGrid)"/>
+      <g opacity=".24"><rect x="22" y="22" width="108" height="386" fill="#fff"/><rect x="238" y="22" width="108" height="386" fill="#fff"/><rect x="454" y="22" width="108" height="386" fill="#fff"/><rect x="670" y="22" width="108" height="386" fill="#fff"/></g>
+      <g fill="none" stroke="#d7e6d9" stroke-opacity=".48" stroke-width="2">
+        <path d="M450 18V412M18 215H882"/><circle cx="450" cy="215" r="68"/><circle cx="450" cy="215" r="4" fill="#d7e6d9"/>
+        <rect x="18" y="116" width="112" height="198"/><rect x="770" y="116" width="112" height="198"/>
+        <rect x="18" y="166" width="48" height="98"/><rect x="834" y="166" width="48" height="98"/>
+        <path d="M130 170a44 44 0 0 1 0 90M770 170a44 44 0 0 0 0 90"/>
       </g>
-      <g fill="none" stroke="#dce9df" stroke-opacity=".62" stroke-width="2">
-        <path d="M450 18V412M18 215H882"/>
-        <circle cx="450" cy="215" r="67"/><circle cx="450" cy="215" r="3" fill="#dce9df"/>
-        <rect x="18" y="112" width="112" height="206"/><rect x="770" y="112" width="112" height="206"/>
-        <rect x="18" y="163" width="49" height="104"/><rect x="833" y="163" width="49" height="104"/>
-        <path d="M130 172a42 42 0 0 1 0 86M770 172a42 42 0 0 0 0 86"/>
-        <path d="M18 190h-8v50h8M882 190h8v50h-8" stroke-width="3"/>
+      <ellipse class="pt-heat pt-heat-one" cx="555" cy="205" rx="180" ry="125" fill="url(#ptHeat)"/>
+      <ellipse class="pt-heat pt-heat-two" cx="310" cy="255" rx="145" ry="110" fill="url(#ptHeat)"/>
+      <g class="pt-dynamic-routes" fill="none" stroke-linecap="round">
+        <path class="pt-route pt-route-main" d="M120 215 Q250 100 385 220 T650 165" stroke="#f5b301" stroke-width="4" stroke-dasharray="9 12"/>
+        <path class="pt-route pt-route-alt" d="M235 165 Q390 350 535 220 T780 215" stroke="#63c8ff" stroke-width="3" stroke-dasharray="6 12"/>
       </g>
-      <g class="match-team-labels" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">
-        <rect x="36" y="31" width="146" height="28" rx="14" fill="#07100b" fill-opacity=".78" stroke="#49a9ff" stroke-opacity=".7"/>
-        <circle cx="51" cy="45" r="5" fill="#49a9ff"/><text x="64" y="49" fill="#d8edff">TEAM BLUE · 4-3-3</text>
-        <rect x="718" y="31" width="146" height="28" rx="14" fill="#07100b" fill-opacity=".78" stroke="#ff5353" stroke-opacity=".7"/>
-        <circle cx="733" cy="45" r="5" fill="#ff5353"/><text x="746" y="49" fill="#ffe0e0">TEAM RED · 4-3-3</text>
+      <g class="pt-live-players"><g class="pt-live-player blue" data-player="0" transform="translate(120 105)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
+<g class="pt-live-player blue" data-player="1" transform="translate(105 215)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
+<g class="pt-live-player blue" data-player="2" transform="translate(125 330)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
+<g class="pt-live-player blue" data-player="3" transform="translate(235 65)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
+<g class="pt-live-player blue" data-player="4" transform="translate(250 165)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
+<g class="pt-live-player blue" data-player="5" transform="translate(230 275)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
+<g class="pt-live-player blue" data-player="6" transform="translate(250 370)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
+<g class="pt-live-player blue" data-player="7" transform="translate(365 105)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
+<g class="pt-live-player blue" data-player="8" transform="translate(385 220)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
+<g class="pt-live-player blue" data-player="9" transform="translate(365 335)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
+<g class="pt-live-player blue" data-player="10" transform="translate(445 175)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
+<g class="pt-live-player red" data-player="11" transform="translate(780 105)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
+<g class="pt-live-player red" data-player="12" transform="translate(795 215)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
+<g class="pt-live-player red" data-player="13" transform="translate(775 330)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
+<g class="pt-live-player red" data-player="14" transform="translate(665 65)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
+<g class="pt-live-player red" data-player="15" transform="translate(650 165)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
+<g class="pt-live-player red" data-player="16" transform="translate(670 275)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
+<g class="pt-live-player red" data-player="17" transform="translate(650 370)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
+<g class="pt-live-player red" data-player="18" transform="translate(535 105)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
+<g class="pt-live-player red" data-player="19" transform="translate(515 220)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
+<g class="pt-live-player red" data-player="20" transform="translate(535 335)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
+<g class="pt-live-player red" data-player="21" transform="translate(455 260)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g></g>
+      <g class="pt-match-ball" filter="url(#ptGlow)" transform="translate(385 220)">
+        <circle r="9" fill="#fff" stroke="#222" stroke-width="1.5"/><path d="M-3-4L2-6 6-1 3 5-3 4-6 0Z" fill="#222"/><path d="M-3-4L-7-7M2-6L5-9M6-1L10 0M3 5L6 9" stroke="#222" stroke-width="1.4"/>
       </g>
-      <g class="match-routes" fill="none" stroke-linecap="round">
-        <path d="M315 215 Q365 165 420 115 Q450 155 465 215 Q525 180 585 215 Q550 280 480 315" class="match-route route-blue"/>
-        <path d="M480 315 Q530 350 605 305 Q660 260 725 265" class="match-route route-red"/>
+      <g fill="#f3f4ef" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">
+        <text x="42" y="48">MATCH FLOW</text><text x="700" y="48" fill="#f5b301">TACTICAL MOVEMENT</text>
       </g>
-      <g class="match-players"><g class="match-player team-blue" transform="translate(90 215)"><circle r="15" class="player-halo"/><circle r="10" class="player-shirt"/><text y="3.5" text-anchor="middle" class="player-number">1</text></g>
-<g class="match-player team-blue" transform="translate(175 75)"><circle r="15" class="player-halo"/><circle r="10" class="player-shirt"/><text y="3.5" text-anchor="middle" class="player-number">2</text></g>
-<g class="match-player team-blue" transform="translate(175 165)"><circle r="15" class="player-halo"/><circle r="10" class="player-shirt"/><text y="3.5" text-anchor="middle" class="player-number">4</text></g>
-<g class="match-player team-blue" transform="translate(175 265)"><circle r="15" class="player-halo"/><circle r="10" class="player-shirt"/><text y="3.5" text-anchor="middle" class="player-number">5</text></g>
-<g class="match-player team-blue" transform="translate(175 355)"><circle r="15" class="player-halo"/><circle r="10" class="player-shirt"/><text y="3.5" text-anchor="middle" class="player-number">3</text></g>
-<g class="match-player team-blue" transform="translate(295 125)"><circle r="15" class="player-halo"/><circle r="10" class="player-shirt"/><text y="3.5" text-anchor="middle" class="player-number">6</text></g>
-<g class="match-player team-blue" transform="translate(315 215)"><circle r="15" class="player-halo"/><circle r="10" class="player-shirt"/><text y="3.5" text-anchor="middle" class="player-number">8</text></g>
-<g class="match-player team-blue" transform="translate(295 305)"><circle r="15" class="player-halo"/><circle r="10" class="player-shirt"/><text y="3.5" text-anchor="middle" class="player-number">10</text></g>
-<g class="match-player team-blue" transform="translate(420 115)"><circle r="15" class="player-halo"/><circle r="10" class="player-shirt"/><text y="3.5" text-anchor="middle" class="player-number">7</text></g>
-<g class="match-player team-blue" transform="translate(435 215)"><circle r="15" class="player-halo"/><circle r="10" class="player-shirt"/><text y="3.5" text-anchor="middle" class="player-number">9</text></g>
-<g class="match-player team-blue" transform="translate(420 315)"><circle r="15" class="player-halo"/><circle r="10" class="player-shirt"/><text y="3.5" text-anchor="middle" class="player-number">11</text></g><g class="match-player team-red" transform="translate(810 215)"><circle r="15" class="player-halo"/><circle r="10" class="player-shirt"/><text y="3.5" text-anchor="middle" class="player-number">1</text></g>
-<g class="match-player team-red" transform="translate(725 75)"><circle r="15" class="player-halo"/><circle r="10" class="player-shirt"/><text y="3.5" text-anchor="middle" class="player-number">2</text></g>
-<g class="match-player team-red" transform="translate(725 165)"><circle r="15" class="player-halo"/><circle r="10" class="player-shirt"/><text y="3.5" text-anchor="middle" class="player-number">4</text></g>
-<g class="match-player team-red" transform="translate(725 265)"><circle r="15" class="player-halo"/><circle r="10" class="player-shirt"/><text y="3.5" text-anchor="middle" class="player-number">5</text></g>
-<g class="match-player team-red" transform="translate(725 355)"><circle r="15" class="player-halo"/><circle r="10" class="player-shirt"/><text y="3.5" text-anchor="middle" class="player-number">3</text></g>
-<g class="match-player team-red" transform="translate(605 125)"><circle r="15" class="player-halo"/><circle r="10" class="player-shirt"/><text y="3.5" text-anchor="middle" class="player-number">6</text></g>
-<g class="match-player team-red" transform="translate(585 215)"><circle r="15" class="player-halo"/><circle r="10" class="player-shirt"/><text y="3.5" text-anchor="middle" class="player-number">8</text></g>
-<g class="match-player team-red" transform="translate(605 305)"><circle r="15" class="player-halo"/><circle r="10" class="player-shirt"/><text y="3.5" text-anchor="middle" class="player-number">10</text></g>
-<g class="match-player team-red" transform="translate(480 115)"><circle r="15" class="player-halo"/><circle r="10" class="player-shirt"/><text y="3.5" text-anchor="middle" class="player-number">7</text></g>
-<g class="match-player team-red" transform="translate(465 215)"><circle r="15" class="player-halo"/><circle r="10" class="player-shirt"/><text y="3.5" text-anchor="middle" class="player-number">9</text></g>
-<g class="match-player team-red" transform="translate(480 315)"><circle r="15" class="player-halo"/><circle r="10" class="player-shirt"/><text y="3.5" text-anchor="middle" class="player-number">11</text></g></g>
-      <g class="moving-ball" filter="url(#ptMatchGlow)">
-        <circle r="10" fill="#f8f8f3" stroke="#171717" stroke-width="1.5"/>
-        <path d="M-3-4L2-6 6-1 3 5-3 4-6 0Z" fill="#202522"/>
-        <path d="M-3-4L-7-7M2-6L5-9M6-1L10 0M3 5L6 9M-3 4L-7 7" stroke="#202522" stroke-width="1.5"/>
-        <animateMotion dur="8.5s" repeatCount="indefinite" rotate="auto" path="M315 215 Q365 165 420 115 Q450 155 465 215 Q525 180 585 215 Q550 280 480 315 Q530 350 605 305 Q660 260 725 265"/>
+      <g class="pt-data-card">
+        <rect x="42" y="338" width="190" height="52" rx="8" fill="#080d0b" fill-opacity=".9" stroke="#f5b301" stroke-opacity=".5"/>
+        <text x="58" y="358" fill="#aeb9b0" font-family="Arial,sans-serif" font-size="10" letter-spacing="1">BALL MOVEMENT</text>
+        <text x="58" y="379" fill="#f5b301" font-family="Arial,sans-serif" font-size="19" font-weight="700">IN PLAY</text>
       </g>
-      <g class="match-ball-shadow"><ellipse cx="315" cy="227" rx="10" ry="3" fill="#000" opacity=".35"><animate attributeName="cx" values="315;420;465;585;480;605;725;315" dur="8.5s" repeatCount="indefinite"/></ellipse></g>
-      <g font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.1" fill="#e5eee7" opacity=".8">
-        <text x="36" y="390">ATTACKING LEFT TO RIGHT</text><text x="864" y="390" text-anchor="end">11 v 11 MATCH SIMULATION</text>
+      <g class="pt-data-card pt-data-card-right">
+        <rect x="664" y="338" width="194" height="52" rx="8" fill="#080d0b" fill-opacity=".9" stroke="#63c8ff" stroke-opacity=".55"/>
+        <text x="680" y="358" fill="#aeb9b0" font-family="Arial,sans-serif" font-size="10" letter-spacing="1">TEAM MOVEMENT</text>
+        <text x="680" y="379" fill="#63c8ff" font-family="Arial,sans-serif" font-size="19" font-weight="700">DYNAMIC</text>
       </g>
     </svg>
     <div class="pt-visual-foot"><span><b></b> PLAYER MOVEMENT</span><span><b></b> PASSING LANES</span><span><b></b> SPACE &amp; PATTERNS</span></div>
@@ -2035,5 +2053,59 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{scop
   }
 })();
 </script>
+
+<script id="pt-random-match-engine">
+(function(){
+  const root=document.getElementById('pt-hero-visual');
+  if(!root || root.dataset.matchEngine==='ready') return;
+  const svg=root.querySelector('.pt-pitch-svg');
+  if(!svg) return;
+  root.dataset.matchEngine='ready';
+  const players=[...svg.querySelectorAll('.pt-live-player')].map((el,i)=>{
+    const m=el.getAttribute('transform').match(/translate\(([-\d.]+)[ ,]([-\d.]+)\)/);
+    return {el,x:+m[1],y:+m[2],homeX:+m[1],homeY:+m[2],team:el.classList.contains('blue')?'blue':'red',i};
+  });
+  const ball=svg.querySelector('.pt-match-ball');
+  const routes=[...svg.querySelectorAll('.pt-route')];
+  const reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced) return;
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  const movePlayers=()=>{
+    players.forEach((p)=>{
+      // Players drift into nearby open space; no fixed formation or repeating route.
+      const driftX=(Math.random()-.5)*(p.team==='blue'?150:150);
+      const driftY=(Math.random()-.5)*116;
+      const nx=clamp(p.homeX+driftX,42,858);
+      const ny=clamp(p.homeY+driftY,42,388);
+      p.x=nx;p.y=ny;
+      p.el.setAttribute('transform','translate('+nx.toFixed(1)+' '+ny.toFixed(1)+')');
+    });
+  };
+  const passBall=()=>{
+    const team=Math.random()<.5?'blue':'red';
+    const candidates=players.filter(p=>p.team===team);
+    const receiver=candidates[Math.floor(Math.random()*candidates.length)];
+    const sx=+ball.dataset.x||385, sy=+ball.dataset.y||220;
+    const ex=receiver.x+(Math.random()-.5)*12, ey=receiver.y+(Math.random()-.5)*12;
+    const mx=(sx+ex)/2+(Math.random()-.5)*90, my=(sy+ey)/2+(Math.random()-.5)*70;
+    const path='M'+sx.toFixed(1)+' '+sy.toFixed(1)+' Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+ex.toFixed(1)+' '+ey.toFixed(1);
+    routes[0].setAttribute('d',path);
+    routes[0].setAttribute('stroke',team==='blue'?'#63c8ff':'#ff6868');
+    routes[0].style.opacity='.95';
+    ball.style.transitionDuration=(.55+Math.random()*.65)+'s';
+    ball.setAttribute('transform','translate('+ex.toFixed(1)+' '+ey.toFixed(1)+')');
+    ball.dataset.x=ex;ball.dataset.y=ey;
+    setTimeout(()=>{routes[0].style.opacity='.22';},1000+Math.random()*400);
+  };
+  movePlayers();
+  const schedule=()=>{
+    movePlayers();
+    passBall();
+    setTimeout(schedule,1250+Math.random()*1850);
+  };
+  setTimeout(schedule,700);
+})();
+</script>
+
 </body>
 </html>
