@@ -1156,6 +1156,43 @@ body{background:var(--bg);}
 }
 </style>
 
+
+<style id="pt-hero-visual-styles">
+/* Pro Tipsters hero: animated tactical-analysis illustration */
+.hero{padding-top:34px}
+.pt-hero-visual{position:relative;width:min(100%,760px);margin:22px auto 24px;padding:10px;border:1px solid rgba(245,179,1,.28);border-radius:18px;background:linear-gradient(145deg,rgba(245,179,1,.09),rgba(15,20,18,.96) 38%,rgba(7,12,10,.98));box-shadow:0 18px 55px rgba(0,0,0,.42),0 0 38px rgba(245,179,1,.07);overflow:hidden;text-align:left}
+.pt-hero-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.045) 48%,transparent 68%);transform:translateX(-120%);animation:pt-sheen 8s ease-in-out infinite;pointer-events:none}
+.pt-visual-top,.pt-visual-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 5px 9px;color:rgba(255,255,255,.58);font-size:9px;font-weight:700;letter-spacing:1.15px}
+.pt-visual-live{display:flex;align-items:center;gap:7px;color:#f5c64f}
+.pt-visual-live i{width:7px;height:7px;border-radius:50%;background:#f5b301;box-shadow:0 0 12px #f5b301;animation:pt-blink 1.6s ease-in-out infinite}
+.pt-visual-tag{padding:5px 8px;border:1px solid rgba(255,255,255,.12);border-radius:20px;font-size:8px}
+.pt-pitch-svg{display:block;width:100%;height:auto;border-radius:11px;overflow:hidden}
+.pt-heat{transform-origin:555px 210px;animation:pt-heat 4.5s ease-in-out infinite alternate}
+.pt-pass{stroke-dasharray:10 13;animation:pt-flow 2.8s linear infinite}
+.pt-pass-two{animation-duration:3.5s;animation-direction:reverse}
+.pt-pass-three{animation-duration:4.2s}
+.pt-player{transform-box:fill-box;transform-origin:center;animation:pt-player-pulse 2.5s ease-in-out infinite}
+.pt-player-b{animation-delay:.45s}.pt-player-c{animation-delay:.9s}.pt-player-d{animation-delay:1.3s}.pt-player-e{animation-delay:1.7s}
+.pt-scan{animation:pt-scan 5s ease-in-out infinite}
+.pt-data-card{animation:pt-card-glow 3.5s ease-in-out infinite}
+.pt-data-card-right{animation-delay:1.4s}
+.pt-visual-foot{padding:10px 5px 2px;justify-content:center;flex-wrap:wrap;gap:9px 18px;font-size:8px;letter-spacing:.7px}
+.pt-visual-foot span{display:flex;align-items:center;gap:5px}
+.pt-visual-foot b{width:6px;height:6px;border-radius:50%;background:#f5b301;box-shadow:0 0 8px rgba(245,179,1,.6)}
+.pt-visual-foot span:nth-child(2) b{background:#63c8ff;box-shadow:0 0 8px rgba(99,200,255,.6)}
+.pt-visual-foot span:nth-child(3) b{background:#e9eee9;box-shadow:0 0 8px rgba(233,238,233,.5)}
+@keyframes pt-flow{to{stroke-dashoffset:-92}}
+@keyframes pt-heat{from{opacity:.48;transform:scale(.82)}to{opacity:1;transform:scale(1.12)}}
+@keyframes pt-player-pulse{0%,100%{opacity:.78}50%{opacity:1}}
+@keyframes pt-scan{0%,100%{transform:translateY(-150px);opacity:0}15%,80%{opacity:.7}50%{transform:translateY(150px)}}
+@keyframes pt-card-glow{0%,100%{opacity:.72}50%{opacity:1}}
+@keyframes pt-blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes pt-sheen{0%,55%{transform:translateX(-120%)}82%,100%{transform:translateX(120%)}}
+@media(min-width:700px){.hero{padding-left:28px;padding-right:28px}.hero-h1{font-size:clamp(44px,5vw,64px)}.pt-hero-visual{margin-top:26px;margin-bottom:28px;padding:13px}.pt-visual-top,.pt-visual-foot{font-size:10px}}
+@media(max-width:380px){.pt-hero-visual{padding:7px;border-radius:14px}.pt-visual-top{font-size:8px}.pt-visual-foot{font-size:7px;gap:7px}}
+@media(prefers-reduced-motion:reduce){.pt-hero-visual:after,.pt-visual-live i,.pt-heat,.pt-pass,.pt-player,.pt-scan,.pt-data-card{animation:none!important}.pt-pitch-svg animateMotion{display:none}}
+</style>
+
 </head>
 
 <!-- POPUP TRANSACTION FEED -->
@@ -1200,6 +1237,58 @@ body{background:var(--bg);}
 <section class="hero">
   <div class="hero-kicker">Football Predictions · Daily + Jackpot</div>
   <h1 class="hero-h1">We're here<br><em>for the win.</em></h1>
+
+  <!-- Animated football analysis visual: illustrative simulation, not live match data -->
+  <div class="pt-hero-visual" id="pt-hero-visual" role="img" aria-label="Animated football tactical analysis illustration showing player positions, passing routes, heat map and match data">
+    <div class="pt-visual-top">
+      <span class="pt-visual-live"><i></i> ANALYSIS IN MOTION</span>
+      <span class="pt-visual-tag">TACTICAL SIMULATION</span>
+    </div>
+    <svg class="pt-pitch-svg" viewBox="0 0 900 430" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="ptPitch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17271e"/><stop offset="1" stop-color="#0b1712"/></linearGradient>
+        <radialGradient id="ptHeat"><stop offset="0" stop-color="#f5b301" stop-opacity=".78"/><stop offset=".48" stop-color="#e77b21" stop-opacity=".34"/><stop offset="1" stop-color="#e77b21" stop-opacity="0"/></radialGradient>
+        <filter id="ptGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <pattern id="ptGrid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#a4c5a9" stroke-opacity=".07" stroke-width="1"/></pattern>
+      </defs>
+      <rect width="900" height="430" rx="18" fill="#080d0b"/>
+      <rect x="18" y="18" width="864" height="394" rx="12" fill="url(#ptPitch)" stroke="#d7e6d9" stroke-opacity=".22" stroke-width="2"/>
+      <rect x="18" y="18" width="864" height="394" rx="12" fill="url(#ptGrid)"/>
+      <path d="M450 18V412M18 215H882" stroke="#d7e6d9" stroke-opacity=".45" stroke-width="2"/>
+      <rect x="18" y="116" width="112" height="198" fill="none" stroke="#d7e6d9" stroke-opacity=".5" stroke-width="2"/>
+      <rect x="770" y="116" width="112" height="198" fill="none" stroke="#d7e6d9" stroke-opacity=".5" stroke-width="2"/>
+      <rect x="18" y="166" width="48" height="98" fill="none" stroke="#d7e6d9" stroke-opacity=".45"/>
+      <rect x="834" y="166" width="48" height="98" fill="none" stroke="#d7e6d9" stroke-opacity=".45"/>
+      <circle cx="450" cy="215" r="68" fill="none" stroke="#d7e6d9" stroke-opacity=".45" stroke-width="2"/>
+      <circle cx="450" cy="215" r="4" fill="#d7e6d9" fill-opacity=".65"/>
+      <ellipse cx="555" cy="210" rx="180" ry="125" fill="url(#ptHeat)" class="pt-heat"/>
+      <path d="M158 290 Q300 80 450 210 T740 120" fill="none" stroke="#f5b301" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 12" class="pt-pass pt-pass-one"/>
+      <path d="M210 115 Q360 340 540 225 T760 300" fill="none" stroke="#63c8ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 12" class="pt-pass pt-pass-two"/>
+      <path d="M300 320 Q470 350 610 150" fill="none" stroke="#f5b301" stroke-opacity=".8" stroke-width="2" stroke-dasharray="4 10" class="pt-pass pt-pass-three"/>
+      <g class="pt-player pt-player-a" filter="url(#ptGlow)"><circle cx="158" cy="290" r="17" fill="#f5b301" fill-opacity=".18" stroke="#f5b301" stroke-width="3"/><circle cx="158" cy="290" r="6" fill="#ffe08a"/></g>
+      <g class="pt-player pt-player-b"><circle cx="300" cy="150" r="17" fill="#59bfff" fill-opacity=".18" stroke="#59bfff" stroke-width="3"/><circle cx="300" cy="150" r="6" fill="#bdeaff"/></g>
+      <g class="pt-player pt-player-c"><circle cx="450" cy="210" r="19" fill="#f5b301" fill-opacity=".18" stroke="#f5b301" stroke-width="3"/><circle cx="450" cy="210" r="7" fill="#ffe08a"/></g>
+      <g class="pt-player pt-player-d"><circle cx="610" cy="150" r="17" fill="#59bfff" fill-opacity=".18" stroke="#59bfff" stroke-width="3"/><circle cx="610" cy="150" r="6" fill="#bdeaff"/></g>
+      <g class="pt-player pt-player-e"><circle cx="740" cy="300" r="17" fill="#f5b301" fill-opacity=".18" stroke="#f5b301" stroke-width="3"/><circle cx="740" cy="300" r="6" fill="#ffe08a"/></g>
+      <circle r="7" fill="#fff" stroke="#f5b301" stroke-width="3" filter="url(#ptGlow)"><animateMotion dur="5.5s" repeatCount="indefinite" path="M158 290 Q300 80 450 210 T740 120"/></circle>
+      <g class="pt-scan"><path d="M24 215H876" stroke="#f5b301" stroke-opacity=".55" stroke-width="1.5"/></g>
+      <g fill="#f3f4ef" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">
+        <text x="42" y="48">PASS NETWORK</text><text x="700" y="48" fill="#f5b301">PATTERN TRACKING</text>
+      </g>
+      <g class="pt-data-card">
+        <rect x="42" y="338" width="190" height="52" rx="8" fill="#080d0b" fill-opacity=".88" stroke="#f5b301" stroke-opacity=".5"/>
+        <text x="58" y="358" fill="#aeb9b0" font-family="Arial,sans-serif" font-size="10" letter-spacing="1">PASSING NETWORK</text>
+        <text x="58" y="379" fill="#f5b301" font-family="Arial,sans-serif" font-size="19" font-weight="700">LINKED</text>
+      </g>
+      <g class="pt-data-card pt-data-card-right">
+        <rect x="664" y="338" width="194" height="52" rx="8" fill="#080d0b" fill-opacity=".88" stroke="#63c8ff" stroke-opacity=".55"/>
+        <text x="680" y="358" fill="#aeb9b0" font-family="Arial,sans-serif" font-size="10" letter-spacing="1">MATCH PATTERNS</text>
+        <text x="680" y="379" fill="#63c8ff" font-family="Arial,sans-serif" font-size="19" font-weight="700">SCANNING</text>
+      </g>
+    </svg>
+    <div class="pt-visual-foot"><span><b></b> PLAYER MOVEMENT</span><span><b></b> PASSING LANES</span><span><b></b> SPACE &amp; PATTERNS</span></div>
+  </div>
+
   <p class="hero-sub">
     Daily football picks, VIP tickets and jackpot predictions.
     Carefully researched, selected and delivered to your <strong>WhatsApp before kickoff.</strong>
