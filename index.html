@@ -1458,9 +1458,45 @@ typing-arm 4.8s ease-in-out infinite alternate}
   </div>
 </div>
 
+<!-- TOP NAVIGATION -->
+<style id="pro-tipsters-top-nav">
+.hdr{height:auto;min-height:54px;gap:18px;padding:10px 22px;flex-wrap:nowrap}
+.main-nav{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.45vw,22px);flex:1;min-width:0}
+.main-nav a{color:rgba(250,250,250,.76);text-decoration:none;font-size:11px;font-weight:600;white-space:nowrap;transition:color .2s}
+.main-nav a:hover,.main-nav a:focus-visible{color:var(--gold)}
+.main-nav a:first-child{color:var(--gold)}
+.hdr-right{flex-shrink:0}
+#daily-picks,#jackpot,#yesterday-performance,#member-reviews,#how-it-works{scroll-margin-top:88px}
+#home{scroll-margin-top:0}
+@media(max-width:900px){
+  .hdr{display:grid;grid-template-columns:1fr auto;gap:10px 12px;padding:10px 14px}
+  .hdr .logo{grid-column:1;grid-row:1}
+  .hdr-right{grid-column:2;grid-row:1}
+  .main-nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;gap:19px;width:100%;overflow-x:auto;overscroll-behavior-x:contain;padding:5px 1px 3px;scrollbar-width:none}
+  .main-nav::-webkit-scrollbar{display:none}
+  .main-nav a{font-size:11px}
+  #daily-picks,#jackpot,#yesterday-performance,#member-reviews,#how-it-works{scroll-margin-top:112px}
+}
+@media(max-width:420px){
+  .hdr{padding-left:12px;padding-right:12px}
+  .main-nav{gap:16px}
+  .main-nav a{font-size:10.5px}
+  .online-pill{padding:5px 8px;font-size:10px}
+  .hdr-login{padding:8px 13px;font-size:12px}
+}
+</style>
+
 <!-- HEADER -->
-<header class="hdr">
+<header class="hdr" id="home">
   <div class="logo">Pro<span>Tipsters</span></div>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#daily-picks">Today's Picks</a>
+    <a href="#jackpot">Jackpot</a>
+    <a href="#yesterday-performance">Yesterday's Performance</a>
+    <a href="#member-reviews">What Members Say</a>
+    <a href="#how-it-works">How It Works</a>
+  </nav>
   <div class="hdr-right">
     <div class="online-pill">
       <div class="online-dot"></div>
@@ -1477,7 +1513,7 @@ typing-arm 4.8s ease-in-out infinite alternate}
 </div>
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero" id="home-content">
   <div class="hero-kicker">Football Predictions · Daily + Jackpot</div>
   <h1 class="hero-h1">We're here<br><em>for the win.</em></h1>
 
@@ -1727,7 +1763,7 @@ typing-arm 4.8s ease-in-out infinite alternate}
 
 <!-- DAILY PRODUCTS -->
 <!-- RECENT RESULTS -->
-<section class="compact-results">
+<section class="compact-results" id="yesterday-performance">
   <div class="section-label">Yesterday's Performance · 13 December 2026</div>
   <div class="results" style="padding:0;">
     <div class="results-stack">
@@ -1827,7 +1863,7 @@ typing-arm 4.8s ease-in-out infinite alternate}
 <div class="section-spacer"></div>
 
 <!-- SOCIAL PROOF -->
-<section class="reviews">
+<section class="reviews" id="member-reviews">
   <div class="section-label" style="padding:0;margin-bottom:10px;">What Members Say</div>
   <div class="review-grid">
     <div class="review-card">
@@ -1845,7 +1881,7 @@ typing-arm 4.8s ease-in-out infinite alternate}
 
 <!-- HOW IT WORKS -->
 <div class="section-label" style="padding-top:0;">How It Works</div>
-<section class="how-section" aria-label="How it works">
+<section class="how-section" id="how-it-works" aria-label="How it works">
   <div class="how-grid">
     <div class="how-step">
       <div class="how-num">1</div>
