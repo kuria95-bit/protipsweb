@@ -984,6 +984,13 @@ body {
 .pt-scoreboard text{paint-order:stroke;}
 .pt-live-player{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
 @media(max-width:380px){.pt-match-stats{padding:9px;margin-left:2px;margin-right:2px}.pt-match-stat-grid{gap:5px}.pt-match-stat{padding:9px 2px}.pt-match-stat span{font-size:7px}}
+
+/* ── PRO TIPSTERS MATCH INTELLIGENCE ── */
+.mi-section{padding:28px 18px 34px;max-width:820px;margin:0 auto;position:relative}
+.mi-heading{text-align:center;margin:0 auto 20px;max-width:570px}.mi-kicker{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:9px;font-weight:700;letter-spacing:2px}.mi-kicker i,.mi-live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px rgba(34,214,126,.75);display:inline-block}.mi-heading h2{font-family:'Clash Display',sans-serif;font-size:clamp(22px,5vw,32px);line-height:1.1;margin:11px 0 8px;letter-spacing:-.5px}.mi-heading h2 em{font-style:normal;color:var(--gold)}.mi-heading p{font-size:12px;line-height:1.6;color:var(--muted);max-width:330px;margin:auto}
+.mi-console{border:1px solid rgba(245,179,1,.3);border-radius:18px;background:radial-gradient(ellipse at 50% -20%,rgba(245,179,1,.11),transparent 55%),linear-gradient(145deg,#15191a,#0b0e10 72%);box-shadow:0 18px 55px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.04);padding:15px;overflow:hidden}.mi-console-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:13px;border-bottom:1px solid rgba(255,255,255,.08);font-size:9px;font-weight:700;letter-spacing:1.5px;color:#dce4df}.mi-console-top>div{display:flex;align-items:center;gap:8px}.mi-version{color:#66736c;font-size:8px}.mi-select-label{display:flex;justify-content:space-between;gap:8px;margin:17px 0 10px;color:#e9bd4d;font-size:9px;font-weight:800;letter-spacing:1.3px}.mi-select-label span{color:#748078;font-size:8px;font-weight:500}.mi-team-selectors{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:8px;align-items:end}.mi-team-field{display:flex;flex-direction:column;gap:7px;min-width:0}.mi-team-field>span{font-size:8px;letter-spacing:1px;color:#829087;font-weight:700}.mi-team-field select{width:100%;min-width:0;background:#101714;color:#f7f8f6;border:1px solid rgba(255,255,255,.13);border-radius:10px;padding:13px 9px;font:600 12px 'DM Sans',sans-serif;outline:none;appearance:auto}.mi-team-field select:focus{border-color:var(--gold)}.mi-vs{height:42px;display:grid;place-items:center;color:var(--gold);font:700 11px 'Clash Display',sans-serif}.mi-actions{display:grid;grid-template-columns:1fr 1.35fr;gap:9px;margin-top:13px}.mi-actions button{border-radius:10px;padding:13px 8px;font:700 9px 'DM Sans',sans-serif;letter-spacing:.8px;cursor:pointer}.mi-random{background:rgba(255,255,255,.035);color:#c4cec7;border:1px solid rgba(255,255,255,.12)}.mi-analyse{background:linear-gradient(100deg,#f5b301,#ffd65a);color:#15120a;border:1px solid #f5b301;box-shadow:0 5px 22px rgba(245,179,1,.16)}.mi-actions button:disabled{opacity:.55;cursor:wait}.mi-scan{margin-top:18px;padding:14px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.07)}.mi-scan-head{display:flex;justify-content:space-between;color:#e8bd4e;font-size:9px;font-weight:700;letter-spacing:1px}.mi-scan-head strong{font-variant-numeric:tabular-nums}.mi-progress{height:5px;background:#29312c;border-radius:9px;overflow:hidden;margin:11px 0}.mi-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#b77b00,#ffe17b);box-shadow:0 0 12px #f5b301;transition:width .3s}.mi-scan-steps{display:flex;justify-content:space-between;gap:4px;color:#647269;font-size:7px;letter-spacing:.4px}.mi-scan-steps span.active{color:#f5c64f}.mi-report{margin-top:17px;padding-top:16px;border-top:1px solid rgba(255,255,255,.09);animation:miReveal .45s ease both}@keyframes miReveal{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}.mi-report-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:18px}.mi-report-kicker{font-size:8px;color:#e9bd4d;font-weight:800;letter-spacing:1.3px}.mi-report-head h3{font:700 19px 'Clash Display',sans-serif;margin-top:5px}.mi-report-head h3 b{font:500 10px 'DM Sans',sans-serif;color:#718078;margin:0 5px}.mi-demo-tag{border:1px solid rgba(245,179,1,.35);border-radius:20px;padding:6px 8px;color:#eac04f;font-size:7px;letter-spacing:.8px;white-space:nowrap}.mi-prob-title,.mi-breakdown-title{display:flex;justify-content:space-between;align-items:center;color:#d7dfd9;font-size:9px;font-weight:800;letter-spacing:1px;margin-bottom:9px}.mi-prob-title small,.mi-breakdown-title span{font-size:7px;color:#6d7b72;font-weight:600}.mi-prob-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.mi-prob-card{border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:13px 5px 11px;text-align:center;background:rgba(255,255,255,.025)}.mi-prob-card strong{display:block;font:700 25px 'Clash Display',sans-serif;font-variant-numeric:tabular-nums}.mi-prob-card span{display:block;margin-top:5px;font-size:7px;letter-spacing:.8px;color:#8d9a91;font-weight:700}.mi-prob-card.home strong{color:#f4c34d}.mi-prob-card.draw strong{color:#c4d0c8}.mi-prob-card.away strong{color:#6fc7ff}.mi-breakdown{margin-top:17px}.mi-factor-row{margin-top:10px}.mi-factor-meta{display:flex;justify-content:space-between;font-size:9px;color:#c2ccc5;margin-bottom:5px}.mi-factor-meta b{color:#f0c34f;font-variant-numeric:tabular-nums}.mi-factor-track{height:4px;border-radius:8px;background:#29312c;overflow:hidden}.mi-factor-track i{height:100%;display:block;background:linear-gradient(90deg,#a56e00,#f5c64f);border-radius:8px}.mi-intel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}.mi-intel-card{display:flex;align-items:center;gap:9px;min-width:0;padding:11px 9px;border:1px solid rgba(255,255,255,.07);border-radius:10px;background:rgba(255,255,255,.025)}.mi-intel-icon{width:27px;height:27px;flex:0 0 27px;border-radius:8px;display:grid;place-items:center;background:rgba(245,179,1,.1);color:#eec04b;font-size:14px}.mi-intel-card div{min-width:0}.mi-intel-card b{display:block;color:#829087;font-size:7px;letter-spacing:.65px}.mi-intel-card strong{display:block;color:#e2e8e3;font-size:9px;margin-top:4px;line-height:1.35}.mi-insight{margin-top:12px;padding:12px;border-left:2px solid var(--gold);background:rgba(245,179,1,.055);border-radius:0 9px 9px 0}.mi-insight span{font-size:8px;font-weight:800;letter-spacing:1px;color:#e9bd4d}.mi-insight p{font-size:10px;color:#c3cdc6;line-height:1.55;margin-top:6px}.mi-disclaimer{font-size:8px;line-height:1.5;color:#68756d;margin-top:12px}.mi-footnote{text-align:center;color:#8b978f;font-size:10px;margin-top:15px}.mi-footnote span{color:var(--gold);margin-right:5px}
+@media(min-width:650px){.mi-section{padding:42px 24px}.mi-console{padding:22px}.mi-team-selectors{max-width:540px;margin:auto}.mi-actions{max-width:430px;margin:16px auto 0}.mi-report{max-width:620px;margin:20px auto 0}.mi-intel-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:360px){.mi-console{padding:11px}.mi-team-field select{font-size:10px;padding:12px 5px}.mi-actions button{font-size:8px}.mi-scan-steps{font-size:6px}}
 </style>
 <style>
 /* =========================================================
@@ -1299,74 +1306,7 @@ body{background:var(--bg);}
   <div class="hero-kicker">Football Predictions · Daily + Jackpot</div>
   <h1 class="hero-h1">We're here<br><em>for the win.</em></h1>
 
-  <!-- Animated football analysis visual: illustrative simulation, not live match data -->
-  <div class="pt-hero-visual" id="pt-hero-visual" role="img" aria-label="Animated football tactical analysis illustration showing player positions, passing routes, heat map and match data">
-    <div class="pt-visual-top">
-      <span class="pt-visual-live"><i></i> ANALYSIS IN MOTION</span>
-      <span class="pt-visual-tag">TACTICAL SIMULATION</span>
-    </div>
-    <svg class="pt-pitch-svg" viewBox="0 0 900 430" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <linearGradient id="ptPitch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#172b20"/><stop offset="1" stop-color="#09160f"/></linearGradient>
-        <radialGradient id="ptHeat"><stop offset="0" stop-color="#f5b301" stop-opacity=".72"/><stop offset=".5" stop-color="#e77b21" stop-opacity=".3"/><stop offset="1" stop-color="#e77b21" stop-opacity="0"/></radialGradient>
-        <filter id="ptGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-        <pattern id="ptGrid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#a4c5a9" stroke-opacity=".07" stroke-width="1"/></pattern>
-      </defs>
-      <rect width="900" height="430" rx="18" fill="#080d0b"/>
-      <rect x="18" y="18" width="864" height="394" rx="12" fill="url(#ptPitch)" stroke="#d7e6d9" stroke-opacity=".22" stroke-width="2"/>
-      <rect x="18" y="18" width="864" height="394" rx="12" fill="url(#ptGrid)"/>
-      <g opacity=".24"><rect x="22" y="22" width="108" height="386" fill="#fff"/><rect x="238" y="22" width="108" height="386" fill="#fff"/><rect x="454" y="22" width="108" height="386" fill="#fff"/><rect x="670" y="22" width="108" height="386" fill="#fff"/></g>
-      <g fill="none" stroke="#d7e6d9" stroke-opacity=".48" stroke-width="2">
-        <path d="M450 18V412M18 215H882"/><circle cx="450" cy="215" r="68"/><circle cx="450" cy="215" r="4" fill="#d7e6d9"/>
-        <rect x="18" y="116" width="112" height="198"/><rect x="770" y="116" width="112" height="198"/>
-        <rect x="18" y="166" width="48" height="98"/><rect x="834" y="166" width="48" height="98"/>
-        <path d="M130 170a44 44 0 0 1 0 90M770 170a44 44 0 0 0 0 90"/>
-      </g>
-      <ellipse class="pt-heat pt-heat-one" cx="555" cy="205" rx="180" ry="125" fill="url(#ptHeat)"/>
-      <ellipse class="pt-heat pt-heat-two" cx="310" cy="255" rx="145" ry="110" fill="url(#ptHeat)"/>
-      <g class="pt-dynamic-routes" fill="none" stroke-linecap="round">
-        <path class="pt-route pt-route-main" d="M120 215 Q250 100 385 220 T650 165" stroke="#f5b301" stroke-width="4" stroke-dasharray="9 12"/>
-        <path class="pt-route pt-route-alt" d="M235 165 Q390 350 535 220 T780 215" stroke="#63c8ff" stroke-width="3" stroke-dasharray="6 12"/>
-      </g>
-      <g class="pt-live-players"><g class="pt-live-player blue" data-player="0" data-home-x="34" data-home-y="215" transform="translate(34 215)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
-<g class="pt-live-player blue" data-player="1" data-home-x="145" data-home-y="75" transform="translate(145 75)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
-<g class="pt-live-player blue" data-player="2" data-home-x="145" data-home-y="165" transform="translate(145 165)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
-<g class="pt-live-player blue" data-player="3" data-home-x="145" data-home-y="265" transform="translate(145 265)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
-<g class="pt-live-player blue" data-player="4" data-home-x="145" data-home-y="355" transform="translate(145 355)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
-<g class="pt-live-player blue" data-player="5" data-home-x="275" data-home-y="95" transform="translate(275 95)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
-<g class="pt-live-player blue" data-player="6" data-home-x="275" data-home-y="215" transform="translate(275 215)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
-<g class="pt-live-player blue" data-player="7" data-home-x="275" data-home-y="335" transform="translate(275 335)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
-<g class="pt-live-player blue" data-player="8" data-home-x="390" data-home-y="105" transform="translate(390 105)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
-<g class="pt-live-player blue" data-player="9" data-home-x="390" data-home-y="215" transform="translate(390 215)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
-<g class="pt-live-player blue" data-player="10" data-home-x="390" data-home-y="325" transform="translate(390 325)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
-<g class="pt-live-player red" data-player="11" data-home-x="866" data-home-y="215" transform="translate(866 215)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
-<g class="pt-live-player red" data-player="12" data-home-x="755" data-home-y="75" transform="translate(755 75)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
-<g class="pt-live-player red" data-player="13" data-home-x="755" data-home-y="165" transform="translate(755 165)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
-<g class="pt-live-player red" data-player="14" data-home-x="755" data-home-y="265" transform="translate(755 265)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
-<g class="pt-live-player red" data-player="15" data-home-x="755" data-home-y="355" transform="translate(755 355)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
-<g class="pt-live-player red" data-player="16" data-home-x="625" data-home-y="95" transform="translate(625 95)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
-<g class="pt-live-player red" data-player="17" data-home-x="625" data-home-y="215" transform="translate(625 215)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
-<g class="pt-live-player red" data-player="18" data-home-x="625" data-home-y="335" transform="translate(625 335)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
-<g class="pt-live-player red" data-player="19" data-home-x="510" data-home-y="105" transform="translate(510 105)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
-<g class="pt-live-player red" data-player="20" data-home-x="510" data-home-y="215" transform="translate(510 215)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
-<g class="pt-live-player red" data-player="21" data-home-x="510" data-home-y="325" transform="translate(510 325)"><circle class="pt-player-ring" r="15"/><circle class="pt-player-dot" r="8"/><circle class="pt-player-core" r="2.5"/></g>
-</g>
-      <g class="pt-scoreboard"><rect x="365" y="28" width="170" height="48" rx="12" fill="#070b09" stroke="#f5b301" stroke-opacity=".75"/><text x="450" y="45" text-anchor="middle" fill="#f5c64f" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">LIVE SIMULATION</text><text x="450" y="65" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="18" font-weight="800"><tspan id="pt-score-blue">0</tspan><tspan fill="#9aa49d">  -  </tspan><tspan id="pt-score-red">0</tspan></text></g><g class="pt-match-ball" filter="url(#ptGlow)" transform="translate(385 220)">
-        <circle r="9" fill="#fff" stroke="#222" stroke-width="1.5"/><path d="M-3-4L2-6 6-1 3 5-3 4-6 0Z" fill="#222"/><path d="M-3-4L-7-7M2-6L5-9M6-1L10 0M3 5L6 9" stroke="#222" stroke-width="1.4"/>
-      </g>
-      
-    </svg>
-     
-  <div class="pt-match-stats" aria-label="Illustrative match simulation statistics">
-    <div class="pt-match-stats-head"><span>MATCH CENTRE</span><span>LIVE SIMULATION</span></div>
-    <div class="pt-match-stat-grid">
-      <div class="pt-match-stat"><strong id="pt-stat-pos">54%</strong><span>POSSESSION</span></div>
-      <div class="pt-match-stat"><strong id="pt-stat-pass">87%</strong><span>PASS ACCURACY</span></div>
-      <div class="pt-match-stat"><strong id="pt-stat-shot">0</strong><span>SHOTS</span></div>
-      <div class="pt-match-stat"><strong id="pt-stat-run">0</strong><span>GOALS</span></div>
-    </div>
-  </div>
-  </div>
+
 
   <p class="hero-sub">
     Daily football picks, VIP tickets and jackpot predictions.
@@ -1380,6 +1320,33 @@ body{background:var(--bg);}
   </div>
 
 </section>
+
+<!-- PRO TIPSTERS MATCH INTELLIGENCE -->
+<section class="mi-section" id="match-intelligence" aria-label="Pro Tipsters Match Intelligence">
+ <div class="mi-heading"><span class="mi-kicker"><i></i> THE SCIENCE BEHIND THE PICK</span><h2>PRO TIPSTERS <em>MATCH INTELLIGENCE</em></h2><p>Explore the key factors behind a football match before making your call.</p></div>
+ <div class="mi-console">
+  <div class="mi-console-top"><div><span class="mi-live-dot"></span><span>ANALYSIS CONSOLE</span></div><span class="mi-version">PT / MI-01</span></div>
+  <div class="mi-select-label">SELECT FIXTURE <span>CHOOSE ANY TWO TEAMS</span></div>
+  <div class="mi-team-selectors">
+   <label class="mi-team-field"><span>HOME TEAM</span><select id="mi-home"><option value="Arsenal">Arsenal</option><option value="Manchester City">Manchester City</option><option value="Liverpool">Liverpool</option><option value="Chelsea">Chelsea</option><option value="Manchester United">Manchester United</option><option value="Tottenham">Tottenham</option><option value="Real Madrid">Real Madrid</option><option value="Barcelona">Barcelona</option><option value="Atletico Madrid">Atletico Madrid</option><option value="Bayern Munich">Bayern Munich</option><option value="Borussia Dortmund">Borussia Dortmund</option><option value="Paris Saint-Germain">Paris Saint-Germain</option><option value="Inter Milan">Inter Milan</option><option value="AC Milan">AC Milan</option><option value="Juventus">Juventus</option></select></label>
+   <div class="mi-vs">VS</div>
+   <label class="mi-team-field"><span>AWAY TEAM</span><select id="mi-away"><option value="Chelsea">Chelsea</option><option value="Arsenal">Arsenal</option><option value="Manchester City">Manchester City</option><option value="Liverpool">Liverpool</option><option value="Manchester United">Manchester United</option><option value="Tottenham">Tottenham</option><option value="Real Madrid">Real Madrid</option><option value="Barcelona">Barcelona</option><option value="Atletico Madrid">Atletico Madrid</option><option value="Bayern Munich">Bayern Munich</option><option value="Borussia Dortmund">Borussia Dortmund</option><option value="Paris Saint-Germain">Paris Saint-Germain</option><option value="Inter Milan">Inter Milan</option><option value="AC Milan">AC Milan</option><option value="Juventus">Juventus</option></select></label>
+  </div>
+  <div class="mi-actions"><button type="button" class="mi-random" id="mi-random">↻ RANDOM MATCH</button><button type="button" class="mi-analyse" id="mi-analyse"><span>⌁</span> ANALYSE MATCH</button></div>
+  <div class="mi-scan" id="mi-scan" hidden><div class="mi-scan-head"><span id="mi-scan-label">INITIALISING ANALYSIS...</span><strong id="mi-scan-percent">0%</strong></div><div class="mi-progress"><i id="mi-progress-bar"></i></div><div class="mi-scan-steps" id="mi-scan-steps"><span>FORM</span><span>TEAM DATA</span><span>AVAILABILITY</span><span>CONDITIONS</span><span>PROBABILITY</span></div></div>
+  <div class="mi-report" id="mi-report" hidden>
+   <div class="mi-report-head"><div><span class="mi-report-kicker">MATCH INTELLIGENCE REPORT</span><h3 id="mi-report-title">Arsenal <b>vs</b> Chelsea</h3></div><span class="mi-demo-tag">PREVIEW DATA</span></div>
+   <div class="mi-prob-title"><span>OUTCOME PROBABILITY</span><small>ILLUSTRATIVE MODEL</small></div>
+   <div class="mi-prob-grid"><div class="mi-prob-card home"><strong id="mi-home-pct">48%</strong><span id="mi-home-name">HOME WIN</span></div><div class="mi-prob-card draw"><strong id="mi-draw-pct">27%</strong><span>DRAW</span></div><div class="mi-prob-card away"><strong id="mi-away-pct">25%</strong><span id="mi-away-name">AWAY WIN</span></div></div>
+   <div class="mi-breakdown"><div class="mi-breakdown-title">ANALYSIS FACTORS <span>DEMO SCORES</span></div><div id="mi-factor-list"></div></div>
+   <div class="mi-intel-grid"><div class="mi-intel-card"><span class="mi-intel-icon">◷</span><div><b>RECENT FORM</b><strong id="mi-form">Awaiting data</strong></div></div><div class="mi-intel-card"><span class="mi-intel-icon">✚</span><div><b>PLAYER AVAILABILITY</b><strong id="mi-injuries">Awaiting data</strong></div></div><div class="mi-intel-card"><span class="mi-intel-icon">☼</span><div><b>WEATHER &amp; VENUE</b><strong id="mi-weather">Awaiting data</strong></div></div><div class="mi-intel-card"><span class="mi-intel-icon">◎</span><div><b>MATCH CONTEXT</b><strong id="mi-motivation">Awaiting data</strong></div></div></div>
+   <div class="mi-insight"><span>⌁ ANALYST NOTE</span><p id="mi-conclusion">Select a match and run the analysis.</p></div>
+   <p class="mi-disclaimer">Interactive concept preview. Figures and match factors are sample values, not live team news, verified forecasts or betting advice.</p>
+  </div>
+ </div>
+ <div class="mi-footnote"><span>✦</span> Better decisions start with better research.</div>
+</section>
+
 
 <!-- ═══ ANIMATED BET SLIP ═══ -->
 <div class="slip-wrap">
@@ -2065,53 +2032,36 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{scop
 })();
 </script>
 
-<script id="pt-random-match-engine">
-(function(){
- const root=document.getElementById('pt-hero-visual'),svg=root&&root.querySelector('.pt-pitch-svg');
- if(!svg||root.dataset.matchEngine==='v3')return;root.dataset.matchEngine='v3';
- if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const players=[...svg.querySelectorAll('.pt-live-player')].map(el=>({el,team:el.classList.contains('blue')?'blue':'red',hx:+el.dataset.homeX,hy:+el.dataset.homeY,x:+el.dataset.homeX,y:+el.dataset.homeY,tx:+el.dataset.homeX,ty:+el.dataset.homeY}));
- const ball=svg.querySelector('.pt-match-ball'),routes=[...svg.querySelectorAll('.pt-route')],heats=[...svg.querySelectorAll('.pt-heat')];
- const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),blueScore=svg.querySelector('#pt-score-blue'),redScore=svg.querySelector('#pt-score-red');
- let carrier=players[8],pass=null,last=performance.now(),lastPass=0,lastShift=0,scoreBlue=0,scoreRed=0,shots=0,nextGoal=performance.now()+24000,routeUntil=0;
- const choosePositions=now=>{
-  const bx=+(ball.dataset.x||450),by=+(ball.dataset.y||215);
-  players.forEach(p=>{
-   const attacking=p.team==='blue'?1:-1,teamPressure=p.team==='blue'?bx:900-bx;
-   const forward=clamp((teamPressure-450)/450,-1,1)*24*attacking;
-   const nearBall=Math.hypot(p.hx-bx,p.hy-by)<100;
-   const spread=nearBall?1.2:1;
-   p.tx=clamp(p.hx+forward+(Math.random()-.5)*34*spread,24,876);
-   p.ty=clamp(p.hy+(Math.random()-.5)*(nearBall?46:30),42,388);
-   // Goalkeepers stay close to their own goal.
-   if(p.hx<40||p.hx>860){p.tx=p.hx+(Math.random()-.5)*5;p.ty=215+(Math.random()-.5)*32;}
-  });lastShift=now;
- };
- const makePass=now=>{
-  const mates=players.filter(p=>p.team===carrier.team&&p!==carrier),pool=mates.filter(p=>Math.hypot(p.x-carrier.x,p.y-carrier.y)<230),receiver=(pool.length?pool:mates)[Math.floor(Math.random()*(pool.length||mates.length))];
-  const sx=carrier.x,sy=carrier.y,ex=receiver.x,ey=receiver.y,bend=(Math.random()-.5)*70;
-  pass={sx,sy,ex,ey,cx:(sx+ex)/2+bend,cy:(sy+ey)/2+(Math.random()-.5)*65,start:now,duration:850+Math.random()*650};carrier=receiver;lastPass=now;
-  const path=routes[Math.floor(Math.random()*routes.length)];path.setAttribute('d',`M${sx} ${sy} Q${pass.cx} ${pass.cy} ${ex} ${ey}`);path.setAttribute('stroke',carrier.team==='blue'?'#63c8ff':'#ff6868');path.style.opacity='.95';routeUntil=now+1500;routes.forEach(r=>{if(r!==path)r.style.opacity='.08';});
- };
- const frame=now=>{
-  const dt=Math.min((now-last)/1000,.05);last=now;
-  if(now-lastShift>2200)choosePositions(now);
-  players.forEach(p=>{const t=Math.min(dt*1.15,1);p.x+=(p.tx-p.x)*t;p.y+=(p.ty-p.y)*t;p.el.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);});
-  if(!pass&&now-lastPass>1800+Math.random()*900)makePass(now);
-  if(pass){const t=clamp((now-pass.start)/pass.duration,0,1),u=1-t,x=u*u*pass.sx+2*u*t*pass.cx+t*t*pass.ex,y=u*u*pass.sy+2*u*t*pass.cy+t*t*pass.ey;ball.setAttribute('transform',`translate(${x} ${y})`);ball.dataset.x=x;ball.dataset.y=y;if(t>=1){pass=null;lastPass=now;shots++;document.getElementById('pt-stat-shot').textContent=shots;}}
-  if(now>routeUntil)routes.forEach(r=>r.style.opacity='.12');
-  const bx=+(ball.dataset.x||385),by=+(ball.dataset.y||215);
-  heats.forEach((h,i)=>{const tx=clamp(bx+(i?90:-90),130,770),ty=clamp(by+(i?55:-55),100,330),cx=+(h.dataset.cx||h.getAttribute('cx')),cy=+(h.dataset.cy||h.getAttribute('cy'));h.setAttribute('cx',cx+(tx-cx)*dt*.22);h.setAttribute('cy',cy+(ty-cy)*dt*.22);h.dataset.cx=h.getAttribute('cx');h.dataset.cy=h.getAttribute('cy');});
-  if(now>nextGoal){if(Math.random()>.5){scoreBlue++;blueScore.textContent=scoreBlue;}else{scoreRed++;redScore.textContent=scoreRed;}shots+=1;document.getElementById('pt-stat-shot').textContent=shots;document.getElementById('pt-stat-run').textContent=scoreBlue+scoreRed;nextGoal=now+26000+Math.random()*18000;}
-  requestAnimationFrame(frame);
- };
- ball.dataset.x='385';ball.dataset.y='215';choosePositions(performance.now());requestAnimationFrame(frame);
- const pos=document.getElementById('pt-stat-pos'),acc=document.getElementById('pt-stat-pass');setInterval(()=>{pos.textContent=(48+Math.floor(Math.random()*12))+'%';acc.textContent=(79+Math.floor(Math.random()*15))+'%';},6500);
-})();
-</script>
+
 
  
 
+
+
+<script id="pt-match-intelligence-ui">
+(function(){
+ const home=document.getElementById('mi-home'),away=document.getElementById('mi-away'),random=document.getElementById('mi-random'),analyse=document.getElementById('mi-analyse'),scan=document.getElementById('mi-scan'),report=document.getElementById('mi-report');
+ if(!home||!away||!random||!analyse||!scan||!report)return;
+ const teams=['Arsenal','Manchester City','Liverpool','Chelsea','Manchester United','Tottenham','Real Madrid','Barcelona','Atletico Madrid','Bayern Munich','Borussia Dortmund','Paris Saint-Germain','Inter Milan','AC Milan','Juventus'];
+ const pick=()=>{const h=teams[Math.floor(Math.random()*teams.length)];let a;do{a=teams[Math.floor(Math.random()*teams.length)];}while(a===h);home.value=h;away.value=a;report.hidden=true;};
+ random.addEventListener('click',pick);
+ const factors=['Recent team form','Attacking output','Defensive record','Home advantage','Squad availability'];
+ const setText=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+ analyse.addEventListener('click',()=>{
+  if(home.value===away.value){const next=teams.find(t=>t!==home.value);away.value=next;}
+  analyse.disabled=true;random.disabled=true;report.hidden=true;scan.hidden=false;
+  const stages=['REVIEWING RECENT FORM...','COMPARING TEAM PERFORMANCE...','CHECKING PLAYER AVAILABILITY...','ASSESSING MATCH CONDITIONS...','BUILDING SAMPLE PROBABILITY...'];let pct=0,stage=0;
+  const timer=setInterval(()=>{pct=Math.min(100,pct+4+Math.floor(Math.random()*8));const nextStage=Math.min(4,Math.floor(pct/20));if(nextStage!==stage){stage=nextStage;document.querySelectorAll('.mi-scan-steps span').forEach((el,i)=>el.classList.toggle('active',i<=stage));}setText('mi-scan-label',stages[stage]);setText('mi-scan-percent',pct+'%');document.getElementById('mi-progress-bar').style.width=pct+'%';if(pct>=100){clearInterval(timer);render();scan.hidden=true;report.hidden=false;analyse.disabled=false;random.disabled=false;}} ,125);
+ });
+ function render(){
+  const h=home.value,a=away.value;let x=30+Math.floor(Math.random()*31),d=18+Math.floor(Math.random()*22),y=100-x-d;const total=x+d+y;if(total!==100)y=100-x-d;
+  setText('mi-report-title',h+' vs '+a);setText('mi-home-name','HOME WIN');setText('mi-away-name','AWAY WIN');setText('mi-home-pct',x+'%');setText('mi-draw-pct',d+'%');setText('mi-away-pct',y+'%');
+  const values=factors.map(()=>48+Math.floor(Math.random()*45));document.getElementById('mi-factor-list').innerHTML=factors.map((name,i)=>'<div class="mi-factor-row"><div class="mi-factor-meta"><span>'+name+'</span><b>'+values[i]+'%</b></div><div class="mi-factor-track"><i style="width:'+values[i]+'%"></i></div></div>').join('');
+  setText('mi-form','Sample form comparison');setText('mi-injuries','Live squad feed not connected');setText('mi-weather','Venue forecast not connected');setText('mi-motivation','Context review pending');
+  const fav=x>y?h:a;setText('mi-conclusion','In this sample preview, '+fav+' has the higher illustrative outcome estimate. Real form, confirmed line-ups, injury news, venue and weather data must be connected before this can be treated as a genuine match report.');
+ }
+})();
+</script>
 
 </body>
 </html>
