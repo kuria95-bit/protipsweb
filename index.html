@@ -1265,6 +1265,71 @@ body{background:var(--bg);}
 @media(prefers-reduced-motion:reduce){.pt-hero-visual:after,.pt-visual-live i,.pt-heat,.pt-route,.pt-data-card{animation:none!important}.pt-live-player,.pt-match-ball{transition:none!important}}
 
 
+
+/* CINEMATIC ANALYST ROOM */
+.mi-cinema{width:min(1160px,calc(100% - 32px));margin:28px auto 58px;color:#eaf4ff}
+.mi-cinema-frame{position:relative;overflow:hidden;border:1px solid rgba(74,170,255,.28);border-radius:15px;background:#020b17;box-shadow:0 20px 70px #0009,0 0 45px #087bce18}
+.mi-cinema-top{height:38px;display:flex;align-items:center;gap:15px;padding:0 14px;background:#071a2d;border-bottom:1px solid #16436a;font-size:10px;letter-spacing:1px}
+.mi-cinema-top>span{display:flex;gap:5px}.mi-cinema-top>span i{width:7px;height:7px;border-radius:50%;background:#53718b}.mi-cinema-top b{font-weight:800}.mi-cinema-top em{color:#e9b94f;font-style:normal}.mi-cinema-top small{margin-left:auto;color:#75d8c2;font-size:8px}.mi-cinema-top small i,.mi-cinema-caption span i{display:inline-block;width:6px;height:6px;background:#49e0ae;border-radius:50%;margin-right:5px;box-shadow:0 0 9px #49e0ae}
+.mi-room{height:480px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 53% 20%,#123d63 0,#07182c 48%,#020812 100%)}
+.mi-room:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 78px,#6bbdff08 79px 80px),linear-gradient(180deg,#1c5d8c22,transparent 55%);pointer-events:none}
+.mi-room-wall{position:absolute;left:7%;right:7%;top:7%;height:68%;display:grid;grid-template-columns:1.5fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:9px;z-index:2;perspective:900px}
+.mi-screen{position:relative;min-width:0;overflow:hidden;border:2px solid #164b75;border-radius:5px;background:linear-gradient(145deg,#0b2843,#041321);box-shadow:0 0 18px #009dff29,inset 0 0 18px #1b9cff12;padding:9px;animation:mi-screen-glow 5s ease-in-out infinite alternate}
+.mi-screen-main{grid-row:span 2}.mi-screen-head{display:flex;justify-content:space-between;gap:5px;color:#a8cce5;font-size:8px;letter-spacing:.7px}.mi-screen-head span{color:#56d6c2;font-size:7px}
+.mi-pitch{pos<!-- CINEMATIC FOOTBALL RESEARCH ROOM -->
+<section class="mi-cinema" id="match-intelligence" aria-label="Animated Pro Tipsters football research room">
+ <div class="mi-cinema-frame">
+  <div class="mi-cinema-top"><span><i></i><i></i><i></i></span><b>PRO TIPSTERS <em>/</em> MATCH INTELLIGENCE</b><small><i></i> RESEARCH IN PROGRESS</small></div>
+  <div class="mi-room">
+   <div class="mi-room-wall">
+    <div class="mi-screen mi-screen-main">
+     <div class="mi-screen-head"><b>LIVE MATCH FEED</b><span>● ANALYSIS</span></div>
+     <div class="mi-pitch"><div class="mi-pitch-line"></div><div class="mi-pitch-circle"></div><i class="mi-player p1"></i><i class="mi-player p2"></i><i class="mi-player p3"></i><i class="mi-player p4"></i><i class="mi-ball"></i><div class="mi-pitch-glow"></div></div>
+     <div class="mi-screen-foot"><span id="mi-cinema-home">ARSENAL</span><b>VS</b><span id="mi-cinema-away">CHELSEA</span></div>
+    </div>
+    <div class="mi-screen mi-screen-heat"><div class="mi-screen-head"><b>PLAYER HEATMAP</b><span>LIVE DATA</span></div><div class="mi-heatmap"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="mi-screen-foot">MOVEMENT &amp; SPACE ANALYSIS</div></div>
+    <div class="mi-screen mi-screen-tactics"><div class="mi-screen-head"><b>TACTICAL SHAPE</b><span>4–3–3</span></div><div class="mi-mini-pitch"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="mi-screen-foot">POSITIONAL REVIEW</div></div>
+    <div class="mi-screen mi-screen-stats"><div class="mi-screen-head"><b>TEAM PERFORMANCE</b><span>LAST 5 GAMES</span></div><div class="mi-stat-lines"><span>ATTACK <i style="--v:82%"></i></span><span>DEFENCE <i style="--v:71%"></i></span><span>FORM <i style="--v:88%"></i></span></div><div class="mi-wave-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="mi-screen mi-screen-ai"><div class="mi-screen-head"><b>AI MATCH MODEL</b><span class="mi-pulse-dot">● PROCESSING</span></div><div class="mi-ai-orbit"><i></i><i></i><i></i><b>AI</b></div><p>Comparing match indicators<span class="mi-typing">...</span></p></div>
+   </div>
+   <div class="mi-desk"><div class="mi-desk-edge"></div><div class="mi-desk-items"><span class="mi-mug">PT</span><span class="mi-keyboard"></span><span class="mi-mouse"></span><span class="mi-desk-glow"></span></div></div>
+   <div class="mi-analyst"><div class="mi-head"></div><div class="mi-neck"></div><div class="mi-body"></div><div class="mi-arm"></div></div>
+   <div class="mi-chair"></div>
+  </div>
+  <div class="mi-cinema-caption"><span><i></i> AUTOMATED RESEARCH CYCLE</span><b id="mi-cinema-stage">SCANNING FIXTURE DATA</b><span>ILLUSTRATIVE DEMONSTRATION</span></div>
+ </div>
+ <div class="mi-cinema-under"><span>Form. Performance. Match intelligence.</span><small>Every selection starts with research.</small></div>
+</section>
+<script>
+(function(){
+ const fixtures=[
+  ['ARSENAL','CHELSEA'],['REAL MADRID','BARCELONA'],['MANCHESTER CITY','LIVERPOOL'],
+  ['BAYERN MUNICH','BORUSSIA DORTMUND'],['INTER MILAN','AC MILAN'],['PSG','MARSEILLE'],
+  ['JUVENTUS','NAPOLI'],['ATLETICO MADRID','SEVILLA']
+ ];
+ const stages=['SCANNING FIXTURE DATA','CHECKING RECENT FORM','COMPARING ATTACK & DEFENCE','REVIEWING TACTICAL SHAPE','RUNNING MATCH MODEL','SUMMARISING KEY INDICATORS'];
+ let n=Math.floor(Math.random()*fixtures.length),stage=0;
+ const home=document.getElementById('mi-cinema-home'),away=document.getElementById('mi-cinema-away'),label=document.getElementById('mi-cinema-stage');
+ function rotate(){
+  n=(n+1)%fixtures.length;
+  if(home)home.textContent=fixtures[n][0];
+  if(away)away.textContent=fixtures[n][1];
+  stage=(stage+1)%stages.length;if(label)label.textContent=stages[stage];
+ }
+ if(home)home.textContent=fixtures[n][0];if(away)away.textContent=fixtures[n][1];
+ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  setInterval(rotate,16000);
+  setInterval(()=>{stage=(stage+1)%stages.length;if(label)label.textContent=stages[stage];},5200);
+ }
+})();
+</script>
+
+typing-arm 4.8s ease-in-out infinite alternate}
+.mi-chair{position:absolute;z-index:3;right:5%;bottom:0;width:24%;height:52%;border-radius:45% 45% 0 0;background:linear-gradient(90deg,#050a11,#142235,#050a11);opacity:.75}
+.mi-cinema-caption{height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#06182a;color:#7ca6c4;font-size:8px;letter-spacing:.8px}.mi-cinema-caption b{color:#eac35f}.mi-cinema-under{text-align:center;padding:18px 8px 0}.mi-cinema-under span{display:block;color:#e8c15d;font-size:14px;font-weight:700}.mi-cinema-under small{display:block;color:#8ea5b8;font-size:11px;margin-top:5px}
+@keyframes mi-screen-glow{from{box-shadow:0 0 10px #009dff19,inset 0 0 10px #1b9cff10}to{box-shadow:0 0 22px #009dff42,inset 0 0 20px #1b9cff20}}@keyframes mi-player-drift{to{transform:translate(12px,-8px)}}@keyframes mi-ball-move{to{transform:translate(35px,-10px)}}@keyframes mi-scan{0%,20%{transform:translateX(-100%)}75%,100%{transform:translateX(100%)}}@keyframes mi-heat-pulse{to{transform:scale(1.3);opacity:.65}}@keyframes mi-bar-breathe{to{filter:brightness(1.5)}}@keyframes mi-bars{to{height:90%;filter:brightness(1.4)}}@keyframes mi-orbit{to{transform:rotate(360deg)}}@keyframes mi-typing{0%,100%{opacity:.2}50%{opacity:1}}@keyframes mi-typing-arm{to{transform:rotate(5deg) translateY(-2px)}}
+@media(max-width:700px){.mi-cinema{width:calc(100% - 18px);margin:20px auto 40px}.mi-room{height:330px}.mi-room-wall{left:3%;right:3%;top:7%;height:66%;gap:5px}.mi-screen{padding:5px}.mi-screen-head{font-size:6px}.mi-screen-head span{font-size:5px}.mi-pitch{margin:7px 0 5px}.mi-screen-foot{font-size:5px}.mi-heatmap i{width:17px;height:17px}.mi-stat-lines{gap:4px;margin:8px 0 5px}.mi-stat-lines span{font-size:5px;grid-template-columns:42px 1fr}.mi-wave-chart{height:30px}.mi-analyst{right:8%;width:32%;height:54%}.mi-chair{right:1%;width:28%}.mi-desk-items{left:9%;right:24%;gap:10px}.mi-keyboard{width:65px}.mi-cinema-caption{font-size:6px;padding:0 7px}.mi-cinema-top{font-size:8px;padding:0 8px;gap:8px}.mi-cinema-top small{font-size:6px}}
+@media(prefers-reduced-motion:reduce){.mi-cinema *{animation:none!important}}
 </style>
 
 </head>
