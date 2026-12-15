@@ -2067,7 +2067,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{scop
   const lines=['Loading fixture and team profiles...','Reviewing last five match results...','Comparing goals, shots and defensive records...','Checking player availability and suspensions...','Evaluating weather, venue and match motivation...','Building probability model from selected indicators...'];
   $('mi-terminal').innerHTML=lines.slice(0,3).map((t,i)=>'<p style="animation-delay:'+(i*.25)+'s"><i>›</i> '+t+'</p>').join('')+'<p class="mi-terminal-active"><i>›</i> '+pick(lines.slice(3))+'<span class="mi-blink">_</span></p>';
  }
- newCycle();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(newCycle,9000);
+ newCycle();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(newCycle,16000);
 })();
 </script>
 
