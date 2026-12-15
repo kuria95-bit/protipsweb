@@ -1296,6 +1296,27 @@ typing-arm 4.8s ease-in-out infinite alternate}
 @keyframes mi-screen-glow{from{box-shadow:0 0 10px #009dff19,inset 0 0 10px #1b9cff10}to{box-shadow:0 0 22px #009dff42,inset 0 0 20px #1b9cff20}}@keyframes mi-player-drift{to{transform:translate(12px,-8px)}}@keyframes mi-ball-move{to{transform:translate(35px,-10px)}}@keyframes mi-scan{0%,20%{transform:translateX(-100%)}75%,100%{transform:translateX(100%)}}@keyframes mi-heat-pulse{to{transform:scale(1.3);opacity:.65}}@keyframes mi-bar-breathe{to{filter:brightness(1.5)}}@keyframes mi-bars{to{height:90%;filter:brightness(1.4)}}@keyframes mi-orbit{to{transform:rotate(360deg)}}@keyframes mi-typing{0%,100%{opacity:.2}50%{opacity:1}}@keyframes mi-typing-arm{to{transform:rotate(5deg) translateY(-2px)}}
 @media(max-width:700px){.mi-cinema{width:calc(100% - 18px);margin:20px auto 40px}.mi-room{height:330px}.mi-room-wall{left:3%;right:3%;top:7%;height:66%;gap:5px}.mi-screen{padding:5px}.mi-screen-head{font-size:6px}.mi-screen-head span{font-size:5px}.mi-pitch{margin:7px 0 5px}.mi-screen-foot{font-size:5px}.mi-heatmap i{width:17px;height:17px}.mi-stat-lines{gap:4px;margin:8px 0 5px}.mi-stat-lines span{font-size:5px;grid-template-columns:42px 1fr}.mi-wave-chart{height:30px}.mi-analyst{right:8%;width:32%;height:54%}.mi-chair{right:1%;width:28%}.mi-desk-items{left:9%;right:24%;gap:10px}.mi-keyboard{width:65px}.mi-cinema-caption{font-size:6px;padding:0 7px}.mi-cinema-top{font-size:8px;padding:0 8px;gap:8px}.mi-cinema-top small{font-size:6px}}
 @media(prefers-reduced-motion:reduce){.mi-cinema *{animation:none!important}}
+
+/* CLEAN DATA-FIRST MATCH INTELLIGENCE DISPLAY */
+.mi-data-display{width:min(1160px,calc(100% - 32px));margin:30px auto 54px;color:#eaf3fb}
+.mi-data-display .mi-cinema-frame{background:#07111b;border:1px solid #1d3d54;box-shadow:0 18px 55px #0009}
+.mi-data-display .mi-data-screen{padding:18px;background:radial-gradient(ellipse at 50% 0,#102b40 0,#081522 55%,#07111b 100%)}
+.mi-data-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 16px;border-bottom:1px solid #20384a;margin-bottom:14px}
+.mi-data-toolbar small{font-size:9px;letter-spacing:1.5px;color:#81a0b7}.mi-data-toolbar h3{font-size:clamp(17px,3vw,26px);margin:7px 0 4px;color:#f2f6fa;letter-spacing:.3px}.mi-data-toolbar h3 b{color:#d9b75d;font-size:.75em}.mi-data-toolbar p{margin:0;color:#7d9ab0;font-size:9px;letter-spacing:1.2px}
+.mi-model-status{white-space:nowrap;color:#75d9bd;font-size:9px;letter-spacing:1px}.mi-model-status i,.mi-data-bottom i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#49d7ad;box-shadow:0 0 9px #49d7ad;margin-right:6px}.mi-model-status strong{display:inline-grid;place-items:center;margin-left:9px;width:25px;height:25px;border:1px solid #2b5369;border-radius:50%;color:#e6c56d}
+.mi-data-grid{display:grid;grid-template-columns:1.1fr .9fr 1fr;gap:10px}
+.mi-data-card{min-width:0;position:relative;border:1px solid #1c3b51;border-radius:8px;padding:13px;background:linear-gradient(145deg,#0c1e2c,#091722);box-shadow:inset 0 1px #ffffff08;overflow:hidden}
+.mi-data-card header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:11px;border-bottom:1px solid #1d3445}.mi-data-card header b{font-size:10px;letter-spacing:1px;color:#d8e5ee}.mi-data-card header small{font-size:8px;color:#7895a9;letter-spacing:.8px;text-align:right}
+.mi-prob-card{grid-column:span 2}.mi-prob-row{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;padding:16px 4px 12px}.mi-prob-row div{display:flex;flex-direction:column;gap:4px}.mi-prob-row strong{font-size:clamp(24px,4vw,34px);font-weight:700;color:#f0c65e;font-variant-numeric:tabular-nums}.mi-prob-row div:nth-child(2) strong{color:#a8c4d8}.mi-prob-row div:nth-child(3) strong{color:#63b9ed}.mi-prob-row span{font-size:9px;color:#91aabc;letter-spacing:1px}.mi-prob-bar{height:8px;border-radius:8px;overflow:hidden;display:flex;background:#172b3a}.mi-prob-bar i{height:100%;transition:width 1.2s ease}.mi-prob-bar i:first-child{background:#d6ad4e}.mi-prob-bar i:nth-child(2){background:#7e9aad}.mi-prob-bar i:nth-child(3){background:#48a9df}.mi-data-note{font-size:8px;color:#69869a;margin:9px 0 0;text-align:right}
+.mi-xg-values{display:flex;align-items:center;justify-content:space-around;padding:18px 0 12px}.mi-xg-values strong{font-size:27px;color:#f0c65e;font-variant-numeric:tabular-nums}.mi-xg-values strong:last-child{color:#63b9ed}.mi-xg-values span{color:#648399}.mi-xg-track{display:flex;height:7px;border-radius:8px;overflow:hidden;background:#142b3c}.mi-xg-track i:first-child{background:#d6ad4e;transition:width 1.2s}.mi-xg-track i:last-child{background:#48a9df;transition:width 1.2s}.mi-xg-labels{display:flex;justify-content:space-between;font-size:8px;color:#7896aa;margin-top:8px}
+.mi-form-card{grid-column:span 1}.mi-form-team{display:grid;grid-template-columns:32px 1fr auto;gap:6px;align-items:center;padding:13px 0;border-bottom:1px solid #1a3040}.mi-form-team>b{color:#d9b75d;font-size:10px}.mi-form-team span{font-family:monospace;letter-spacing:2px;font-size:11px;color:#7bd5b1;white-space:nowrap}.mi-form-team strong{font-size:9px;color:#9bb2c2}.mi-form-team:nth-of-type(3) span{color:#67b9e8}.mi-form-legend{display:flex;gap:13px;color:#7993a5;font-size:8px;padding-top:10px}
+.mi-metrics-card{grid-column:span 2}.mi-metric-row{display:grid;grid-template-columns:52px 1fr 22px 1fr 22px;align-items:center;gap:7px;margin:14px 0}.mi-metric-row>span{font-size:8px;color:#91aabd;letter-spacing:.5px}.mi-metric-row>div{height:7px;background:#1b3040;border-radius:6px;overflow:hidden}.mi-metric-row>div i{height:100%;display:block;background:#d6ad4e;border-radius:6px;transition:width 1.2s}.mi-metric-row>div:nth-of-type(2) i{background:#48a9df}.mi-metric-row>b{font-size:9px;color:#dce7ee;font-variant-numeric:tabular-nums}.mi-metric-legend{display:flex;align-items:center;gap:6px;font-size:8px;color:#8ba4b5;margin-top:15px}.mi-metric-legend i{width:7px;height:7px;border-radius:50%;background:#d6ad4e;margin-left:5px}.mi-metric-legend i:nth-of-type(2){background:#48a9df}
+.mi-heat-card{grid-column:span 1}.mi-heat-field{height:120px;position:relative;margin:13px 0 9px;border:1px solid #315d69;background:repeating-linear-gradient(90deg,#104637 0 24%,#0d3c33 24% 25%),linear-gradient(#124c3d,#0a382f);overflow:hidden}.mi-heat-field:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #c6e8d044}.mi-heat-field:after{content:"";position:absolute;left:35%;top:20%;width:30%;height:60%;border:1px solid #c6e8d044;border-radius:50%}.mi-heat-field i{position:absolute;width:42px;height:35px;border-radius:50%;background:radial-gradient(ellipse,#ffe76b 0,#f28a38 32%,#e3484155 62%,transparent 75%);filter:blur(2px);animation:mi-heat-pulse 4.5s ease-in-out infinite alternate}.mi-heat-field i:nth-child(1){left:8%;top:16%}.mi-heat-field i:nth-child(2){left:30%;top:52%;animation-delay:1s}.mi-heat-field i:nth-child(3){left:57%;top:18%;animation-delay:2s}.mi-heat-field i:nth-child(4){left:72%;top:57%;animation-delay:.5s}.mi-heat-field i:nth-child(5){left:42%;top:32%;animation-delay:1.5s}.mi-heat-field i:nth-child(6){left:82%;top:12%;animation-delay:2.5s}.mi-heat-field i:nth-child(7){left:16%;top:65%;animation-delay:1.8s}.mi-heat-field i:nth-child(8){left:60%;top:68%;animation-delay:.8s}.mi-heat-legend{display:flex;justify-content:space-between;font-size:7px;color:#7995a8}.mi-heat-legend b{color:#f0a34e;letter-spacing:2px}
+.mi-insight-card{grid-column:1/-1}.mi-insight-list{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 0}.mi-insight-list p{display:flex;align-items:center;gap:7px;margin:0;padding:8px;background:#0b1a26;border:1px solid #1b3547;border-radius:5px;min-width:0}.mi-insight-list p>i{font-style:normal;color:#d9b75d;font-size:9px}.mi-insight-list p span{font-size:8px;color:#9ab0bf;flex:1}.mi-insight-list p b{font-size:7px;color:#65c8aa;letter-spacing:.4px}
+.mi-processing{display:flex;align-items:center;gap:8px;border-top:1px solid #1c3546;padding-top:10px;color:#8ca7b8;font-size:8px;letter-spacing:.6px}.mi-processing>i{width:6px;height:6px;border-radius:50%;background:#56d4b0;box-shadow:0 0 8px #56d4b0;animation:mi-heat-pulse 2s infinite alternate}.mi-processing-dots{margin-left:auto;color:#d9b75d;letter-spacing:3px;animation:mi-typing 1.6s infinite}
+.mi-data-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px -18px -18px;padding:12px 18px;background:#06111b;border-top:1px solid #1d3d54;color:#7694a9;font-size:8px;letter-spacing:.9px}.mi-data-bottom b{color:#e4c05d;text-align:center}.mi-data-display .mi-cinema-under span{color:#e4c05d}
+@media(max-width:700px){.mi-data-display{width:calc(100% - 18px);margin:22px auto 40px}.mi-data-display .mi-data-screen{padding:10px}.mi-data-toolbar{padding-bottom:11px}.mi-data-toolbar small{font-size:7px}.mi-data-toolbar h3{font-size:17px}.mi-data-toolbar p{font-size:7px}.mi-model-status{font-size:7px}.mi-data-grid{grid-template-columns:1fr 1fr;gap:7px}.mi-data-card{padding:9px}.mi-data-card header b{font-size:8px}.mi-data-card header small{font-size:6px}.mi-prob-card{grid-column:1/-1}.mi-form-card{grid-column:span 1}.mi-metrics-card{grid-column:1/-1}.mi-heat-card{grid-column:span 1}.mi-insight-card{grid-column:1/-1}.mi-prob-row{padding:12px 2px 9px}.mi-prob-row strong{font-size:25px}.mi-form-team{grid-template-columns:24px 1fr;gap:4px;padding:9px 0}.mi-form-team strong{grid-column:2;font-size:8px}.mi-form-team span{font-size:9px;letter-spacing:1px}.mi-metric-row{grid-template-columns:45px 1fr 18px 1fr 18px;gap:4px;margin:11px 0}.mi-metric-row>span,.mi-metric-row>b{font-size:7px}.mi-heat-field{height:100px}.mi-heat-field i{width:32px;height:27px}.mi-insight-list{grid-template-columns:1fr 1fr;gap:6px}.mi-insight-list p{padding:7px 5px;gap:5px}.mi-insight-list p span{font-size:7px}.mi-insight-list p b{font-size:6px}.mi-data-bottom{margin:10px -10px -10px;padding:10px;font-size:6px;letter-spacing:.3px}.mi-data-bottom span:last-child{text-align:right}.mi-cinema-top{font-size:8px;padding:0 8px;gap:8px}.mi-cinema-top small{font-size:6px}}
+@media(prefers-reduced-motion:reduce){.mi-data-display *{animation:none!important;transition:none!important}}
 </style>
 
 </head>
@@ -1358,57 +1379,66 @@ typing-arm 4.8s ease-in-out infinite alternate}
 
 </section>
 
-<!-- CINEMATIC FOOTBALL RESEARCH ROOM -->
-<section class="mi-cinema" id="match-intelligence" aria-label="Animated Pro Tipsters football research room">
+<!-- PRO TIPSTERS MATCH INTELLIGENCE DISPLAY -->
+<section class="mi-cinema mi-data-display" id="match-intelligence" aria-label="Animated football match intelligence display">
  <div class="mi-cinema-frame">
-  <div class="mi-cinema-top"><span><i></i><i></i><i></i></span><b>PRO TIPSTERS <em>/</em> MATCH INTELLIGENCE</b><small><i></i> RESEARCH IN PROGRESS</small></div>
-  <div class="mi-room">
-   <div class="mi-room-wall">
-    <div class="mi-screen mi-screen-main">
-     <div class="mi-screen-head"><b>LIVE MATCH FEED</b><span>● ANALYSIS</span></div>
-     <div class="mi-pitch"><div class="mi-pitch-line"></div><div class="mi-pitch-circle"></div><i class="mi-player p1"></i><i class="mi-player p2"></i><i class="mi-player p3"></i><i class="mi-player p4"></i><i class="mi-ball"></i><div class="mi-pitch-glow"></div></div>
-     <div class="mi-screen-foot"><span id="mi-cinema-home">ARSENAL</span><b>VS</b><span id="mi-cinema-away">CHELSEA</span></div>
-    </div>
-    <div class="mi-screen mi-screen-heat"><div class="mi-screen-head"><b>PLAYER HEATMAP</b><span>LIVE DATA</span></div><div class="mi-heatmap"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="mi-screen-foot">MOVEMENT &amp; SPACE ANALYSIS</div></div>
-    <div class="mi-screen mi-screen-tactics"><div class="mi-screen-head"><b>TACTICAL SHAPE</b><span>4–3–3</span></div><div class="mi-mini-pitch"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="mi-screen-foot">POSITIONAL REVIEW</div></div>
-    <div class="mi-screen mi-screen-stats"><div class="mi-screen-head"><b>TEAM PERFORMANCE</b><span>LAST 5 GAMES</span></div><div class="mi-stat-lines"><span>ATTACK <i style="--v:82%"></i></span><span>DEFENCE <i style="--v:71%"></i></span><span>FORM <i style="--v:88%"></i></span></div><div class="mi-wave-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="mi-screen mi-screen-ai"><div class="mi-screen-head"><b>AI MATCH MODEL</b><span class="mi-pulse-dot">● PROCESSING</span></div><div class="mi-ai-orbit"><i></i><i></i><i></i><b>AI</b></div><p>Comparing match indicators<span class="mi-typing">...</span></p></div>
+  <div class="mi-cinema-top"><span><i></i><i></i><i></i></span><b>PRO TIPSTERS <em>/</em> MATCH INTELLIGENCE</b><small><i></i> ANALYSIS ENGINE ACTIVE</small></div>
+  <div class="mi-data-screen">
+   <div class="mi-data-toolbar"><div><small>PRE-MATCH ANALYSIS / FIXTURE</small><h3><span id="mi-cinema-home">ARSENAL</span><b> VS </b><span id="mi-cinema-away">CHELSEA</span></h3><p id="mi-league">ENGLISH PREMIER LEAGUE · MATCH MODEL</p></div><div class="mi-model-status"><i></i> MODEL RUNNING <strong id="mi-cycle">01</strong></div></div>
+   <div class="mi-data-grid">
+    <article class="mi-data-card mi-prob-card"><header><b>WIN PROBABILITY</b><small>MODEL ESTIMATE</small></header><div class="mi-prob-row"><div><strong id="mi-home-prob">46%</strong><span id="mi-home-short">ARS</span></div><div class="mi-draw-prob"><strong id="mi-draw-prob">27%</strong><span>DRAW</span></div><div><strong id="mi-away-prob">27%</strong><span id="mi-away-short">CHE</span></div></div><div class="mi-prob-bar"><i id="mi-prob-home" style="width:46%"></i><i id="mi-prob-draw" style="width:27%"></i><i id="mi-prob-away" style="width:27%"></i></div><p class="mi-data-note">Illustrative model output · not a guaranteed result</p></article>
+    <article class="mi-data-card mi-xg-card"><header><b>EXPECTED GOALS (xG)</b><small>PROJECTED</small></header><div class="mi-xg-values"><strong id="mi-home-xg">1.72</strong><span>—</span><strong id="mi-away-xg">1.18</strong></div><div class="mi-xg-track"><i id="mi-xg-home" style="width:59%"></i><i id="mi-xg-away" style="width:41%"></i></div><div class="mi-xg-labels"><span id="mi-xg-home-name">HOME</span><span id="mi-xg-away-name">AWAY</span></div></article>
+    <article class="mi-data-card mi-form-card"><header><b>RECENT FORM</b><small>LAST 5 MATCHES</small></header><div class="mi-form-team"><b id="mi-form-home-name">ARS</b><span id="mi-form-home">W W D W L</span><strong id="mi-form-home-points">10 PTS</strong></div><div class="mi-form-team"><b id="mi-form-away-name">CHE</b><span id="mi-form-away">W D W L W</span><strong id="mi-form-away-points">10 PTS</strong></div><div class="mi-form-legend"><i>W WIN</i><i>D DRAW</i><i>L LOSS</i></div></article>
+    <article class="mi-data-card mi-metrics-card"><header><b>TEAM METRICS</b><small>RELATIVE STRENGTH / 100</small></header><div class="mi-metric-row"><span>ATTACK</span><div><i id="mi-attack-home" style="width:78%"></i></div><b id="mi-attack-home-val">78</b><div><i id="mi-attack-away" style="width:69%"></i></div><b id="mi-attack-away-val">69</b></div><div class="mi-metric-row"><span>DEFENCE</span><div><i id="mi-def-home" style="width:74%"></i></div><b id="mi-def-home-val">74</b><div><i id="mi-def-away" style="width:81%"></i></div><b id="mi-def-away-val">81</b></div><div class="mi-metric-row"><span>FORM</span><div><i id="mi-formbar-home" style="width:80%"></i></div><b id="mi-formbar-home-val">80</b><div><i id="mi-formbar-away" style="width:72%"></i></div><b id="mi-formbar-away-val">72</b></div><div class="mi-metric-legend"><i></i><span id="mi-metric-home-label">HOME</span><i></i><span id="mi-metric-away-label">AWAY</span></div></article>
+    <article class="mi-data-card mi-heat-card"><header><b>ATTACKING ZONES / HEATMAP</b><small>ACTIVITY DENSITY</small></header><div class="mi-heat-field"><div class="mi-heat-center"></div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="mi-heat-legend"><span>LOW ACTIVITY</span><b>● ● ● ●</b><span>HIGH ACTIVITY</span></div></article>
+    <article class="mi-data-card mi-insight-card"><header><b>DATA INTELLIGENCE</b><small id="mi-stage">CROSS-CHECKING DATA</small></header><div class="mi-insight-list"><p><i>01</i><span>Recent performance comparison</span><b id="mi-insight-form">COMPLETE</b></p><p><i>02</i><span>Attacking &amp; defensive balance</span><b id="mi-insight-balance">ANALYSING</b></p><p><i>03</i><span>Goal probability model</span><b id="mi-insight-goals">RUNNING</b></p><p><i>04</i><span>Final match assessment</span><b id="mi-insight-final">PENDING</b></p></div><div class="mi-processing"><i></i><span id="mi-processing-text">Processing fixture indicators</span><b class="mi-processing-dots">•••</b></div></article>
    </div>
-   <div class="mi-desk"><div class="mi-desk-edge"></div><div class="mi-desk-items"><span class="mi-mug">PT</span><span class="mi-keyboard"></span><span class="mi-mouse"></span><span class="mi-desk-glow"></span></div></div>
-   <div class="mi-analyst"><div class="mi-head"></div><div class="mi-neck"></div><div class="mi-body"></div><div class="mi-arm"></div></div>
-   <div class="mi-chair"></div>
+   <div class="mi-data-bottom"><span><i></i> AUTOMATED RESEARCH CYCLE</span><b id="mi-cinema-stage">SCANNING FIXTURE DATA</b><span>DEMONSTRATION DATA · NOT LIVE ODDS</span></div>
   </div>
-  <div class="mi-cinema-caption"><span><i></i> AUTOMATED RESEARCH CYCLE</span><b id="mi-cinema-stage">SCANNING FIXTURE DATA</b><span>ILLUSTRATIVE DEMONSTRATION</span></div>
  </div>
- <div class="mi-cinema-under"><span>Form. Performance. Match intelligence.</span><small>Every selection starts with research.</small></div>
+ <div class="mi-cinema-under"><span>Research the numbers. Understand the match.</span><small>Form · Performance · Probability · Match intelligence</small></div>
 </section>
 <script>
 (function(){
  const fixtures=[
-  ['ARSENAL','CHELSEA'],['REAL MADRID','BARCELONA'],['MANCHESTER CITY','LIVERPOOL'],
-  ['BAYERN MUNICH','BORUSSIA DORTMUND'],['INTER MILAN','AC MILAN'],['PSG','MARSEILLE'],
-  ['JUVENTUS','NAPOLI'],['ATLETICO MADRID','SEVILLA']
+  {h:'ARSENAL',a:'CHELSEA',l:'ENGLISH PREMIER LEAGUE',p:[46,27,27],x:[1.72,1.18],f:['W W D W L','W D W L W'],m:[[78,74,80],[69,81,72]]},
+  {h:'REAL MADRID',a:'BARCELONA',l:'SPANISH LA LIGA',p:[43,25,32],x:[1.65,1.42],f:['W W W D W','W W L W D'],m:[[88,76,90],[84,70,82]]},
+  {h:'MAN CITY',a:'LIVERPOOL',l:'ENGLISH PREMIER LEAGUE',p:[39,26,35],x:[1.58,1.49],f:['W D W W L','W W D W W'],m:[[91,79,82],[87,75,88]]},
+  {h:'BAYERN',a:'DORTMUND',l:'GERMAN BUNDESLIGA',p:[57,22,21],x:[2.05,1.12],f:['W W W L W','W D W L W'],m:[[92,78,84],[76,68,72]]},
+  {h:'INTER',a:'AC MILAN',l:'ITALIAN SERIE A',p:[49,27,24],x:[1.71,1.23],f:['W W D W W','L W W D W'],m:[[86,84,88],[79,73,76]]},
+  {h:'PSG',a:'MARSEILLE',l:'FRENCH LIGUE 1',p:[61,21,18],x:[2.12,.98],f:['W W W W D','W L W D W'],m:[[90,71,88],[74,70,68]]},
+  {h:'JUVENTUS',a:'NAPOLI',l:'ITALIAN SERIE A',p:[37,30,33],x:[1.34,1.29],f:['D W L W D','W D W L W'],m:[[75,88,69],[80,82,78]]},
+  {h:'ATLETICO',a:'SEVILLA',l:'SPANISH LA LIGA',p:[54,26,20],x:[1.83,.96],f:['W W D L W','L D W L D'],m:[[82,89,80],[68,72,54]]}
  ];
- const stages=['SCANNING FIXTURE DATA','CHECKING RECENT FORM','COMPARING ATTACK & DEFENCE','REVIEWING TACTICAL SHAPE','RUNNING MATCH MODEL','SUMMARISING KEY INDICATORS'];
- let n=Math.floor(Math.random()*fixtures.length),stage=0;
- const home=document.getElementById('mi-cinema-home'),away=document.getElementById('mi-cinema-away'),label=document.getElementById('mi-cinema-stage');
- function rotate(){
-  n=(n+1)%fixtures.length;
-  if(home)home.textContent=fixtures[n][0];
-  if(away)away.textContent=fixtures[n][1];
-  stage=(stage+1)%stages.length;if(label)label.textContent=stages[stage];
+ const $=id=>document.getElementById(id),stages=['SCANNING FIXTURE DATA','CHECKING RECENT FORM','COMPARING TEAM METRICS','RUNNING GOAL MODEL','REVIEWING MATCH PROBABILITY','FINALISING DATA SUMMARY'];
+ let index=Math.floor(Math.random()*fixtures.length),cycle=1,stage=0;
+ const short=s=>s.replace(/[^A-Z]/g,'').slice(0,3);
+ const points=f=>f.split(' ').reduce((n,v)=>n+(v==='W'?3:v==='D'?1:0),0);
+ function setText(id,v){const e=$(id);if(e)e.textContent=v}
+ function setWidth(id,v){const e=$(id);if(e)e.style.width=v+'%'}
+ function update(){
+  const d=fixtures[index],home=short(d.h),away=short(d.a);
+  setText('mi-cinema-home',d.h);setText('mi-cinema-away',d.a);setText('mi-league',d.l+' · MATCH MODEL');
+  setText('mi-home-short',home);setText('mi-away-short',away);setText('mi-home-prob',d.p[0]+'%');setText('mi-draw-prob',d.p[1]+'%');setText('mi-away-prob',d.p[2]+'%');
+  setWidth('mi-prob-home',d.p[0]);setWidth('mi-prob-draw',d.p[1]);setWidth('mi-prob-away',d.p[2]);
+  setText('mi-home-xg',d.x[0].toFixed(2));setText('mi-away-xg',d.x[1].toFixed(2));const sum=d.x[0]+d.x[1];setWidth('mi-xg-home',d.x[0]/sum*100);setWidth('mi-xg-away',d.x[1]/sum*100);setText('mi-xg-home-name',home);setText('mi-xg-away-name',away);
+  setText('mi-form-home-name',home);setText('mi-form-away-name',away);setText('mi-form-home',d.f[0]);setText('mi-form-away',d.f[1]);setText('mi-form-home-points',points(d.f[0])+' PTS');setText('mi-form-away-points',points(d.f[1])+' PTS');
+  const ids=[['mi-attack-home','mi-attack-home-val',0,0],['mi-def-home','mi-def-home-val',0,1],['mi-formbar-home','mi-formbar-home-val',0,2],['mi-attack-away','mi-attack-away-val',1,0],['mi-def-away','mi-def-away-val',1,1],['mi-formbar-away','mi-formbar-away-val',1,2]];
+  ids.forEach(([bar,val,t,k])=>{setWidth(bar,d.m[t][k]);setText(val,d.m[t][k])});
+  setText('mi-metric-home-label',home);setText('mi-metric-away-label',away);setText('mi-cycle',String(cycle).padStart(2,'0'));
+  setText('mi-cinema-stage',stages[stage%stages.length]);setText('mi-stage',stages[stage%stages.length]);
+  setText('mi-insight-balance','CHECKED');setText('mi-insight-goals','UPDATED');setText('mi-insight-final','REVIEWING');
+  setText('mi-processing-text','Processing '+d.h+' vs '+d.a+' indicators');
  }
- if(home)home.textContent=fixtures[n][0];if(away)away.textContent=fixtures[n][1];
+ function next(){index=(index+1)%fixtures.length;cycle++;stage=0;update()}
+ update();
  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  setInterval(rotate,16000);
-  setInterval(()=>{stage=(stage+1)%stages.length;if(label)label.textContent=stages[stage];},5200);
+  setInterval(()=>{stage=(stage+1)%stages.length;setText('mi-cinema-stage',stages[stage]);setText('mi-stage',stages[stage]);setText('mi-processing-text',stages[stage].toLowerCase());},4800);
+  setInterval(next,16000);
  }
 })();
 </script>
-
-
-
-     <!-- ═══ ANIMATED BET SLIP ═══ -->
+<!-- ═══ ANIMATED BET SLIP ═══ -->
 <div class="slip-wrap">
   <div class="slip-day"><span class="slip-day-dot"></span>YESTERDAY'S PERFORMANCE<span class="slip-day-sep">·</span><span id="slip-day-name">Regular Ticket</span></div>
   <div class="slip">
