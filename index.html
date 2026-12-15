@@ -1326,22 +1326,22 @@ body{background:var(--bg);}
  <div class="mi-heading"><span class="mi-kicker"><i></i> THE SCIENCE BEHIND THE PICK</span><h2>PRO TIPSTERS <em>MATCH INTELLIGENCE</em></h2><p>Explore the key factors behind a football match before making your call.</p></div>
  <div class="mi-console">
   <div class="mi-console-top"><div><span class="mi-live-dot"></span><span>ANALYSIS CONSOLE</span></div><span class="mi-version">PT / MI-01</span></div>
-  <div class="mi-select-label">SELECT FIXTURE <span>CHOOSE ANY TWO TEAMS</span></div>
+  <div class="mi-select-label">RANDOM FIXTURE GENERATOR <span>NEW MATCH EVERY TIME</span></div>
   <div class="mi-team-selectors">
    <label class="mi-team-field"><span>HOME TEAM</span><select id="mi-home"><option value="Arsenal">Arsenal</option><option value="Manchester City">Manchester City</option><option value="Liverpool">Liverpool</option><option value="Chelsea">Chelsea</option><option value="Manchester United">Manchester United</option><option value="Tottenham">Tottenham</option><option value="Real Madrid">Real Madrid</option><option value="Barcelona">Barcelona</option><option value="Atletico Madrid">Atletico Madrid</option><option value="Bayern Munich">Bayern Munich</option><option value="Borussia Dortmund">Borussia Dortmund</option><option value="Paris Saint-Germain">Paris Saint-Germain</option><option value="Inter Milan">Inter Milan</option><option value="AC Milan">AC Milan</option><option value="Juventus">Juventus</option></select></label>
    <div class="mi-vs">VS</div>
    <label class="mi-team-field"><span>AWAY TEAM</span><select id="mi-away"><option value="Chelsea">Chelsea</option><option value="Arsenal">Arsenal</option><option value="Manchester City">Manchester City</option><option value="Liverpool">Liverpool</option><option value="Manchester United">Manchester United</option><option value="Tottenham">Tottenham</option><option value="Real Madrid">Real Madrid</option><option value="Barcelona">Barcelona</option><option value="Atletico Madrid">Atletico Madrid</option><option value="Bayern Munich">Bayern Munich</option><option value="Borussia Dortmund">Borussia Dortmund</option><option value="Paris Saint-Germain">Paris Saint-Germain</option><option value="Inter Milan">Inter Milan</option><option value="AC Milan">AC Milan</option><option value="Juventus">Juventus</option></select></label>
   </div>
-  <div class="mi-actions"><button type="button" class="mi-random" id="mi-random">↻ RANDOM MATCH</button><button type="button" class="mi-analyse" id="mi-analyse"><span>⌁</span> ANALYSE MATCH</button></div>
+  <div class="mi-actions"><button type="button" class="mi-random" id="mi-random">↻ NEW RANDOM MATCH</button><button type="button" class="mi-analyse" id="mi-analyse"><span>⌁</span> ANALYSE MATCH</button></div>
   <div class="mi-scan" id="mi-scan" hidden><div class="mi-scan-head"><span id="mi-scan-label">INITIALISING ANALYSIS...</span><strong id="mi-scan-percent">0%</strong></div><div class="mi-progress"><i id="mi-progress-bar"></i></div><div class="mi-scan-steps" id="mi-scan-steps"><span>FORM</span><span>TEAM DATA</span><span>AVAILABILITY</span><span>CONDITIONS</span><span>PROBABILITY</span></div></div>
   <div class="mi-report" id="mi-report" hidden>
-   <div class="mi-report-head"><div><span class="mi-report-kicker">MATCH INTELLIGENCE REPORT</span><h3 id="mi-report-title">Arsenal <b>vs</b> Chelsea</h3></div><span class="mi-demo-tag">PREVIEW DATA</span></div>
-   <div class="mi-prob-title"><span>OUTCOME PROBABILITY</span><small>ILLUSTRATIVE MODEL</small></div>
+   <div class="mi-report-head"><div><span class="mi-report-kicker">MATCH INTELLIGENCE REPORT</span><h3 id="mi-report-title">Arsenal <b>vs</b> Chelsea</h3></div><span class="mi-demo-tag">LIVE DEMO</span></div>
+   <div class="mi-prob-title"><span>OUTCOME PROBABILITY</span><small>SIMULATED PROBABILITY</small></div>
    <div class="mi-prob-grid"><div class="mi-prob-card home"><strong id="mi-home-pct">48%</strong><span id="mi-home-name">HOME WIN</span></div><div class="mi-prob-card draw"><strong id="mi-draw-pct">27%</strong><span>DRAW</span></div><div class="mi-prob-card away"><strong id="mi-away-pct">25%</strong><span id="mi-away-name">AWAY WIN</span></div></div>
    <div class="mi-breakdown"><div class="mi-breakdown-title">ANALYSIS FACTORS <span>DEMO SCORES</span></div><div id="mi-factor-list"></div></div>
    <div class="mi-intel-grid"><div class="mi-intel-card"><span class="mi-intel-icon">◷</span><div><b>RECENT FORM</b><strong id="mi-form">Awaiting data</strong></div></div><div class="mi-intel-card"><span class="mi-intel-icon">✚</span><div><b>PLAYER AVAILABILITY</b><strong id="mi-injuries">Awaiting data</strong></div></div><div class="mi-intel-card"><span class="mi-intel-icon">☼</span><div><b>WEATHER &amp; VENUE</b><strong id="mi-weather">Awaiting data</strong></div></div><div class="mi-intel-card"><span class="mi-intel-icon">◎</span><div><b>MATCH CONTEXT</b><strong id="mi-motivation">Awaiting data</strong></div></div></div>
    <div class="mi-insight"><span>⌁ ANALYST NOTE</span><p id="mi-conclusion">Select a match and run the analysis.</p></div>
-   <p class="mi-disclaimer">Interactive concept preview. Figures and match factors are sample values, not live team news, verified forecasts or betting advice.</p>
+   <p class="mi-disclaimer">DEMONSTRATION MODE: matchups, findings and probabilities are generated for illustration. They are not live team news or actual betting predictions.</p>
   </div>
  </div>
  <div class="mi-footnote"><span>✦</span> Better decisions start with better research.</div>
@@ -2043,23 +2043,46 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{scop
  const home=document.getElementById('mi-home'),away=document.getElementById('mi-away'),random=document.getElementById('mi-random'),analyse=document.getElementById('mi-analyse'),scan=document.getElementById('mi-scan'),report=document.getElementById('mi-report');
  if(!home||!away||!random||!analyse||!scan||!report)return;
  const teams=['Arsenal','Manchester City','Liverpool','Chelsea','Manchester United','Tottenham','Real Madrid','Barcelona','Atletico Madrid','Bayern Munich','Borussia Dortmund','Paris Saint-Germain','Inter Milan','AC Milan','Juventus'];
- const pick=()=>{const h=teams[Math.floor(Math.random()*teams.length)];let a;do{a=teams[Math.floor(Math.random()*teams.length)];}while(a===h);home.value=h;away.value=a;report.hidden=true;};
- random.addEventListener('click',pick);
- const factors=['Recent team form','Attacking output','Defensive record','Home advantage','Squad availability'];
+ const factors=['Recent form','Attacking threat','Defensive strength','Home advantage','Squad depth','Head-to-head trend'];
+ const forms=['W-W-D-W-L','W-D-W-W-L','D-W-L-W-W','W-L-W-D-W','L-W-D-W-W','D-D-W-L-W'];
+ const injuries=['No major absences reported*','1 key player doubtful*','2 players unavailable*','Squad close to full strength*','Defensive concern flagged*'];
+ const weather=['Clear conditions · 18°C*','Light rain · 14°C*','Cloudy · 16°C*','Windy conditions · 12°C*','Warm evening · 22°C*'];
+ const contexts=['High-stakes league fixture*','Both sides chasing points*','Home side under pressure*','European qualification race*','Rivalry match · high intensity*'];
  const setText=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+ const pick=()=>{
+  let h=teams[Math.floor(Math.random()*teams.length)],a;do{a=teams[Math.floor(Math.random()*teams.length)];}while(a===h);
+  home.value=h;away.value=a;report.hidden=true;scan.hidden=true;analyse.disabled=false;random.disabled=false;
+  setText('mi-scan-percent','0%');document.getElementById('mi-progress-bar').style.width='0%';
+ };
+ random.addEventListener('click',pick);
+ const sample=a=>a[Math.floor(Math.random()*a.length)];
  analyse.addEventListener('click',()=>{
-  if(home.value===away.value){const next=teams.find(t=>t!==home.value);away.value=next;}
+  if(home.value===away.value){pick();}
   analyse.disabled=true;random.disabled=true;report.hidden=true;scan.hidden=false;
-  const stages=['REVIEWING RECENT FORM...','COMPARING TEAM PERFORMANCE...','CHECKING PLAYER AVAILABILITY...','ASSESSING MATCH CONDITIONS...','BUILDING SAMPLE PROBABILITY...'];let pct=0,stage=0;
-  const timer=setInterval(()=>{pct=Math.min(100,pct+4+Math.floor(Math.random()*8));const nextStage=Math.min(4,Math.floor(pct/20));if(nextStage!==stage){stage=nextStage;document.querySelectorAll('.mi-scan-steps span').forEach((el,i)=>el.classList.toggle('active',i<=stage));}setText('mi-scan-label',stages[stage]);setText('mi-scan-percent',pct+'%');document.getElementById('mi-progress-bar').style.width=pct+'%';if(pct>=100){clearInterval(timer);render();scan.hidden=true;report.hidden=false;analyse.disabled=false;random.disabled=false;}} ,125);
+  const stages=['SCANNING RECENT FORM...','MAPPING ATTACK & DEFENCE...','REVIEWING SQUAD AVAILABILITY...','ASSESSING MATCH CONTEXT...','CALCULATING OUTCOME PROBABILITIES...'];
+  let pct=0,stage=-1;document.querySelectorAll('.mi-scan-steps span').forEach(el=>el.classList.remove('active'));
+  const timer=setInterval(()=>{
+   pct=Math.min(100,pct+3+Math.floor(Math.random()*9));const next=Math.min(4,Math.floor(pct/20));
+   if(next!==stage){stage=next;document.querySelectorAll('.mi-scan-steps span').forEach((el,i)=>el.classList.toggle('active',i<=stage));}
+   setText('mi-scan-label',stages[stage]);setText('mi-scan-percent',pct+'%');document.getElementById('mi-progress-bar').style.width=pct+'%';
+   if(pct>=100){clearInterval(timer);render();scan.hidden=true;report.hidden=false;analyse.disabled=false;random.disabled=false;}
+  },135);
  });
  function render(){
-  const h=home.value,a=away.value;let x=30+Math.floor(Math.random()*31),d=18+Math.floor(Math.random()*22),y=100-x-d;const total=x+d+y;if(total!==100)y=100-x-d;
-  setText('mi-report-title',h+' vs '+a);setText('mi-home-name','HOME WIN');setText('mi-away-name','AWAY WIN');setText('mi-home-pct',x+'%');setText('mi-draw-pct',d+'%');setText('mi-away-pct',y+'%');
-  const values=factors.map(()=>48+Math.floor(Math.random()*45));document.getElementById('mi-factor-list').innerHTML=factors.map((name,i)=>'<div class="mi-factor-row"><div class="mi-factor-meta"><span>'+name+'</span><b>'+values[i]+'%</b></div><div class="mi-factor-track"><i style="width:'+values[i]+'%"></i></div></div>').join('');
-  setText('mi-form','Sample form comparison');setText('mi-injuries','Live squad feed not connected');setText('mi-weather','Venue forecast not connected');setText('mi-motivation','Context review pending');
-  const fav=x>y?h:a;setText('mi-conclusion','In this sample preview, '+fav+' has the higher illustrative outcome estimate. Real form, confirmed line-ups, injury news, venue and weather data must be connected before this can be treated as a genuine match report.');
+  const h=home.value,a=away.value;
+  const homePct=30+Math.floor(Math.random()*31),drawPct=18+Math.floor(Math.random()*22),awayPct=100-homePct-drawPct;
+  setText('mi-report-title',h+' vs '+a);setText('mi-home-name',h.toUpperCase()+' WIN');setText('mi-away-name',a.toUpperCase()+' WIN');
+  setText('mi-home-pct',homePct+'%');setText('mi-draw-pct',drawPct+'%');setText('mi-away-pct',awayPct+'%');
+  const scores=factors.map(()=>52+Math.floor(Math.random()*43));
+  document.getElementById('mi-factor-list').innerHTML=factors.map((name,i)=>'<div class="mi-factor-row"><div class="mi-factor-meta"><span>'+name+'</span><b>'+scores[i]+'%</b></div><div class="mi-factor-track"><i style="width:'+scores[i]+'%"></i></div></div>').join('');
+  setText('mi-form',sample(forms)+' vs '+sample(forms));
+  setText('mi-injuries',sample(injuries));setText('mi-weather',sample(weather));setText('mi-motivation',sample(contexts));
+  const fav=homePct>awayPct?h:a,edge=Math.abs(homePct-awayPct);
+  const conclusion=edge<7?'The model sees a closely balanced contest. Small details and the final team news could make the difference.':fav+' comes out ahead in this simulated comparison, with the stronger sample rating across selected match factors. The draw remains part of the picture.';
+  setText('mi-conclusion',conclusion);
  }
+ // Start with a fresh randomly generated fixture whenever the demo is opened.
+ pick();
 })();
 </script>
 
