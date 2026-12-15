@@ -1066,6 +1066,11 @@ body {
  .mi-data-display .mi-data-screen:before{background-size:18px 18px}
 }
 @media(prefers-reduced-motion:reduce){.mi-data-display .mi-data-screen:before,.mi-data-display .mi-data-screen:after,.mi-data-display .mi-heat-field i{animation:none!important}}
+
+/* Floating live heatmap inset */
+.mi-data-display .mi-heat-card{display:block;position:absolute;z-index:3;right:10px;top:39px;width:66px;height:44px;padding:0;border:0;background:transparent;box-shadow:none}
+.mi-data-display .mi-heat-card header,.mi-data-display .mi-heat-card .mi-heat-legend{display:none}
+@media(max-width:700px){.mi-data-display .mi-heat-card{right:8px;top:auto;bottom:7px;width:60px;height:39px}}
 </style>
 <style>
 /* =========================================================
