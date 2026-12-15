@@ -2072,7 +2072,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{scop
  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const players=[...svg.querySelectorAll('.pt-live-player')].map(el=>({el,team:el.classList.contains('blue')?'blue':'red',hx:+el.dataset.homeX,hy:+el.dataset.homeY,x:+el.dataset.homeX,y:+el.dataset.homeY,tx:+el.dataset.homeX,ty:+el.dataset.homeY}));
  const ball=svg.querySelector('.pt-match-ball'),routes=[...svg.querySelectorAll('.pt-route')],heats=[...svg.querySelectorAll('.pt-heat')];
- const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))),blueScore=svg.querySelector('#pt-score-blue'),redScore=svg.querySelector('#pt-score-red');
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),blueScore=svg.querySelector('#pt-score-blue'),redScore=svg.querySelector('#pt-score-red');
  let carrier=players[8],pass=null,last=performance.now(),lastPass=0,lastShift=0,scoreBlue=0,scoreRed=0,shots=0,nextGoal=performance.now()+24000,routeUntil=0;
  const choosePositions=now=>{
   const bx=+(ball.dataset.x||450),by=+(ball.dataset.y||215);
