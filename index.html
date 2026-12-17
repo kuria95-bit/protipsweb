@@ -1627,18 +1627,18 @@ typing-arm 4.8s ease-in-out infinite alternate}
 (function(){
   var STAKES=[100,200,300,400,500],round=0,STAKE=200;
   var TICKETS=[
-    {ico:'⚡',name:'Regular Ticket',total:9.27,picks:[
-      {m:'Manchester City vs Bradford City',p:'Home Win & Over 2.5 Goals · FT 5–0',o:1.50},
-      {m:'Zaragoza vs Barcelona',p:'Away Win & Over 1.5 Goals · FT 0–3',o:2.20},
-      {m:'Nouadhibou vs Nzeidane',p:'Home Win & Over 2.5 Goals · FT 4–0',o:2.81}]},
-    {ico:'👑',name:'VIP Ticket',total:21.23,picks:[
-      {m:'El Gouna vs Abu Qair Semad',p:'Both Teams To Score · YES · FT 1–1',o:2.50},
-      {m:'Levski Sofia vs Ludogorets',p:'Home Win · FT 2–1',o:2.52},
-      {m:'Maccabi Nujeidat Ahmad vs Ironi Baka',p:'Home Win & BTTS Yes · FT 2–1',o:3.37}]},
-    {ico:'💎',name:'VVIP Ticket',total:29.34,picks:[
-      {m:'Club America Women vs UNAM Pumas Women',p:'Home Win & Over 2.5 Goals · FT 4–0',o:2.50},
-      {m:'Venda FC vs Hope FC',p:'Home Win · FT 1–0',o:3.04},
-      {m:'CO Medenine vs Stade Gabesien',p:'Home Win & BTTS Yes · FT 2–1',o:3.86}]}
+    {ico:'⚡',name:'Regular Results',total:'—',picks:[
+      {m:'Crystal Palace vs Sunderland',p:'Full time 1–0',o:'—'},
+      {m:'Liverpool vs AFC Bournemouth',p:'Full time 4–2',o:'—'},
+      {m:'Castellón vs Albacete',p:'Full time 3–1',o:'—'}]},
+    {ico:'👑',name:'VIP Results',total:'—',picks:[
+      {m:'Girona vs Deportivo Alavés',p:'Full time 0–3',o:'—'},
+      {m:'Reus FC Reddis vs Real Sociedad',p:'Full time 1–2',o:'—'},
+      {m:'Arosa SC vs Atlético Madrid',p:'Full time 0–5',o:'—'}]},
+    {ico:'💎',name:'VVIP Results',total:'—',picks:[
+      {m:'Mirandés vs Deportivo A Coruña',p:'Full time 1–2',o:'—'},
+      {m:'Rayo Majadahonda vs Osasuna',p:'Full time 2–1',o:'—'},
+      {m:'Sant Andreu vs Valencia',p:'Full time 1–2',o:'—'}]}
   ];
 
   var body=document.getElementById('slip-body'),
@@ -1763,19 +1763,27 @@ typing-arm 4.8s ease-in-out infinite alternate}
 <!-- DAILY PRODUCTS -->
 <!-- RECENT RESULTS -->
 <section class="compact-results" id="yesterday-performance">
-  <div class="section-label">Yesterday's Performance · 15 December 2026</div>
+  <div class="section-label">Yesterday's Performance · 16 December 2026</div>
   <div class="results" style="padding:0;"><div class="results-stack">
-    <div class="result-card"><div class="rc-head"><div class="rc-title">⚡ Regular Ticket · 3/3 Won</div><div class="rc-date">15 Dec 2026</div></div><div class="rc-rows"><div class="rc-row"><div><div class="rc-match">Manchester City vs Bradford City</div><div class="rc-pred">Home Win & Over 2.5 Goals · FT 5–0</div></div><div class="rc-odd">1.50</div><div class="rc-won">WON</div></div>
-<div class="rc-row"><div><div class="rc-match">Zaragoza vs Barcelona</div><div class="rc-pred">Away Win & Over 1.5 Goals · FT 0–3</div></div><div class="rc-odd">2.20</div><div class="rc-won">WON</div></div>
-<div class="rc-row"><div><div class="rc-match">Nouadhibou vs Nzeidane</div><div class="rc-pred">Home Win & Over 2.5 Goals · FT 4–0</div></div><div class="rc-odd">2.81</div><div class="rc-won">WON</div></div></div><div class="rc-foot"><div><div class="rc-odds-l">Total Odds</div><div class="rc-odds-n">9.27</div></div><div class="rc-all">✓ 3/3 Won</div></div></div>
-    <div class="result-card rc-vip"><div class="rc-head"><div class="rc-title">👑 VIP Ticket · 3/3 Won</div><div class="rc-date">15 Dec 2026</div></div><div class="rc-rows"><div class="rc-row"><div><div class="rc-match">El Gouna vs Abu Qair Semad</div><div class="rc-pred">Both Teams To Score · YES · FT 1–1</div></div><div class="rc-odd">2.50</div><div class="rc-won">WON</div></div>
-<div class="rc-row"><div><div class="rc-match">Levski Sofia vs Ludogorets</div><div class="rc-pred">Home Win · FT 2–1</div></div><div class="rc-odd">2.52</div><div class="rc-won">WON</div></div>
-<div class="rc-row"><div><div class="rc-match">Maccabi Nujeidat Ahmad vs Ironi Baka</div><div class="rc-pred">Home Win & BTTS Yes · FT 2–1</div></div><div class="rc-odd">3.37</div><div class="rc-won">WON</div></div></div><div class="rc-foot"><div><div class="rc-odds-l">Total Odds</div><div class="rc-odds-n">21.23</div></div><div class="rc-all">✓ 3/3 Won</div></div></div>
-    <div class="result-card rc-vvip"><div class="rc-head"><div class="rc-title">💎 VVIP Ticket · 3/3 Won</div><div class="rc-date">15 Dec 2026</div></div><div class="rc-rows"><div class="rc-row"><div><div class="rc-match">Club America Women vs UNAM Pumas Women</div><div class="rc-pred">Home Win & Over 2.5 Goals · FT 4–0</div></div><div class="rc-odd">2.50</div><div class="rc-won">WON</div></div>
-<div class="rc-row"><div><div class="rc-match">Venda FC vs Hope FC</div><div class="rc-pred">Home Win · FT 1–0</div></div><div class="rc-odd">3.04</div><div class="rc-won">WON</div></div>
-<div class="rc-row"><div><div class="rc-match">CO Medenine vs Stade Gabesien</div><div class="rc-pred">Home Win & BTTS Yes · FT 2–1</div></div><div class="rc-odd">3.86</div><div class="rc-won">WON</div></div></div><div class="rc-foot"><div><div class="rc-odds-l">Total Odds</div><div class="rc-odds-n">29.34</div></div><div class="rc-all">✓ 3/3 Won</div></div></div>
+  <div class="result-card">
+  <div class="rc-head"><div class="rc-title">⚡ Regular Results</div><div class="rc-date">16 Dec 2026</div></div>
+  <div class="rc-rows"><div class="rc-row"><div><div class="rc-match">Crystal Palace vs Sunderland</div><div class="rc-pred">English League Cup · Full time</div></div><div class="rc-odd" style="min-width:54px;">1–0</div></div>
+<div class="rc-row"><div><div class="rc-match">Liverpool vs AFC Bournemouth</div><div class="rc-pred">English League Cup · Full time</div></div><div class="rc-odd" style="min-width:54px;">4–2</div></div>
+<div class="rc-row"><div><div class="rc-match">Castellón vs Albacete</div><div class="rc-pred">Copa del Rey · Full time</div></div><div class="rc-odd" style="min-width:54px;">3–1</div></div>
   </div></div>
-  <div class="section-label" style="font-size:10px;margin-top:10px;">Yesterday's Performance</div>
+  <div class="result-card rc-vip">
+  <div class="rc-head"><div class="rc-title">👑 VIP Results</div><div class="rc-date">16 Dec 2026</div></div>
+  <div class="rc-rows"><div class="rc-row"><div><div class="rc-match">Girona vs Deportivo Alavés</div><div class="rc-pred">Copa del Rey · Full time</div></div><div class="rc-odd" style="min-width:54px;">0–3</div></div>
+<div class="rc-row"><div><div class="rc-match">Reus FC Reddis vs Real Sociedad</div><div class="rc-pred">Copa del Rey · Full time</div></div><div class="rc-odd" style="min-width:54px;">1–2</div></div>
+<div class="rc-row"><div><div class="rc-match">Arosa SC vs Atlético Madrid</div><div class="rc-pred">Copa del Rey · Full time</div></div><div class="rc-odd" style="min-width:54px;">0–5</div></div>
+  </div></div>
+  <div class="result-card rc-vvip">
+  <div class="rc-head"><div class="rc-title">💎 VVIP Results</div><div class="rc-date">16 Dec 2026</div></div>
+  <div class="rc-rows"><div class="rc-row"><div><div class="rc-match">Mirandés vs Deportivo A Coruña</div><div class="rc-pred">Copa del Rey · Full time</div></div><div class="rc-odd" style="min-width:54px;">1–2</div></div>
+<div class="rc-row"><div><div class="rc-match">Rayo Majadahonda vs Osasuna</div><div class="rc-pred">Copa del Rey · Full time</div></div><div class="rc-odd" style="min-width:54px;">2–1</div></div>
+<div class="rc-row"><div><div class="rc-match">Sant Andreu vs Valencia</div><div class="rc-pred">Copa del Rey · Full time</div></div><div class="rc-odd" style="min-width:54px;">1–2</div></div>
+  </div></div>
+  </div></div>
 </section>
 
 <div class="section-spacer"></div>
