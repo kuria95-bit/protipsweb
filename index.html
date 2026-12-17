@@ -1627,18 +1627,18 @@ typing-arm 4.8s ease-in-out infinite alternate}
 (function(){
   var STAKES=[100,200,300,400,500],round=0,STAKE=200;
   var TICKETS=[
-    {ico:'⚡',name:'Regular Results',total:'—',picks:[
-      {m:'Crystal Palace vs Sunderland',p:'Full time 1–0',o:'—'},
-      {m:'Liverpool vs AFC Bournemouth',p:'Full time 4–2',o:'—'},
-      {m:'Castellón vs Albacete',p:'Full time 3–1',o:'—'}]},
-    {ico:'👑',name:'VIP Results',total:'—',picks:[
-      {m:'Girona vs Deportivo Alavés',p:'Full time 0–3',o:'—'},
-      {m:'Reus FC Reddis vs Real Sociedad',p:'Full time 1–2',o:'—'},
-      {m:'Arosa SC vs Atlético Madrid',p:'Full time 0–5',o:'—'}]},
-    {ico:'💎',name:'VVIP Results',total:'—',picks:[
-      {m:'Mirandés vs Deportivo A Coruña',p:'Full time 1–2',o:'—'},
-      {m:'Rayo Majadahonda vs Osasuna',p:'Full time 2–1',o:'—'},
-      {m:'Sant Andreu vs Valencia',p:'Full time 1–2',o:'—'}]}
+    {ico:'⚡',name:'Regular Results',total:1,picks:[
+      {m:'Crystal Palace vs Sunderland',p:'Full time 1–0',o:null},
+      {m:'Liverpool vs AFC Bournemouth',p:'Full time 4–2',o:null},
+      {m:'Castellón vs Albacete',p:'Full time 3–1',o:null}]},
+    {ico:'👑',name:'VIP Results',total:1,picks:[
+      {m:'Girona vs Deportivo Alavés',p:'Full time 0–3',o:null},
+      {m:'Reus FC Reddis vs Real Sociedad',p:'Full time 1–2',o:null},
+      {m:'Arosa SC vs Atlético Madrid',p:'Full time 0–5',o:null}]},
+    {ico:'💎',name:'VVIP Results',total:1,picks:[
+      {m:'Mirandés vs Deportivo A Coruña',p:'Full time 1–2',o:null},
+      {m:'Rayo Majadahonda vs Osasuna',p:'Full time 2–1',o:null},
+      {m:'Sant Andreu vs Valencia',p:'Full time 1–2',o:null}]}
   ];
 
   var body=document.getElementById('slip-body'),
@@ -1673,16 +1673,19 @@ typing-arm 4.8s ease-in-out infinite alternate}
     tk.picks.forEach(function(p,i){
       later(function(){
         var r=document.createElement('div');r.className='slip-row';
-        r.innerHTML='<div><div class="slip-match">'+p.m+'</div><div class="slip-pick">'+p.p+'</div></div><div class="slip-right"><span class="slip-ok">WON</span><div class="slip-odd">'+(p.o==null?'—':p.o.toFixed(2))+'</div></div>';
+        r.innerHTML='<div><div class="slip-match">'+p.m+'</div><div class="slip-pick">'+p.p+'</div></div><div class="slip-right"><span class="slip-ok">FT</span><div class="slip-odd">'+(p.o==null?'—':p.o.toFixed(2))+'</div></div>';
         body.appendChild(r);
         requestAnimationFrame(function(){requestAnimationFrame(function(){r.classList.add('in');});});
       },300+i*gap);
     });
     var t=300+tk.picks.length*gap+200;
-    later(function(){count(tot,1,total,1100,function(v){return v.toFixed(2);});},t);
-    later(function(){count(stk,0,STAKE,700,function(v){return Math.round(v);});},t+1100);
-    later(function(){count(win,0,STAKE*total,1300,function(v){return 'Ksh '+money(v);});},t+1900);
-    later(function(){win.classList.add('glow');badge.classList.add('on');},t+3200);
+    later(function(){
+      tot.textContent='—';
+      stk.textContent='—';
+      win.textContent='Results recap';
+      win.classList.remove('glow');
+      badge.classList.remove('on');
+    },t);
     later(function(){idx=(idx+1)%TICKETS.length;play();},t+6800);
   }
   play();
