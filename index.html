@@ -948,7 +948,7 @@ body {
 .slip-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);opacity:0;transform:translateX(-14px);transition:opacity .45s ease,transform .45s ease;}
 .slip-row.in{opacity:1;transform:none}
 .slip-match{font-size:13px;font-weight:600;line-height:1.3}
-.slip-pick{font-size:11px;color:var(--muted);margin-top:2px}
+.slip-pick{font-size:11px;color:var(--green);font-weight:700;margin-top:3px}
 .slip-odd{font-family:'Clash Display',sans-serif;font-size:15px;font-weight:700;color:var(--gold);min-width:42px;text-align:right}
 .slip-foot{padding:14px 16px 16px;background:rgba(245,179,1,.05);border-top:1px dashed var(--gold-bdr);}
 .slip-line{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--muted);padding:3px 0}
@@ -1558,17 +1558,17 @@ typing-arm 4.8s ease-in-out infinite alternate}
   var STAKES=[100,200,300,400,500],round=0,STAKE=200;
   var TICKETS=[
     {ico:'⚡',name:'Regular Results',total:9.47,picks:[
-      {m:'Atalanta vs Mjällby AIF',p:'1 (Home Win) · FT 4–0',o:2.08},
-      {m:'Monaco vs Lincoln Red Imps',p:'1 (Home Win) · FT 6–0',o:2.08},
-      {m:'Nordsjælland vs KuPS Kuopio',p:'1 (Home Win) · FT 5–1',o:2.19}]},
+      {m:'Atalanta vs Mjällby AIF',p:'PICK: 1 (Home Win) · FT 4–0',o:2.08},
+      {m:'Monaco vs Lincoln Red Imps',p:'PICK: 1 (Home Win) · FT 6–0',o:2.08},
+      {m:'Nordsjælland vs KuPS Kuopio',p:'PICK: 1 (Home Win) · FT 5–1',o:2.19}]},
     {ico:'👑',name:'VIP Results',total:19.89,picks:[
-      {m:'KAA Gent vs Brann',p:'1 + NG · FT 2–0',o:2.65},
-      {m:'Kauno Žalgiris vs Freiburg',p:'2 + NG · FT 0–3',o:2.73},
-      {m:'SC Braga vs Egnatia',p:'1 + GG · FT 4–2',o:2.75}]},
+      {m:'KAA Gent vs Brann',p:'PICK: 1 + NG · FT 2–0',o:2.65},
+      {m:'Kauno Žalgiris vs Freiburg',p:'PICK: 2 + NG · FT 0–3',o:2.73},
+      {m:'SC Braga vs Egnatia',p:'PICK: 1 + GG · FT 4–2',o:2.75}]},
     {ico:'💎',name:'VVIP Results',total:26.68,picks:[
-      {m:'Ajax vs Getafe',p:'2 + GG · FT 1–2',o:2.84},
+      {m:'Ajax vs Getafe',p:'PICK: 2 + GG · FT 1–2',o:2.84},
       {m:'Universitatea Craiova vs FC Copenhagen',p:'2 + NG · FT 0–3',o:3.06},
-      {m:'Borac Banja Luka vs Riga FC',p:'2 + NG · FT 0–6',o:3.07}]}
+      {m:'Borac Banja Luka vs Riga FC',p:'PICK: 2 + NG · FT 0–6',o:3.07}]}
   ];
 
   var body=document.getElementById('slip-body'),
@@ -1611,9 +1611,9 @@ typing-arm 4.8s ease-in-out infinite alternate}
     var t=300+tk.picks.length*gap+200;
     later(function(){
       tot.textContent=tk.total.toFixed(2);
-      stk.textContent='—';
-      win.textContent='Results recap';
-      win.classList.remove('glow');
+      stk.textContent=money(STAKE);
+      win.textContent='Ksh '+money(STAKE*tk.total);
+      win.classList.add('glow');
       badge.classList.add('on');
     },t);
     later(function(){idx=(idx+1)%TICKETS.length;play();},t+6800);
@@ -1699,17 +1699,17 @@ typing-arm 4.8s ease-in-out infinite alternate}
   <div class="section-label">Yesterday's Performance · 17 December 2026</div>
   <div class="results" style="padding:0;"><div class="results-stack">
     <div class="result-card"><div class="rc-head"><div class="rc-title">⚡ Regular Results</div><div class="rc-date">17 Dec 2026</div></div><div class="rc-rows">
-      <div class="rc-row"><div><div class="rc-match">Atalanta vs Mjällby AIF</div><div class="rc-pred">1 (Home Win) · UEFA Conference League</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">4–0<br><small>2.08</small></div></div>
+      <div class="rc-row"><div><div class="rc-match">Atalanta vs Mjällby AIF</div><div class="rc-pred" style="color:var(--green);font-weight:700;">PICK: 1 (Home Win) · UEFA Conference League</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">4–0<br><small>2.08</small></div></div>
       <div class="rc-row"><div><div class="rc-match">Monaco vs Lincoln Red Imps</div><div class="rc-pred">1 (Home Win) · UEFA Conference League</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">6–0<br><small>2.08</small></div></div>
       <div class="rc-row"><div><div class="rc-match">Nordsjælland vs KuPS</div><div class="rc-pred">1 (Home Win) · UEFA Conference League</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">5–1<br><small>2.19</small></div></div>
     </div><div class="rc-foot"><div><div class="rc-odds-l">TOTAL ODDS</div><div class="rc-odds-n">9.47</div></div><div class="rc-all">✓ ALL WON</div></div></div>
     <div class="result-card rc-vip"><div class="rc-head"><div class="rc-title">👑 VIP Results</div><div class="rc-date">17 Dec 2026</div></div><div class="rc-rows">
-      <div class="rc-row"><div><div class="rc-match">KAA Gent vs Brann</div><div class="rc-pred">1 + NG · UEFA Conference League</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">2–0<br><small>2.65</small></div></div>
-      <div class="rc-row"><div><div class="rc-match">Kauno Žalgiris vs SC Freiburg</div><div class="rc-pred">2 + NG · UEFA Conference League</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">0–3<br><small>2.73</small></div></div>
-      <div class="rc-row"><div><div class="rc-match">SC Braga vs Egnatia</div><div class="rc-pred">1 + GG · UEFA Conference League</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">4–2<br><small>2.75</small></div></div>
+      <div class="rc-row"><div><div class="rc-match">KAA Gent vs Brann</div><div class="rc-pred" style="color:var(--green);font-weight:700;">PICK: 1 + NG · UEFA Conference League</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">2–0<br><small>2.65</small></div></div>
+      <div class="rc-row"><div><div class="rc-match">Kauno Žalgiris vs SC Freiburg</div><div class="rc-pred" style="color:var(--green);font-weight:700;">PICK: 2 + NG · UEFA Conference League</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">0–3<br><small>2.73</small></div></div>
+      <div class="rc-row"><div><div class="rc-match">SC Braga vs Egnatia</div><div class="rc-pred" style="color:var(--green);font-weight:700;">PICK: 1 + GG · UEFA Conference League</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">4–2<br><small>2.75</small></div></div>
     </div><div class="rc-foot"><div><div class="rc-odds-l">TOTAL ODDS</div><div class="rc-odds-n">19.89</div></div><div class="rc-all">✓ ALL WON</div></div></div>
     <div class="result-card rc-vvip"><div class="rc-head"><div class="rc-title">💎 VVIP Results</div><div class="rc-date">17 Dec 2026</div></div><div class="rc-rows">
-      <div class="rc-row"><div><div class="rc-match">Ajax vs Getafe</div><div class="rc-pred">2 + GG · UEFA Conference League</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">1–2<br><small>2.84</small></div></div>
+      <div class="rc-row"><div><div class="rc-match">Ajax vs Getafe</div><div class="rc-pred" style="color:var(--green);font-weight:700;">PICK: 2 + GG · UEFA Conference League</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">1–2<br><small>2.84</small></div></div>
       <div class="rc-row"><div><div class="rc-match">Universitatea Craiova vs FC Copenhagen</div><div class="rc-pred">2 + NG · UEFA Conference League</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">0–3<br><small>3.06</small></div></div>
       <div class="rc-row"><div><div class="rc-match">Borac Banja Luka vs Riga FC</div><div class="rc-pred">2 + NG · UEFA Conference League</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">0–6<br><small>3.07</small></div></div>
     </div><div class="rc-foot"><div><div class="rc-odds-l">TOTAL ODDS</div><div class="rc-odds-n">26.68</div></div><div class="rc-all">✓ ALL WON</div></div></div>
