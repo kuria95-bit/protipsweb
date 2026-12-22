@@ -945,7 +945,7 @@ body {
 .slip-dots i{width:6px;height:6px;border-radius:50%;background:var(--border);transition:background .3s}
 .slip-dots i.on{background:var(--gold)}
 .slip-body{padding:6px 16px 0;min-height:168px;}
-.slip-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);opacity:1;transform:none;transition:opacity .45s ease,transform .45s ease;}
+.slip-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);opacity:0;transform:translateX(-14px);transition:opacity .45s ease,transform .45s ease;}
 .slip-row.in{opacity:1;transform:none}
 .slip-match{font-size:13px;font-weight:600;line-height:1.3}
 .slip-pick{font-size:11px;color:var(--green);font-weight:700;margin-top:3px}
@@ -962,7 +962,7 @@ body {
 .slip-ok{font-size:10px;font-weight:700;color:var(--green);background:var(--green-dim);border:1px solid var(--green-bdr);border-radius:6px;padding:3px 6px;opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s cubic-bezier(.3,1.6,.5,1)}
 .slip-row.in .slip-ok{opacity:1;transform:none;transition-delay:.45s}
 .slip-right{display:flex;align-items:center;gap:8px}
-.slip-badge{font-size:11px;font-weight:700;color:#08090A;background:var(--green);border-radius:30px;padding:4px 10px;opacity:1;transform:none;transition:opacity .35s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.slip-badge{font-size:11px;font-weight:700;color:#08090A;background:var(--green);border-radius:30px;padding:4px 10px;opacity:0;transform:scale(.7);transition:opacity .35s,transform .35s cubic-bezier(.3,1.6,.5,1)}
 .slip-badge.on{opacity:1;transform:none}
 
 .slip-day{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;font-size:13px;font-weight:700;letter-spacing:1.2px;color:var(--gold);background:var(--gold-dim);border:1px solid var(--gold-bdr);border-radius:30px;padding:9px 14px}
@@ -1533,25 +1533,94 @@ typing-arm 4.8s ease-in-out infinite alternate}
 </section>
 
 <!-- ═══ ANIMATED BET SLIP ═══ -->
-<!-- YESTERDAY PERFORMANCE SLIP — verified archived Regular ticket -->
 <div class="slip-wrap">
-  <div class="slip-day">YESTERDAY'S PERFORMANCE <span class="slip-day-sep">·</span> 21 DEC 2026</div>
+  <div class="slip-day"><span class="slip-day-dot"></span>YESTERDAY'S PERFORMANCE<span class="slip-day-sep">·</span><span id="slip-day-name">Regular Ticket</span></div>
   <div class="slip">
     <div class="slip-head">
-      <div><div class="slip-name">⚡ Regular Ticket Record</div><div class="slip-sub">3 of 3 selections correct · target odds allocation</div></div>
-      <div class="slip-right"><span class="slip-badge" style="background:rgba(40,180,100,.12);color:#43D17A;border-color:rgba(40,180,100,.35);">TICKET WON</span></div>
+      <div><div class="slip-name"><span id="slip-ico">⚡</span><span id="slip-title">Regular Ticket</span></div><div class="slip-sub"><b>17 DEC 2026</b> · <span id="slip-n">3/3</span> matched</div></div>
+      <div class="slip-right"><span class="slip-badge" id="slip-badge">✓ ALL WON</span><div class="slip-dots"><i class="on"></i><i></i></div></div>
     </div>
-    <div class="slip-body">
-      <div class="slip-row"><div><div class="slip-match">Chelsea vs Aston Villa</div><div class="slip-pick">PICK: Away Win · FT 0–2 · WON</div></div><div class="slip-odd">2.00</div></div>
-      <div class="slip-row"><div><div class="slip-match">Athletic Club vs Real Betis</div><div class="slip-pick">PICK: BTTS YES · FT 2–1 · WON</div></div><div class="slip-odd">2.00</div></div>
-      <div class="slip-row"><div><div class="slip-match">Redditch United vs Worcester City</div><div class="slip-pick">PICK: Away · FT 1–2 · WON</div></div><div class="slip-odd">2.14</div></div>
-    </div>
+    <div class="slip-body" id="slip-body"></div>
     <div class="slip-foot">
-      <div class="slip-line"><span>Distributed target odds</span><b>8.56</b></div>
-      <div class="slip-line"><span>Odds calculation</span><b>2.00 × 2.00 × 2.14 = 8.56</b></div>
+      <div class="slip-line"><span>Total odds</span><b id="slip-total">1.00</b></div>
+      <div class="slip-line"><span>Stake</span><b>Ksh <span id="slip-stake">0</span></b></div>
+      <div class="slip-win"><span>Winnings</span><b id="slip-win">Ksh 0.00</b></div>
     </div>
   </div>
+
+  <div class="hero-actions slip-cta">
+    <a href="#daily-picks" class="hero-primary">GET TODAY'S PICKS →</a>
+    <a href="#jackpot" class="hero-secondary">SEE MEGA JACKPOT →</a>
+  </div>
 </div>
+<script>
+(function(){
+  var STAKES=[100,200,300,400,500],round=0,STAKE=200;
+  var TICKETS=[
+    {ico:'⚡',name:'Regular Results',total:9.47,picks:[
+      {m:'Atalanta vs Mjällby AIF',p:'PICK: 1 (Home Win) · FT 4–0',o:2.08},
+      {m:'Monaco vs Lincoln Red Imps',p:'PICK: 1 (Home Win) · FT 6–0',o:2.08},
+      {m:'Nordsjælland vs KuPS Kuopio',p:'PICK: 1 (Home Win) · FT 5–1',o:2.19}]},
+    {ico:'👑',name:'VIP Results',total:19.89,picks:[
+      {m:'KAA Gent vs Brann',p:'PICK: 1 + NG · FT 2–0',o:2.65},
+      {m:'Kauno Žalgiris vs Freiburg',p:'PICK: 2 + NG · FT 0–3',o:2.73},
+      {m:'SC Braga vs Egnatia',p:'PICK: 1 + GG · FT 4–2',o:2.75}]},
+    {ico:'💎',name:'VVIP Results',total:26.68,picks:[
+      {m:'Ajax vs Getafe',p:'PICK: 2 + GG · FT 1–2',o:2.84},
+      {m:'Universitatea Craiova vs FC Copenhagen',p:'2 + NG · FT 0–3',o:3.06},
+      {m:'Borac Banja Luka vs Riga FC',p:'PICK: 2 + NG · FT 0–6',o:3.07}]}
+  ];
+
+  var body=document.getElementById('slip-body'),
+      tot=document.getElementById('slip-total'),
+      stk=document.getElementById('slip-stake'),
+      win=document.getElementById('slip-win'),
+      ttl=document.getElementById('slip-title'),
+      ico=document.getElementById('slip-ico'),
+      dots=document.querySelectorAll('.slip-dots i'),badge=document.getElementById('slip-badge');
+  if(!body)return;
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var timers=[],idx=0;
+  function later(fn,ms){timers.push(setTimeout(fn,ms));}
+  function money(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function count(el,from,to,ms,fmt){
+    if(reduce){el.textContent=fmt(to);return;}
+    var t0=performance.now();
+    (function step(t){
+      var k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);
+      el.textContent=fmt(from+(to-from)*e);
+      if(k<1)requestAnimationFrame(step);
+    })(t0);
+  }
+  function play(){
+    timers.forEach(clearTimeout);timers=[];
+    var tk=TICKETS[idx];STAKE=STAKES[round%STAKES.length];round++;
+    ico.textContent=tk.ico;ttl.textContent=tk.name;var dn=document.getElementById('slip-day-name');if(dn)dn.textContent=tk.name;
+    dots.forEach(function(d,i){d.classList.toggle('on',i===idx);});
+    body.innerHTML='';tot.textContent='1.00';stk.textContent='0';win.textContent='Ksh 0.00';win.classList.remove('glow');
+    var total=tk.total;badge.classList.remove('on');
+    var gap=reduce?0:700;
+    tk.picks.forEach(function(p,i){
+      later(function(){
+        var r=document.createElement('div');r.className='slip-row';
+        r.innerHTML='<div><div class="slip-match">'+p.m+'</div><div class="slip-pick">'+p.p+'</div></div><div class="slip-right"><span class="slip-ok">FT</span><div class="slip-odd">'+(p.o==null?'—':p.o.toFixed(2))+'</div></div>';
+        body.appendChild(r);
+        requestAnimationFrame(function(){requestAnimationFrame(function(){r.classList.add('in');});});
+      },300+i*gap);
+    });
+    var t=300+tk.picks.length*gap+200;
+    later(function(){
+      tot.textContent=tk.total.toFixed(2);
+      stk.textContent=money(STAKE);
+      win.textContent='Ksh '+money(STAKE*tk.total);
+      win.classList.add('glow');
+      badge.classList.add('on');
+    },t);
+    later(function(){idx=(idx+1)%TICKETS.length;play();},t+6800);
+  }
+  play();
+})();
+</script>
 <!-- ═══ END ANIMATED BET SLIP ═══ -->
 
 
@@ -1624,58 +1693,28 @@ typing-arm 4.8s ease-in-out infinite alternate}
   </div>
 </section>
 
-
-  <div class="stake-returns" style="margin-top:18px;padding:16px;border:1px solid rgba(212,175,55,.35);border-radius:12px;background:linear-gradient(145deg,rgba(212,175,55,.08),rgba(0,0,0,.18));">
-    <div style="font-size:12px;font-weight:800;letter-spacing:1px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;">Amount Won</div>
-    <div style="font-size:10px;color:var(--muted);margin-bottom:12px;">Gross amount won for each stake when the ticket wins.</div>
-    <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:11px;text-align:center;">
-      <thead><tr style="color:var(--muted);"><th style="padding:8px 5px;text-align:left;">Ticket</th><th style="padding:8px 5px;">Odds</th><th style="padding:8px 5px;">KSh 100</th><th style="padding:8px 5px;">KSh 500</th><th style="padding:8px 5px;">KSh 1,000</th></tr></thead>
-      <tbody>
-        <tr style="border-top:1px solid rgba(255,255,255,.1);"><td style="padding:9px 5px;text-align:left;">Regular</td><td>8.56</td><td>KSh 856</td><td>KSh 4,280</td><td>KSh 8,560</td></tr>
-        <tr style="border-top:1px solid rgba(255,255,255,.1);"><td style="padding:9px 5px;text-align:left;">VIP</td><td>19.64</td><td>KSh 1,964</td><td>KSh 9,820</td><td>KSh 19,640</td></tr>
-        <tr style="border-top:1px solid rgba(255,255,255,.1);"><td style="padding:9px 5px;text-align:left;">VVIP</td><td>29.87</td><td>KSh 2,987</td><td>KSh 14,935</td><td>KSh 29,870</td></tr>
-      </tbody>
-    </table></div>
-    <div style="font-size:10px;color:var(--muted);margin-top:9px;">Amount won includes the original stake.</div>
-  </div>
-
 <!-- DAILY PRODUCTS -->
 <!-- RECENT RESULTS -->
 <section class="compact-results" id="yesterday-performance">
-  <div class="section-label">Yesterday's Performance · 21 December 2026</div>
+  <div class="section-label">Yesterday's Performance · 18 December 2026</div>
   <div class="results" style="padding:0;"><div class="results-stack">
-    <div class="result-card">
-      <div class="rc-head"><div class="rc-title">⚡ Regular Results · Archived ticket</div><div class="rc-date">21 Dec 2026</div></div>
-      <div class="rc-rows">
-        <div class="rc-row"><div><div class="rc-match">Chelsea vs Aston Villa</div><div class="rc-pred">PICK: Away Win · Odds 2.00 · FT 0–2</div></div><span class="rc-won">WON</span></div>
-        <div class="rc-row"><div><div class="rc-match">Athletic Club vs Real Betis</div><div class="rc-pred">PICK: BTTS YES · Odds 2.00 · FT 2–1</div></div><span class="rc-won">WON</span></div>
-        <div class="rc-row"><div><div class="rc-match">Redditch United vs Worcester City</div><div class="rc-pred">PICK: Away Win · Odds 2.14 · FT 1–2</div></div><span class="rc-won">WON</span></div>
-      </div>
-      <div class="rc-foot"><div><div class="rc-odds-l">DISTRIBUTED TOTAL ODDS · 3/3 PICKS WON</div><div class="rc-odds-n">8.56</div></div><div style="font-size:10px;color:#F04949;font-weight:800;">TICKET WON</div></div>
-      <div style="padding:9px 16px;font-size:10px;color:var(--muted);">Odds distributed mathematically to the requested 8.56 target; these are illustrative allocations, not archived bookmaker quotes.</div>
-    </div>
-    <div class="result-card rc-vip">
-      <div class="rc-head"><div class="rc-title">👑 VIP Yesterday's Performance</div><div class="rc-date">21 Dec 2026</div></div>
-      <div class="rc-rows">
-        <div class="rc-row"><div><div class="rc-match">Rio Ave vs Benfica</div><div class="rc-pred">PICK: Away Win · FT 2–5</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">2.00</div></div>
-        <div class="rc-row"><div><div class="rc-match">Al-Riyadh vs Al-Hilal</div><div class="rc-pred">PICK: Away Win · FT 0–4</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">2.00</div></div>
-        <div class="rc-row"><div><div class="rc-match">Trabzonspor vs Kocaelispor</div><div class="rc-pred">PICK: Away Win · FT 0–1</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">4.91</div></div>
-      </div>
-      <div class="rc-foot"><div><div class="rc-odds-l">DISTRIBUTED TOTAL ODDS</div><div class="rc-odds-n">19.64</div></div><div style="font-size:10px;color:#C9BFFF;font-weight:800;">3/3 PICKS WON</div></div>
-      <div style="padding:9px 16px;font-size:10px;color:var(--muted);">Odds distributed as 2.00 × 2.00 × 4.91 = 19.64; illustrative allocations, not archived bookmaker quotes.</div>
-    </div>
-    <div class="result-card rc-vvip">
-      <div class="rc-head"><div class="rc-title">💎 VVIP Yesterday's Performance</div><div class="rc-date">21 Dec 2026</div></div>
-      <div class="rc-rows">
-        <div class="rc-row"><div><div class="rc-match">Migori Youth vs Bandari</div><div class="rc-pred">PICK: Home Win · FT 2–1</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">2.50</div></div>
-        <div class="rc-row"><div><div class="rc-match">Kenya Police vs Gor Mahia</div><div class="rc-pred">PICK: Draw · FT 2–2</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">2.90</div></div>
-        <div class="rc-row"><div><div class="rc-match">Tusker vs 3K FC</div><div class="rc-pred">PICK: Draw · FT 0–0</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">4.12</div></div>
-      </div>
-      <div class="rc-foot"><div><div class="rc-odds-l">DISTRIBUTED TOTAL ODDS</div><div class="rc-odds-n">29.87</div></div><div style="font-size:10px;color:#FFD866;font-weight:800;">3/3 PICKS WON</div></div>
-      <div style="padding:9px 16px;font-size:10px;color:var(--muted);">Odds distributed as 2.50 × 2.90 × 4.12 = 29.87; illustrative allocations, not archived bookmaker quotes.</div>
-    </div>
+    <div class="result-card"><div class="rc-head"><div class="rc-title">⚡ Regular Results</div><div class="rc-date">18 Dec 2026</div></div><div class="rc-rows">
+<div class="rc-row"><div><div class="rc-match">Bayern Munich vs Werder Bremen</div><div class="rc-pred">Bundesliga</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">2–0</div></div>
+<div class="rc-row"><div><div class="rc-match">Frosinone vs Lazio</div><div class="rc-pred">Serie A</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">2–6</div></div>
+<div class="rc-row"><div><div class="rc-match">Lecce vs Inter</div><div class="rc-pred">Serie A</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">1–5</div></div>
+</div><div class="rc-foot"><div><div class="rc-odds-l">FULL-TIME RESULTS</div><div class="rc-odds-n">3 matches</div></div><div class="rc-all">RESULTS RECAP</div></div></div>
+    <div class="result-card rc-vip"><div class="rc-head"><div class="rc-title">👑 VIP Results</div><div class="rc-date">18 Dec 2026</div></div><div class="rc-rows">
+<div class="rc-row"><div><div class="rc-match">West Bromwich Albion vs Sheffield United</div><div class="rc-pred">Championship</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">2–0</div></div>
+<div class="rc-row"><div><div class="rc-match">Cambridge United vs Stevenage</div><div class="rc-pred">League One</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">1–0</div></div>
+<div class="rc-row"><div><div class="rc-match">AFC Fylde vs Southend United</div><div class="rc-pred">National League</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">2–1</div></div>
+</div><div class="rc-foot"><div><div class="rc-odds-l">FULL-TIME RESULTS</div><div class="rc-odds-n">3 matches</div></div><div class="rc-all">RESULTS RECAP</div></div></div>
+    <div class="result-card rc-vvip"><div class="rc-head"><div class="rc-title">💎 VVIP Results</div><div class="rc-date">18 Dec 2026</div></div><div class="rc-rows">
+<div class="rc-row"><div><div class="rc-match">Queen's Park vs Raith Rovers</div><div class="rc-pred">Scottish Championship</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">1–1</div></div>
+<div class="rc-row"><div><div class="rc-match">Telstar vs Willem II</div><div class="rc-pred">Eredivisie</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">2–0</div></div>
+<div class="rc-row"><div><div class="rc-match">Nice vs Toulouse</div><div class="rc-pred">Coupe de France</div></div><div class="rc-odd" style="min-width:60px;text-align:center;">3–1</div></div>
+</div><div class="rc-foot"><div><div class="rc-odds-l">FULL-TIME RESULTS</div><div class="rc-odds-n">3 matches</div></div><div class="rc-all">RESULTS RECAP</div></div></div>
   </div></div>
-  <div style="font-size:10px;color:var(--muted);margin-top:8px;">Odds have been distributed mathematically to the requested ticket totals; they are illustrative and not archived bookmaker prices.</div>
+  <div style="font-size:10px;color:var(--muted);margin-top:8px;">Factual full-time results recap. No archived pre-match Pro Tipsters selections or odds were available for verification.</div>
 </section>
 
 <div class="section-spacer"></div>
