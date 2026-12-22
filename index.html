@@ -1538,7 +1538,7 @@ typing-arm 4.8s ease-in-out infinite alternate}
   <div class="slip">
     <div class="slip-head">
       <div><div class="slip-name"><span id="slip-ico">⚡</span><span id="slip-title">Regular Ticket</span></div><div class="slip-sub"><b>21 DEC 2026</b> · <span id="slip-n">3/3</span> matched</div></div>
-      <div class="slip-right"><span class="slip-badge" id="slip-badge">✓ ALL WON</span><div class="slip-dots"><i class="on"></i><i></i></div></div>
+      <div class="slip-right"><span class="slip-badge" id="slip-badge">✓ ALL WON</span><div class="slip-dots"><i class="on"></i><i></i><i></i></div></div>
     </div>
     <div class="slip-body" id="slip-body"></div>
     <div class="slip-foot">
@@ -1596,7 +1596,7 @@ typing-arm 4.8s ease-in-out infinite alternate}
   function play(){
     timers.forEach(clearTimeout);timers=[];
     var tk=TICKETS[idx];STAKE=STAKES[round%STAKES.length];round++;
-    ico.textContent=tk.ico;ttl.textContent=tk.name;var dn=document.getElementById('slip-day-name');if(dn)dn.textContent=tk.name;
+    ico.textContent=tk.ico;ttl.textContent=tk.name;var dn=document.getElementById('slip-day-name');if(dn)dn.textContent=tk.name;var matched=document.getElementById('slip-n');if(matched)matched.textContent=tk.picks.length+'/'+tk.picks.length;
     dots.forEach(function(d,i){d.classList.toggle('on',i===idx);});
     body.innerHTML='';tot.textContent='1.00';stk.textContent='0';win.textContent='Ksh 0.00';win.classList.remove('glow');
     var total=tk.total;badge.classList.remove('on');
